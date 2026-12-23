@@ -1,0 +1,70 @@
+/* Copyright (c) 2026 Imagery Business Systems, LLC. */
+/* Layout and type on top of Bootstrap's grid. No colours here: they come from css/themes.css. Overpass is drawn from the lettering of American road signs. */
+@font-face { font-family:"Overpass"; src:url(../fonts/overpass-latin-wght-normal.woff2) format("woff2"); font-weight:100 900; font-display:swap; }
+
+html { scroll-padding-top:1.5rem; }
+body { background:var(--page); color:var(--text); font-family:"Overpass","Helvetica Neue",Arial,sans-serif; font-size:1.125rem; line-height:1.55; }
+h1, h2, h3 { font-weight:800; letter-spacing:-.02em; text-wrap:balance; }
+h1 { font-size:clamp(2.5rem,6.2vw,4.9rem); line-height:1; margin:0; }
+h2 { font-size:clamp(1.8rem,3.6vw,2.8rem); line-height:1.08; margin-bottom:.8rem; }
+h3 { font-size:1.45rem; line-height:1.15; margin-bottom:.5rem; }
+p { max-width:60ch; }
+a { color:var(--link); text-underline-offset:.2em; }
+:focus-visible { outline:3px solid var(--link); outline-offset:3px; border-radius:4px; }
+.night :focus-visible, .topbar :focus-visible { outline-color:var(--map-road); }
+.skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; z-index:5; background:var(--panel); padding:.5rem 1rem; }
+.soft { color:var(--soft); }
+section { padding:clamp(3.2rem,7vw,6rem) 0; }
+
+/* Masthead and opening */
+.topbar { position:absolute; left:0; right:0; z-index:2; } .lower { padding-top:7rem; }
+.night { background:radial-gradient(70rem 40rem at 12% 0%,var(--night-2),transparent 70%),radial-gradient(50rem 34rem at 100% 100%,var(--night-3),transparent 70%),var(--night); color:var(--night-text); overflow:hidden; }
+.night a, .topbar a { color:var(--night-text); } .night .soft { color:var(--night-soft); }
+.masthead { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.6rem; padding-block:1.3rem; }
+.masthead img { height:58px; width:auto; }
+.masthead nav { margin-left:auto; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.5rem; font-size:1rem; } .masthead nav a { text-decoration:none; padding:.3rem 0; } .masthead nav a:hover { text-decoration:underline; }
+.masthead label { display:flex; align-items:center; gap:.45rem; color:var(--night-soft); }
+.masthead select { background:var(--night-panel); color:var(--night-text); border:1px solid var(--night-line); border-radius:8px; padding:.3rem .5rem; }
+.opening { padding-block:clamp(2rem,4.5vw,4rem) 1.5rem; }
+.opening h1 { max-width:23ch; } .opening .lead { font-size:1.3rem; font-weight:400; line-height:1.5; max-width:52ch; margin:1.5rem 0 0; }
+
+/* The route map. A list of stops with a rail beside it; on a wide screen the same list is laid over the drawing. */
+.map { padding-block:1.5rem clamp(2.5rem,5vw,4rem); } .map svg { display:none; }
+.stops { list-style:none; margin:0; padding:0; }
+.stops li { position:relative; padding:0 0 1.5rem 2.6rem; --c:var(--map-apps); } .stops .tools { --c:var(--map-tools); }
+.stops li::before { content:""; position:absolute; left:.6rem; top:.4rem; bottom:-.4rem; width:7px; background:var(--c); }
+.stops li::after { content:""; position:absolute; left:.14rem; top:.12rem; width:1.4rem; height:1.4rem; border-radius:50%; background:var(--night); border:5px solid var(--c); }
+.stops .meet::before { background:linear-gradient(var(--map-apps),var(--map-tools)); } .stops .meet::after { border-color:var(--sign); border-radius:6px; }
+.stops .last::before { background:linear-gradient(var(--map-tools) 60%,transparent 0); }
+.stops a { font-size:1.3rem; font-weight:800; line-height:1.2; text-decoration:none; letter-spacing:-.01em; } .stops a:hover { text-decoration:underline; text-decoration-color:var(--c); text-decoration-thickness:3px; }
+.stops span { display:block; color:var(--night-soft); font-size:1rem; line-height:1.35; text-wrap:balance; }
+.legend { display:flex; flex-wrap:wrap; gap:.4rem 1.6rem; font-size:1rem; margin:0 0 1.6rem; padding:0; list-style:none; color:var(--night-soft); }
+.legend i { display:inline-block; width:1.8rem; height:7px; border-radius:4px; margin-right:.55rem; vertical-align:.12em; background:var(--map-apps); } .legend .t { background:var(--map-tools); }
+@media (max-width:575.98px) { .lower { padding-top:11.5rem; } }
+@media (min-width:992px) {
+  .map .plan { position:relative; aspect-ratio:1200/560; } .map svg { display:block; position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .stops li { position:absolute; left:calc(var(--x)/12*1%); top:calc(var(--y)/5.6*1%); width:min(15.5rem,20vw); margin-left:calc(min(15.5rem,20vw)/-2); padding:0; text-align:center; transform:translateY(1.9rem); }
+  .stops .up { transform:translateY(calc(-100% - 1.7rem)); }
+  .stops li::before, .stops li::after { display:none; }
+  .stops a::before { content:""; position:absolute; left:50%; width:3.4rem; height:3.4rem; margin-left:-1.7rem; bottom:calc(100% + .2rem); } .stops .up a::before { bottom:auto; top:calc(100% + 0rem); }
+}
+svg .line { fill:none; stroke-width:12; stroke-linecap:round; stroke-linejoin:round; } svg .a { stroke:var(--map-apps); } svg .t { stroke:var(--map-tools); }
+svg .tarmac { stroke:var(--asphalt); stroke-width:46; } svg .edge { stroke:var(--night-line); stroke-width:50; } svg .stripe { stroke:var(--map-road); stroke-width:4; stroke-dasharray:26 20; }
+svg .dot { fill:var(--night); stroke-width:7; } svg .hub { fill:var(--sign); } svg .hubtext { fill:var(--sign-text); font:800 19px "Overpass",sans-serif; text-anchor:middle; }
+svg .spark { fill:var(--sign); } svg .truck-b { fill:var(--sign); } svg .truck-c { fill:var(--map-tools); } svg .truck-w { fill:var(--night); stroke:var(--sign); stroke-width:1.5; }
+
+/* The stops, one by one */
+.linehead { border-left:10px solid var(--c); padding-left:1.2rem; margin-bottom:2.4rem; } .apps { --c:var(--apps); } .toolbox { --c:var(--tools); }
+.stop { background:var(--panel); border:1px solid var(--line); border-top:7px solid var(--c); border-radius:14px; overflow:hidden; height:100%; display:flex; flex-direction:column; box-shadow:var(--shadow); }
+.stop img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:left top; border-bottom:1px solid var(--line); background:var(--line); }
+.stop div { padding:1.35rem 1.4rem 1.4rem; display:flex; flex-direction:column; flex:1; } .stop p { color:var(--soft); margin-bottom:.9rem; }
+.stop .state { font-size:.98rem; color:var(--text); } .stop .state b { color:var(--c); }
+.stop .go { margin:auto 0 0; font-weight:700; color:var(--text); }
+
+/* Where the lines meet */
+.meetband { padding-block:clamp(3.5rem,8vw,6.5rem); }
+.rule { font-size:clamp(1.7rem,4vw,3.1rem); font-weight:800; line-height:1.12; letter-spacing:-.02em; max-width:20ch; margin:0; text-wrap:balance; }
+.rule::before { content:""; display:block; width:5rem; height:8px; border-radius:4px; margin-bottom:1.6rem; background:linear-gradient(90deg,var(--map-apps) 50%,var(--map-tools) 50%); }
+footer { border-top:1px solid var(--line); padding:2.2rem 0 3rem; color:var(--soft); font-size:1rem; } footer p { max-width:90ch; }
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+@media (prefers-reduced-motion:reduce) { svg .moving { display:none; } }
