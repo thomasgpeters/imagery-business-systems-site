@@ -34,14 +34,19 @@ section { padding:clamp(3.2rem,7vw,6rem) 0; }
   .masthead nav { margin:0; width:100%; flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; scrollbar-width:none; gap:0 1.3rem; }
 }
 
-/* A picture that stays behind while the page scrolls over it (js/parallax.js) */
-.photo { position:relative; isolation:isolate; overflow:hidden; padding:0; color:var(--photo-text); background:var(--night); }
-.photo-back { position:absolute; inset:0 0 auto; z-index:-2; width:100%; height:calc(100% + 7rem); object-fit:cover; will-change:transform; }
-.photo::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--photo-shade); }
-.photo .container { padding-block:clamp(4.5rem,11vw,9.5rem); } .photo h1 { max-width:14ch; } .photo .lead { font-size:1.3rem; font-weight:400; line-height:1.5; max-width:40ch; margin:1.5rem 0 0; }
-.photo .btn-sign { margin-top:2rem; } .photo.short .container { padding-block:clamp(4rem,8vw,7rem); }
-@media (min-width:768px) { .photo.right .container > * { margin-left:52%; } .photo.right::before { transform:scaleX(-1); } }
-@media (max-width:767.98px) { .photo::before { background:var(--photo-shade),linear-gradient(var(--night),var(--night)); opacity:.82; } }
+/* A picture that stays behind while the page slides over it. No script: the picture is fixed to the window and the section is the opening
+   it is seen through. Where the browser can, it drifts up at a tenth of the page's speed. Still with "reduce motion". */
+.photo { --bar:5rem; position:relative; isolation:isolate; clip-path:inset(0); padding:0; background:var(--night); display:flex; align-items:flex-end; min-height:max(30rem,76vh); min-height:max(30rem,76svh); }
+.photo-back { position:fixed; top:var(--bar); left:-4px; z-index:-1; width:calc(100% + 8px); max-width:none; height:calc(110vh - var(--bar)); object-fit:cover; object-position:50% 0; }
+.photo.short { min-height:34rem; } .photo.short .photo-back { height:44rem; object-position:0 0; }
+.photo .container { padding-block:0; }
+.photo-words { background:var(--photo-panel); color:var(--photo-text); max-width:39rem; padding:2.2rem 2.6rem 2.4rem; border-radius:18px 18px 0 0; }
+.photo-words h1 { font-size:clamp(2.2rem,3.9vw,3.4rem); } .photo-words .lead { font-size:1.2rem; font-weight:400; line-height:1.5; margin:1rem 0 0; } .photo-words .btn-sign { margin-top:1.4rem; }
+@supports (animation-timeline:scroll()) { .photo-back { animation:drift linear both; animation-timeline:scroll(root); animation-range:0 100vh; } }
+@keyframes drift { to { transform:translateY(-10vh); } }
+@media (prefers-reduced-motion:reduce) { .photo .photo-back { animation:none; position:absolute; top:0; } }
+@media (min-width:992px) { .photo.right .photo-words { margin-left:auto; max-width:34rem; } }
+@media (max-width:767.98px) { .photo { --bar:6rem; min-height:max(34rem,80vh); min-height:max(34rem,80svh); } .photo .photo-back { height:31rem; } .photo.short .photo-back { object-position:26% 0; } .photo .container { padding-inline:0; } .photo-words { border-radius:0; padding:1.5rem .75rem 1.7rem; } }
 
 /* The route map. A list of stops with a rail beside it; on a wide screen the same list is laid over the drawing. */
 .map { padding-block:1.5rem clamp(2.5rem,5vw,4rem); } .map svg { display:none; }
