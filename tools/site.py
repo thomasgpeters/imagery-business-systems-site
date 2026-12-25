@@ -11,6 +11,7 @@
 A product folder is replaced whole: change the product's source, not the copy here (README.md, "Where to change what").
 """
 import html, io, pathlib, re, shutil, subprocess, sys, tarfile, tempfile
+from urllib.parse import quote
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 BESIDE = [HERE.parent, HERE.parent.parent]
@@ -47,6 +48,8 @@ def rewritten(text, folder, depth):
     text = re.sub(r'(<a\b[^>]*?\shref=")https://(?:www\.)?imagery-business-systems\.com/?"', lambda m: f'{m[1]}{up}"', text)
     # everything else that names a page of ours
     text = re.sub(re.escape(OLD) + r"([\w-]+)(/|(?=[\"<\s]))", lambda m: home + places[m[1]] if m[1] in places else m[0], text)
+    # share links carry the address in web form: https%3A%2F%2F...
+    text = re.sub(re.escape(quote(OLD, safe="")) + r"([\w-]+)(%2F)?", lambda m: quote(home + places[m[1]], safe="") if m[1] in places else m[0], text)
     # one contact form for the whole site
     text = re.sub(r'(href|src)="[^"]*contact\.(css|js)"', lambda m: f'{m[1]}="{up}{m[2]}/contact.{m[2]}"', text)
     return text
@@ -118,8 +121,9 @@ def move(new):
     old = address()
     for f in HERE.rglob("*.html"):
         s = f.read_text(encoding="utf-8")
-        if old in s:
-            f.write_text(s.replace(old, new), encoding="utf-8")
+        moved = s.replace(old, new).replace(quote(old, safe=""), quote(new, safe=""))
+        if moved != s:
+            f.write_text(moved, encoding="utf-8")
     ADDRESS_FILE.write_text(new + "\n")
     finish()
 
