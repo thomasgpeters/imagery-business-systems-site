@@ -7,7 +7,7 @@
 (function () {
   var tag = document.currentScript, server = tag.dataset.server || "https://license.imagery-business-systems.com/contact";
   var products = ["Fleet Dispatcher", "Imagery Service Center", "BuildForce", "App Builder for FutureBasic", "LogicBank Studio",
-                  "MyDocuments", "Imagery ECM", "Visual Control Plane"];
+                  "MyDocuments", "Imagery ECM", "Visual Control Plane", "API-in-a-Box", "FileMaker solutions", "Data transformation"];
   var box, form, file = "", sent = false;
 
   function el(name, props, children) {

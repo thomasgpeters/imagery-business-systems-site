@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Toolkit for FutureBasic: User Guide &middot; Imagery Business Systems for FutureBasic</title>
+<meta name="description" content="Web Toolkit for FutureBasic: User Guide">
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../../../css/contact.css"><link rel="icon" type="image/png" href="../../images/favicon.png">
+<script src="../../../js/contact.js" data-product="App Builder for FutureBasic" defer></script></head>
+<body>
+<header><a class="home" href="../../../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> Imagery Home</a><a href="../../index.html"><picture><source srcset="../../images/imagery_logo_white.png" media="(prefers-color-scheme: dark)"><img src="../../images/imagery_logo.png" alt="Imagery Business Systems"></picture></a>
+<a class="site" href="../../index.html">FutureBasic tools</a>
+<nav><a href="../../sql-generator/index.html">SQL Generator</a><a href="../../logicbank/index.html">LogicBank</a><a href="../../web-toolkit/index.html">Web Toolkit</a><a href="../../app-builder/index.html">App Builder</a><a href="../../samples/index.html">Samples</a><button type="button" class="button" data-contact>Get in touch</button></nav></header>
+<main>
+<h1>Web Toolkit for FutureBasic</h1>
+<p>Version 0.9, a preview.</p>
+<p>Web applications written in FutureBasic. You write FB (the widgets of a page, and the functions their events call) and the toolkit serves the page to any browser. The page behaves the way you'd expect a modern page to: each click goes to your FB code in the background (AJAX), only what changed comes back, and nothing reloads. Your business logic runs in FB, on the server.</p>
+<p>It's a free, open-source module (MIT) from Imagery Business Systems. With the module you write your pages by hand, as this guide shows, and App Builder for FutureBasic builds them for you from your model.</p>
+<h2>How it fits together</h2>
+<pre><code>Browser --HTTPS--&gt; nginx --FastCGI--&gt; your FB app (the Web Toolkit)</code></pre>
+<ul>
+<li><strong>nginx</strong> (free) talks HTTP and HTTPS to the browsers, and FastCGI to your app on 127.0.0.1:9010.</li>
+<li><strong>Your app</strong> is an FB program that keeps running: a session for each visitor, the widgets of each session's page, and your event functions.</li>
+<li><strong>web.js and web.css</strong> are the browser's half. They send the events, apply the changes and hold the themes.</li>
+</ul>
+<h2>Before you start</h2>
+<p>You need a Mac with FutureBasic 7, and nginx, which is free. Install nginx once with Homebrew (https://brew.sh): brew install nginx. Each app runs nginx with its own settings, so Homebrew's own nginx service doesn't need to run. The template's README.md walks you through the first run, step by step, and lists what to do when something goes wrong.</p>
+<h2>Your first page</h2>
+<p>Copy the Template folder, open Web App.fbeproj in FutureBasic, and write your page in Pages.incl.</p>
+<pre><code>void local fn GreetClicked( session as WebSessionRef, widgetId as CFStringRef, eventValue as CFStringRef )
+fn WebSetMessage( session, @"greeting", fn StringWithFormat( @"Hello, %@", fn WebValue( session, @"visitorName" ) ), @"success" )
+end fn
+
+void local fn BuildPage( session as WebSessionRef )
+fn WebField( session, @"page", @"visitorName", @"Your name", @"text", @"" )
+fn WebButton( session, @"page", @"greet", @"Greet", @"primary" )
+fn WebMessage( session, @"page", @"greeting", @"", @"info" )
+fn WebOn( session, @"greet", @"clicked", @fn GreetClicked )
+end fn</code></pre>
+<p>Build and run it. Then, in Terminal, in the copied folder, start nginx with the template's settings: nginx -c "$PWD/nginx.conf" -p "$PWD". Open http://127.0.0.1:8088/. To stop nginx later: nginx -s stop -c "$PWD/nginx.conf" -p "$PWD".</p>
+<ul>
+<li><strong>BuildPage</strong> runs once for each new visitor. Every widget goes in a parent, either "page" or a container's id.</li>
+<li><strong>An event function</strong> gets the session, the widget's id and the event's value. Every field's value comes along with each event, so WebValue reads what the visitor sees.</li>
+<li><strong>Changing a property</strong> (WebSetText, WebSetValue, WebSetEnabled ...) sends only that change to the browser.</li>
+</ul>
+<h2>The widgets</h2>
+<ul>
+<li><strong>Containers:</strong> WebContainer with a layout: row, column, card, form, section, toolbar.</li>
+<li><strong>Text:</strong> WebHeading, WebText, WebLabel, WebLink, WebImage, WebDivider, WebMessage (a message band).</li>
+<li><strong>Input:</strong> WebButton, WebField (text, email, password, number, date, time, datetime-local, color, range, search, tel, url), WebTextArea, WebCheckbox, WebRadioGroup, WebSelect.</li>
+<li><strong>Data:</strong> WebTable (columns, rows, a selected row), WebList.</li>
+<li><strong>The phone:</strong> WebNativeButton (location, photo, scan, faceid, share, haptic). In the iPhone app (src/iOSShell) the phone answers; in a browser, the browser does what it can. The answer arrives as the button's "captured" event: read it with WebNativeText, WebNativeDouble, WebNativePhoto. A "failed" event says why not.</li>
+<li><strong>Phones and tablets:</strong> every page fits an iPhone and an iPad with nothing to add: finger-sized controls, tables as cards on a phone.</li>
+</ul>
+<p>You give a widget a role (primary, secondary, danger, success, warning, info) rather than a colour. The theme decides how each role looks: light, dark, colourful or base, or the visitor's own setting (WebSetTheme).</p>
+<h2>Events</h2>
+<p>Connect a function with WebOn( session, widgetId, event, @fn Name ).</p>
+<ul>
+<li><strong>clicked</strong>: a button, a link, any widget.</li>
+<li><strong>changed</strong>: a field, check box, drop-down or radio group, when its value changes.</li>
+<li><strong>typed</strong>: as the visitor types, a moment after the last key.</li>
+<li><strong>entered</strong>: Return in a field.</li>
+<li><strong>selected</strong>: a row of a table or list; the value is the row's number.</li>
+<li><strong>submitted</strong>: a form.</li>
+</ul>
+<h2>The page's lifecycle</h2>
+<p>Events on the widget "page" let you know where the visitor is:</p>
+<ul>
+<li><strong>shown</strong>: the page was sent, with "first" for a new visitor and "again" on a reload. This is a good place to show fresh data.</li>
+<li><strong>hidden</strong> and <strong>visible</strong>: the visitor switched to another tab or window, and came back.</li>
+<li><strong>leaving</strong>: the page was closed or left.</li>
+<li><strong>ended</strong>: the session was idle for two hours (WebOnSessionEnd).</li>
+</ul>
+<p>While the page is visible, the session is kept alive. If it ends anyway, the page says so and starts again.</p>
+<h2>Pages bound to your data</h2>
+<p>With Web Binding.incl and LogicBank for FutureBasic, a form edits a record and every save runs your business rules:</p>
+<pre><code>fn WebFormBind( session, @"orderForm", @"Order", @"orderMessage" )
+fn WebBindField( session, @"orderForm", @"orderShipped", @"ShippedDate" )
+fn WebTableShowEntity( session, @"orders", @"Order", NULL, @[ @"Id" ] )
+if ( fn WebFormSave( session, @"orderForm" ) ) then fn WebTableRefresh( session, @"orders" )</code></pre>
+<ul>
+<li>When a rule refuses a save, its message appears in the form's message band, and what the visitor typed stays put.</li>
+<li>A form with unsaved changes asks before the visitor leaves the page. WebFormAutoSave makes a form save itself when the page is hidden or left.</li>
+</ul>
+<h2>Layouts in XIB files</h2>
+<p>If you'd rather not place widgets in code, lay the page out in a XIB (the file Interface Builder edits) and load it:</p>
+<pre><code>fn WebLoadLayout( session, @"page", @"CustomerPanel" )
+fn WebOn( session, @"customerSave", @"clicked", @fn CustomerSave )</code></pre>
+<ul>
+<li>Each control's Identifier is its widget id.</li>
+<li>A label beside or above a field becomes the field's label.</li>
+<li>Controls side by side become a row; on a phone they stack.</li>
+<li>A box becomes a card, or a form when it holds fields.</li>
+<li>An empty label with an Identifier becomes a message band.</li>
+</ul>
+<p>The Layout Tool (Layout Tool.html, in any browser) lays them out, shows you the page as the web will, and writes the FB code. Save it as .webxib and add the file to your app's Resources.</p>
+<h2>The example</h2>
+<p>The Orders example keeps customers, orders and items in SQLite, with LogicBank for FutureBasic's rules; they're still there when the app starts again, and Data &gt; Start Over with the Sample Data puts the first data back. Its page is laid out in three XIB files and bound in Pages.incl. Try lowering a credit limit below a balance, and the page shows you the rule's message; add an item, and the totals follow. If you open it in two browsers, they share the data.</p>
+<h2>Security</h2>
+<ul>
+<li>Every piece of text is escaped, so nothing a visitor types is ever sent back as HTML.</li>
+<li>The page runs no inline script, and every event must carry the session's token.</li>
+<li>The session cookie cannot be read by scripts.</li>
+<li>Please use HTTPS in nginx (Let's Encrypt) for any page outside your own network.</li>
+</ul>
+<h2>Known limitations (0.9)</h2>
+<ul>
+<li>It's meant for your own Mac or your office network for now: there's no sign-in yet, and the pages are plain HTTP. A page that faces the internet needs HTTPS, a sign-in and the hardening planned for 1.0.</li>
+<li>A change one visitor makes shows for another when their page is shown again or the table refreshes, not the moment it happens.</li>
+<li>Not yet: tabs, dialogs, file upload and download, charts, maps.</li>
+<li>An app serves its page at one address; its views come from changing the widgets, so Back and bookmarks don't reach them.</li>
+</ul>
+<p><a class="button" href="../../downloads/Web-Toolkit-Module-2026-12-20.zip">Download (zip)</a></p>
+</main>
+<footer>&copy; 2026 Imagery Business Systems, LLC. The SQL Generator, LogicBank for FutureBasic and the Web Toolkit for FutureBasic are free and open source (MIT).
+The Imagery name and logos are not licensed for reuse. FutureBasic is the work of its own authors.</footer>
+</body></html>

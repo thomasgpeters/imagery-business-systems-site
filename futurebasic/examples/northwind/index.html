@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind example app &middot; Imagery Business Systems for FutureBasic</title>
+<meta name="description" content="The classic Northwind database as a native Mac app: customers, orders, products, suppliers and employees, with their lists, forms and business rules. Free and open source (MIT).">
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../../../css/contact.css"><link rel="icon" type="image/png" href="../../images/favicon.png">
+<script src="../../../js/contact.js" data-product="App Builder for FutureBasic" defer></script></head>
+<body>
+<header><a class="home" href="../../../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> Imagery Home</a><a href="../../index.html"><picture><source srcset="../../images/imagery_logo_white.png" media="(prefers-color-scheme: dark)"><img src="../../images/imagery_logo.png" alt="Imagery Business Systems"></picture></a>
+<a class="site" href="../../index.html">FutureBasic tools</a>
+<nav><a href="../../sql-generator/index.html">SQL Generator</a><a href="../../logicbank/index.html">LogicBank</a><a href="../../web-toolkit/index.html">Web Toolkit</a><a href="../../app-builder/index.html">App Builder</a><a href="../../samples/index.html">Samples</a><button type="button" class="button" data-contact>Get in touch</button></nav></header>
+<main>
+<span class="tag">free apps with source &middot; MIT</span>
+<h1>Northwind</h1>
+<p class="lead">The classic Northwind database as a native Mac app and as a web app, both written in FutureBasic and both made by App Builder Lite from the same database: customers, orders, products, suppliers and employees. The two apps, their full source and the database in one DMG. Free and open source (MIT).</p>
+<p><a class="button" href="../../downloads/Northwind-Lite-Apps-2026-12-20.dmg">Download (DMG, 66 MB)</a><a class="button secondary" href="../../app-builder/index.html">About App Builder</a></p>
+<p><img class="figure" src="Screenshot.png" alt="Northwind, the app"></p>
+<h2>What it shows</h2>
+<ul><li>A list and a form for every table, laid out in XIB files</li><li>A navigation bar of the business objects, and a toolbar: Search, New, Save, Delete, Refresh</li><li>Related records picked from a list (an order's customer, a product's supplier), their details a click away</li><li>Lists as a grid or as tiles; the record navigator: "Customer 6 of 91"</li><li>SQLite through the SQL Generator, business rules through LogicBank for FutureBasic</li><li>Light and dark mode with no code</li><li>The web app: the same pages in your browser - a page per table, its List and the Form of the row chosen, New, Save and Delete, the rules refusing what they should; themes, light and dark</li></ul>
+<h2>In the DMG</h2>
+<ul><li><strong>Northwind.app</strong>: the desktop app, built and ready to open. Drag it to Applications.</li><li><strong>Northwind Source</strong>: the FutureBasic project App Builder generated. Open it in FutureBasic (7.1 or later) and build it yourself.</li><li><strong>Northwind Web.app</strong>: the web app - the same data in your browser, served by the app itself on this Mac (http://127.0.0.1:8090/). It runs in the background; its menu bar icon has Open and Quit.</li><li><strong>Northwind Web Source</strong>: the web app's FutureBasic project, built with the Web Toolkit for FutureBasic.</li><li>The Northwind database (SQLite), inside the apps and beside the source. The first time an app runs it copies the data to ~/Library/Application Support/Northwind/, and your changes stay there.</li><li>LICENSE (MIT), NOTICE (where the data comes from), and a Read Me.</li></ul>
+<h2>Open it</h2>
+<p>Open the DMG and drag the apps to Applications. macOS may say the first time that it cannot check an app: open System Settings, Privacy &amp; Security, and click Open Anyway. Open the web app, then Open in its menu bar icon's menu: your browser shows it. No part of FutureBasic is in the DMG; to build the source you need FutureBasic on your Mac.</p>
+<h2>How it was made</h2>
+<p>App Builder for FutureBasic read the database (its tables, keys and relationships) and wrote every window, list, form and binding, with the business rules in <a href="../../logicbank/index.html">LogicBank for FutureBasic</a> and the queries through the <a href="../../sql-generator/index.html">SQL Generator</a>. Both modules are free on this site.</p>
+<p><a class="button" href="../../downloads/Northwind-Lite-Apps-2026-12-20.dmg">Download (DMG, 66 MB)</a></p>
+<p>Free, MIT. Made by Imagery Business Systems, LLC. <a href="../index.html">All examples</a> &middot; <a href="../../index.html">other FutureBasic tools</a> on this site.</p>
+</main>
+<footer>&copy; 2026 Imagery Business Systems, LLC. The SQL Generator, LogicBank for FutureBasic and the Web Toolkit for FutureBasic are free and open source (MIT).
+The Imagery name and logos are not licensed for reuse. FutureBasic is the work of its own authors.</footer>
+</body></html>

@@ -7,6 +7,7 @@
   --apps:#0b4bb3; --tools:#c81622; --link:#0b4bb3;
   --night:#071633; --night-2:#0d2a63; --night-3:#3a0f2b; --night-text:#ffffff; --night-soft:#b9c9e8; --night-line:#2c4678; --night-panel:#0d2148;
   --map-apps:#5b9bff; --map-tools:#ff5a62; --map-road:#ffc93c; --asphalt:#1d2c4a; --sign:#ffffff; --sign-text:#071633;
+  --photo-shade:linear-gradient(90deg,rgba(7,22,51,.9) 0%,rgba(7,22,51,.72) 42%,rgba(7,22,51,.12) 78%,transparent 100%); --photo-text:#ffffff;
   --shadow:0 16px 40px rgba(6,31,77,.14);
 }
 [data-theme="dark"] {
@@ -28,6 +29,7 @@
   --page:#fff7ec; --panel:#ffffff; --text:#1a1230; --soft:#5a4a6b; --line:#f0d4ae;
   --apps:#0b4bb3; --tools:#c81622; --link:#3b1a8f;
   --night:#24106a; --night-2:#0b4bb3; --night-3:#a3123f; --night-text:#ffffff; --night-soft:#e3d9ff; --night-line:#7a63d6; --night-panel:#31198a;
+  --photo-shade:linear-gradient(90deg,rgba(36,16,106,.92) 0%,rgba(59,26,143,.7) 42%,rgba(163,18,63,.15) 78%,transparent 100%);
   --map-apps:#6fd0ff; --map-tools:#ff8b6b; --map-road:#ffd84d; --asphalt:#190a4d;
   --shadow:0 16px 40px rgba(59,26,143,.2);
 }

@@ -1,0 +1,108 @@
+/* Copyright (c) 2026 Imagery Business Systems, LLC. */
+/* Layout and type on top of Bootstrap's grid. No colours here: they come from css/themes.css. */
+@font-face { font-family:"Space Grotesk"; src:url(../fonts/space-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight:300 700; font-display:swap; }
+@font-face { font-family:"Inter"; src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2"); font-weight:100 900; font-display:swap; }
+@font-face { font-family:"JetBrains Mono"; src:url(../fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); font-weight:100 800; font-display:swap; }
+
+html { scroll-padding-top:calc(var(--head) + 1rem); }
+body { background:var(--page); color:var(--text); font-family:"Inter",system-ui,sans-serif; font-size:1.0625rem; line-height:1.6; }
+h1, h2, h3, .brand { font-family:"Space Grotesk","Inter",sans-serif; font-weight:700; letter-spacing:-.015em; text-wrap:balance; }
+h1 { font-size:clamp(2.3rem,5.2vw,3.9rem); line-height:1.06; }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); line-height:1.15; margin-bottom:1rem; }
+h3 { font-size:1.35rem; margin-bottom:.9rem; }
+p { max-width:62ch; }
+a { color:var(--accent); text-underline-offset:.18em; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:4px; }
+.skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; z-index:30; background:var(--panel); padding:.5rem 1rem; }
+.soft { color:var(--soft); }
+section { padding:clamp(3rem,7vw,5.5rem) 0; }
+
+/* The dark band: masthead, opening and the stack's journey */
+.band { background:radial-gradient(60rem 34rem at 0% 45%,var(--band-2),transparent 70%),radial-gradient(60rem 34rem at 100% 10%,var(--band-3),transparent 70%),var(--band); color:var(--band-text); }
+.band a { color:var(--band-text); } .band .soft { color:var(--band-soft); } .band :focus-visible { outline-color:var(--band-accent); }
+/* The heading stays at the top of the window while the page scrolls under it. --head: its height */
+:root { --head:4.6rem; }
+.band.top { background:var(--band); position:sticky; top:0; z-index:20; border-bottom:1px solid var(--band-line); }
+.home { flex:none; border:1px solid var(--band-soft); border-radius:999px; padding:.3rem .95rem; font-size:.95rem; font-weight:600; text-decoration:none; white-space:nowrap; }
+.home:hover { background:var(--band-panel); border-color:var(--band-accent); }
+/* The blue fills the window when the page opens */
+.band.lower { min-height:min(calc(100svh - var(--head)),70rem); display:flex; flex-direction:column; justify-content:center; } .band.lower > .container { flex:none; }
+.masthead { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.5rem; padding-block:1.1rem; }
+.brand { display:flex; align-items:center; gap:.7rem; text-decoration:none; font-size:1.1rem; } .brand img { height:34px; width:auto; }
+.masthead nav { margin-left:auto; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.4rem; font-size:.95rem; } .masthead nav a { text-decoration:none; padding:.3rem 0; } .masthead nav a:hover { text-decoration:underline; }
+.masthead label { display:flex; align-items:center; gap:.45rem; color:var(--band-soft); }
+.masthead select { background:var(--band-panel); color:var(--band-text); border:1px solid var(--band-line); border-radius:8px; padding:.3rem .5rem; }
+/* A phone or a narrow window: one line for the name, one that slides sideways for the links */
+@media (max-width:1199.98px) {
+  :root { --head:6.6rem; }
+  .masthead { padding-block:.6rem; gap:.35rem .8rem; } .brand { min-width:0; } .band.top .wide { display:none; }
+  .masthead nav { margin-left:0; width:100%; flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; scrollbar-width:none; } .masthead nav::-webkit-scrollbar { display:none; }
+}
+@media (min-width:1200px) and (max-width:1399.98px) { .band.top .wide { display:none; } .masthead { gap:.75rem 1rem; } .masthead nav { column-gap:1.05rem; } }
+@media (max-width:399.98px) { .masthead { column-gap:.5rem; } .brand { font-size:.9rem; gap:.4rem; } .brand img { height:26px; } .home { padding:.25rem .6rem; font-size:.88rem; } }
+.opening { padding-block:clamp(2.2rem,5vw,4.2rem) clamp(2.5rem,5vw,4rem); }
+.opening em, .turn { font-style:normal; color:var(--band-accent); }
+.lead { font-size:1.2rem; font-weight:400; line-height:1.55; }
+.btn-main { display:inline-block; background:var(--accent); color:var(--on-accent); font-weight:600; text-decoration:none; padding:.75rem 1.4rem; border-radius:10px; border:1px solid transparent; }
+.band .btn-main { background:var(--band-accent); color:var(--on-band-accent); }
+.btn-main:hover { filter:brightness(1.08); }
+.btn-main.off { background:transparent; color:var(--soft); border:1px dashed var(--line); cursor:default; filter:none; }
+.shot { display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--line); box-shadow:var(--shadow); }
+.band .shot { border-color:var(--band-line); }
+
+/* One application, three states, joined by a line */
+.journey { padding-block:0 clamp(3rem,6vw,5rem); }
+.journey ol { list-style:none; margin:0; padding:0; display:grid; gap:2.2rem; }
+.journey ol > li { position:relative; background:var(--band-panel); border:1px solid var(--band-line); border-radius:16px; padding:1.4rem 1.5rem; min-width:0; }
+.journey ol > li + li::before { content:""; position:absolute; background:var(--band-accent); width:3px; height:2.2rem; top:-2.25rem; left:50%; }
+.journey h3 { font-size:1rem; font-weight:600; letter-spacing:0; color:var(--band-accent); margin-bottom:.9rem; }
+.journey .say { font-size:1.25rem; line-height:1.45; font-weight:500; margin:0; overflow-wrap:anywhere; }
+.journey pre { font:500 .87rem/1.75 "JetBrains Mono",ui-monospace,monospace; margin:0; color:var(--band-text); overflow-x:auto; }
+.journey ul { list-style:none; padding:0; margin:0; } .journey ul li { display:block; padding:.22rem 0 .22rem 1.8rem; position:relative; }
+.journey ul li::before { content:"\2713"; position:absolute; left:0; top:.22rem; width:auto; height:auto; background:none; color:var(--band-accent); font-weight:700; }
+.journey .after { margin:.9rem 0 0; padding-top:.8rem; border-top:1px solid var(--band-line); font-size:.92rem; color:var(--band-soft); }
+@media (min-width:992px) {
+  .journey ol { grid-template-columns:1fr 1.45fr 1fr; }
+  .journey ol > li + li::before { width:2.2rem; height:3px; left:-2.25rem; top:50%; }
+}
+
+/* What it does */
+.feature + .feature { margin-top:clamp(3rem,7vw,5.5rem); }
+/* Press Deploy (js/deploy-demo.js) */
+.parts { display:grid; grid-template-columns:1fr 1fr; gap:2rem .8rem; margin:1.4rem 0 1.6rem; } .parts .part:nth-child(n+3) { grid-column:1/-1; justify-self:center; width:min(100%,17rem); }
+.part { position:relative; border:2px dashed var(--line); border-radius:12px; padding:.7rem 1rem; text-align:center; background:var(--page); transition:border-color .3s; } .part small { display:block; color:var(--soft); }
+.part:nth-child(n+3)::before { content:""; position:absolute; left:50%; top:-2rem; height:calc(2rem - 2px); border-left:2px solid var(--line); }
+.part.work { border-color:var(--accent); } .part.ok { border:2px solid var(--mark); } .part.ok small { color:var(--mark); font-weight:600; }
+.log { list-style:none; margin:0; padding:1.1rem 1.2rem; min-height:23rem; height:100%; border-radius:12px; background:var(--band); color:var(--band-text); font:500 .87rem/1.5 "JetBrains Mono",ui-monospace,monospace; } .log:empty::before { content:"Ready when you are."; color:var(--band-soft); } @media (max-width:991.98px) { .log { min-height:0; } } .log li { padding:.28rem 0 .28rem 1.7rem; position:relative; } .log li::before { content:"\203A"; position:absolute; left:.2rem; color:var(--band-soft); } .log .ok { color:var(--band-accent); } .log .ok::before { content:"\2713"; color:inherit; }
+.boundary { background:var(--panel); border-block:1px solid var(--line); }
+.boundary dt { font-family:"Space Grotesk",sans-serif; font-size:1.15rem; margin-bottom:.3rem; } .boundary dd { color:var(--soft); margin:0; }
+
+/* Download */
+.get { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:clamp(1.3rem,3vw,2rem); }
+.get table { width:100%; } .get th, .get td { padding:.65rem .8rem .65rem 0; border-top:1px solid var(--line); vertical-align:top; } .get th { white-space:nowrap; }
+.get code, .steps code { font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.85em; overflow-wrap:anywhere; color:inherit; }
+.steps li { margin-bottom:.7rem; padding-left:.3rem; max-width:60ch; } .steps li::marker { color:var(--mark); font-weight:700; }
+.ask { background:var(--panel); border-top:1px solid var(--line); }
+details { border-bottom:1px solid var(--line); padding:.9rem 0; } summary { font-weight:600; cursor:pointer; } details p { margin:.6rem 0 0; color:var(--soft); }
+
+/* The family: the same strip belongs on each Imagery tool's site */
+.family { list-style:none; margin:0; padding:0; display:grid; gap:1.2rem; }
+.family > li { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:1.5rem; display:flex; flex-direction:column; }
+.family .here { border-color:var(--accent); }
+.family p { color:var(--soft); } .family .go { margin:auto 0 0; color:var(--text); }
+.tag { align-self:flex-start; display:inline-block; font-size:.8rem; font-weight:600; padding:.1rem .65rem; border-radius:999px; border:1px solid var(--line); color:var(--soft); margin-bottom:.8rem; }
+.tag.yes { color:var(--mark); border-color:var(--mark); }
+@media (min-width:992px) { .family { grid-template-columns:repeat(3,1fr); } }
+.states { width:100%; } .states th, .states td { padding:.8rem 1rem .8rem 0; border-top:1px solid var(--line); vertical-align:top; } .states th { width:34%; } .states td:last-child { white-space:nowrap; text-align:right; padding-right:0; }
+.states .tag { margin:0; }
+@media (max-width:575.98px) { .states tr { display:block; border-top:1px solid var(--line); padding:.7rem 0; } .states th, .states td, .states td:last-child { display:block; width:auto; white-space:normal; border:0; padding:.15rem 0; text-align:left; } }
+/* The guide (lite.html, made by tools/guide.py) */
+.guide { max-width:62rem; padding-block:clamp(2rem,5vw,3.5rem); } .guide > p, .guide > ol { max-width:72ch; }
+.guide h1 { font-size:clamp(2rem,4vw,2.9rem); margin-bottom:1.2rem; } .guide h2 { margin-top:3.5rem; } .guide h3 { margin-top:2.2rem; }
+.guide a { overflow-wrap:anywhere; }
+.guide .shot { margin:1rem 0 2rem; } .guide hr { border-color:var(--line); opacity:1; margin:2.5rem 0 0; }
+.guide blockquote { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:1rem 1.2rem; margin:1.5rem 0; } .guide blockquote p { margin:0; }
+.guide pre { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:.9rem 1.1rem; overflow-x:auto; } .guide code { color:inherit; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.88em; overflow-wrap:anywhere; }
+.guide .table-wrap { overflow-x:auto; margin:1.2rem 0 1.8rem; } .guide table { width:100%; } .guide th, .guide td { padding:.65rem 1rem .65rem 0; border-top:1px solid var(--line); vertical-align:top; } .guide thead th { border-top:0; color:var(--soft); font-weight:600; }
+footer { border-top:1px solid var(--line); padding:2rem 0 3rem; color:var(--soft); font-size:.92rem; } footer p { max-width:85ch; }
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }

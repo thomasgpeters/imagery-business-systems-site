@@ -1,0 +1,27 @@
+/* Copyright (c) 2026 Imagery Business Systems, LLC. All rights reserved.
+   Imagery Service Center page only: the hero picture (a job's labor and parts, and the mechanic's screen). Layout and colours come from the shared overview.css and themes.css tokens. */
+
+.job-body { padding: 12px 14px 14px; font-size: 13px; }
+.job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
+.job-head b { font-size: 15px; }
+.job-head span { color: var(--muted); }
+.job-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.job-tabs span { padding: 3px 10px; border-radius: 999px; background: var(--mock-head); font-weight: 600; }
+.job-tabs span.on { background: var(--brand); color: var(--brand-ink); }
+.job-lines { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 0 12px; align-items: center; }
+.job-lines > div { padding: 6px 0; border-bottom: 1px solid var(--mock-line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.job-lines .hd { font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.job-lines .num { text-align: right; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--on-color); }
+.pill.done { background: var(--st-available); }
+.pill.doing { background: var(--brand); }
+.pill.wait { background: var(--accent); }
+.job-total { display: flex; justify-content: space-between; margin-top: 10px; font-weight: 700; }
+.parts-bar { height: 8px; border-radius: 999px; background: var(--mock-line); overflow: hidden; margin: 4px 10px 0; }
+.parts-bar i { display: block; height: 100%; width: 66%; background: var(--st-available); }
+.kiosk-tile { margin: 8px 10px 0; line-height: 1.35; }
+.kiosk-tile small { display: block; color: var(--muted); }
+@media (max-width: 560px) { .job-lines .hide-sm { display: none; } .job-lines { grid-template-columns: minmax(0, 1fr) auto auto; } }
+
+/* The hero picture: the job sits left and the mechanic's screen to its right, so the screen hides no column */
+@media (min-width: 561px) { .sc-scene .board { width: calc(100% - 184px); } .sc-scene .phone { width: 180px; } }

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imagery MyDocuments: drop a file, say yes, and it is filed</title>
+<meta name="description" content="A free Mac app that watches a folder, suggests where each new file belongs, and files it when you agree. Nothing is ever deleted or overwritten.">
+<meta property="og:title" content="Imagery MyDocuments">
+<meta property="og:description" content="Drop a file in a folder. MyDocuments says where it belongs, and files it when you agree.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thomasgpeters.github.io/imagery-business-systems-site/mydocuments/">
+<meta property="og:image" content="https://thomasgpeters.github.io/imagery-business-systems-site/mydocuments/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="../css/contact.css">
+<script src="js/theme.js"></script>
+<script src="../js/contact.js" data-product="MyDocuments" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to the content</a>
+<div class="band top">
+<header class="container masthead">
+  <a class="home" href="../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> <span class="wide">Imagery </span>Home</a>
+  <a class="brand" href="#top"><img src="images/imagery_mark_white.png" alt="">Imagery MyDocuments</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a><a href="#download">Download</a><a href="#questions">Questions</a><a href="#contact">Contact</a>
+    <label hidden>Theme <select id="theme"><option value="base">Base</option><option value="light">Light</option><option value="dark">Dark</option><option value="colorful">Colorful</option></select></label>
+  </nav>
+</header>
+</div>
+<div class="band lower">
+<div class="container opening" id="top">
+  <h1>Drop a file. Say yes. It is filed.</h1>
+  <p class="lead soft mt-4">MyDocuments watches a folder on your Mac. When a file lands there, it suggests where the file belongs. Agree, and it moves the file into the right folder for you.</p>
+  <p class="mt-4 mb-0"><a class="btn-main" href="#download">Get it for Mac, free</a></p>
+  <ul class="sorted" aria-label="Examples: the file you drop, and the folder it goes to">
+    <li><span class="file">Invoice Hartwell Plumbing.pdf</span><span class="way" aria-hidden="true"></span><span class="place">Finance / Invoices / 2026</span></li>
+    <li><span class="file">Garden in October.png</span><span class="way" aria-hidden="true"></span><span class="place">Photos / 2026 / 12</span></li>
+    <li><span class="file">Lease agreement 12 Mill Lane.pdf</span><span class="way" aria-hidden="true"></span><span class="place">Contracts / 2026</span></li>
+    <li><span class="file">Bank statement November.pdf</span><span class="way" aria-hidden="true"></span><span class="place">Finance / Statements / 2026</span></li>
+    <li><span class="file">Household budget.csv</span><span class="way" aria-hidden="true"></span><span class="place">Spreadsheets / 2026</span></li>
+  </ul>
+</div>
+</div>
+<main id="main">
+<section id="try"><div class="container">
+  <div class="row g-4 g-lg-5 align-items-center">
+    <div class="col-lg-5"><h2>What would it do with yours?</h2>
+      <p>Type the name of a file that has been sitting on your desktop, or drop the file on the box. You'll see the folder MyDocuments would suggest, and why.</p>
+      <p class="soft">These are the fifteen rules it starts with. In the app you can change them or add your own. This page reads only the name and the date; your file isn't opened or sent anywhere.</p></div>
+    <div class="col-lg-7"><div id="try-box" class="get try" hidden>
+      <label for="try-name">File name</label>
+      <input id="try-name" type="text" value="Receipt new tires.pdf" autocomplete="off" spellcheck="false">
+      <p class="chips">Or one of these: <button type="button" data-name="IMG_4471.heic">IMG_4471.heic</button><button type="button" data-name="Roofing contract signed.pdf">Roofing contract signed.pdf</button><button type="button" data-name="Screenshot 9.41.png">Screenshot 9.41.png</button><button type="button" data-name="scan0007.pdf">scan0007.pdf</button></p>
+      <div class="try-out" aria-live="polite">
+        <p class="place"></p>
+        <div class="meter" aria-hidden="true"><i></i></div>
+        <p class="mb-0"><strong class="sure"></strong> <span class="why soft"></span></p>
+      </div>
+    </div><noscript><img class="shot" src="images/waiting.webp" width="1600" height="1037" alt="The Dropped files list with its suggestions"></noscript></div>
+  </div>
+</div><script src="js/try.js" defer></script></section>
+
+<section id="how" class="alt"><div class="container">
+  <div class="row g-4 g-lg-5 align-items-center feature">
+    <div class="col-lg-5"><h2>It suggests a place</h2>
+      <p>Each new file waits in a list with a suggestion and how sure MyDocuments is of it. It goes by the file's name and kind.</p>
+      <p>Fifteen everyday categories are ready when you start: invoices, receipts, statements, tax, contracts, photos and more.</p></div>
+    <div class="col-lg-7"><img class="shot" src="images/waiting.webp" width="1600" height="1037" alt="The Dropped files list: a bank statement, a report and a photo, each with a suggested category and the buttons Approve, Reject and Set aside"></div>
+  </div>
+  <div class="row g-4 g-lg-5 align-items-center feature">
+    <div class="col-lg-5 order-lg-2"><h2>You decide</h2>
+      <p>Approve the suggestion, or pick another category first. Until you approve a file, it stays exactly where you put it.</p></div>
+    <div class="col-lg-7 order-lg-1"><img class="shot" loading="lazy" src="images/approve.webp" width="1600" height="1037" alt="The approval question: where does Invoice Hartwell Plumbing.pdf belong? Invoices is chosen"></div>
+  </div>
+  <div class="row g-4 g-lg-5 align-items-center feature">
+    <div class="col-lg-5"><h2>Changed your mind? Put it back</h2>
+      <p>The Filed list shows where every file went and who approved it. One button returns a file to where it was.</p></div>
+    <div class="col-lg-7"><img class="shot" loading="lazy" src="images/filed.webp" width="1600" height="1037" alt="The Filed list: a bank statement and a photo, the folder each moved to, and a Put it back button"></div>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <h2 class="mb-4">Your files stay yours</h2>
+  <dl class="row g-4 mb-0 promise">
+    <div class="col-md-6 col-lg-3"><dt>Nothing is deleted</dt><dd>MyDocuments moves files. It never deletes one.</dd></div>
+    <div class="col-md-6 col-lg-3"><dt>Nothing is overwritten</dt><dd>A file never replaces another file of the same name.</dd></div>
+    <div class="col-md-6 col-lg-3"><dt>It all stays on your Mac</dt><dd>No account and no cloud service. Your files and their history stay where you keep them.</dd></div>
+    <div class="col-md-6 col-lg-3"><dt>Ordinary folders</dt><dd>Filed documents are normal files in Finder. Stop using the app and they are all still there.</dd></div>
+  </dl>
+</div></section>
+
+<section id="download" class="alt"><div class="container"><div class="row gx-4 gx-lg-5 gy-5">
+  <div class="col-lg-6"><div class="get">
+    <h2>Download MyDocuments for Mac</h2>
+    <p>Free, for your own drive and for the shared folders on your network. This is an early release.</p>
+    <!-- download:start (tools/set_download.py replaces everything down to download:end) -->
+    <p>The download is coming soon.</p>
+    <p><button type="button" class="btn-main" data-contact data-message="Please tell me when MyDocuments is ready to download.">Tell me when it's ready</button></p>
+    <!-- download:end -->
+    <table class="mt-3"><tbody>
+      <tr><th scope="row">Mac</th><td>Apple Silicon, macOS 13 or newer</td></tr>
+      <tr><th scope="row">To install first</th><td>Nothing. Everything it needs is in the app.</td></tr>
+      <tr><th scope="row">Price</th><td>Free, with no licence key</td></tr>
+    </tbody></table>
+  </div></div>
+  <div class="col-lg-6">
+    <h3>Setting it up</h3>
+    <ol class="steps">
+      <li>Open the DMG and drag Imagery MyDocuments to Applications.</li>
+      <li>Open the app. Enter your name and choose the folder to watch.</li>
+      <li>Press <strong>Set up</strong>. It takes about a minute. If macOS asks whether the app may use the folder, choose Allow.</li>
+      <li>Drop a file in the folder and see what it suggests.</li>
+    </ol>
+    <img class="shot mt-4" loading="lazy" src="images/setup.webp" width="1500" height="1183" alt="The setup page: your name, and the folder to watch: a new folder, Downloads or another one">
+  </div>
+</div></div></section>
+
+<section id="questions"><div class="container"><div class="row gx-4 gx-lg-5 gy-5">
+  <div class="col-lg-4"><h2>Questions</h2></div>
+  <div class="col-lg-8">
+    <details><summary>Can it watch my Downloads folder?</summary><p>Yes. You choose the folder when you set it up, and you can add more in Settings. It can also suggest places for the files that are already there.</p></details>
+    <details><summary>Does it work with a shared folder on our network?</summary><p>Yes, at no charge. When the shared folder is not connected, MyDocuments waits and carries on once it is back.</p></details>
+    <details><summary>Can it sort a whole drive for me?</summary><p>Not yet. Today it files what lands in the folders it watches, one approval at a time.</p></details>
+    <details><summary>Does it have to stay open?</summary><p>No. Close the window and it keeps watching. The icon in the menu bar opens it, stops it and starts it again.</p></details>
+    <details><summary>Our company needs shared records, not only folders. Is there more?</summary><p>Yes. MyDocuments is also the client for Imagery ECM, our document server for organizations: approved files are then sent to ECM. Connecting to it needs an Imagery ECM licence. <a href="../" data-contact="Imagery ECM">Ask us about it</a>.</p></details>
+    <details><summary>Is there a Windows version?</summary><p>No. The Mac comes first.</p></details>
+  </div>
+</div></div></section>
+<section id="contact" class="band"><div class="container d-lg-flex align-items-center justify-content-between">
+  <div><h2>A question, or files that won't sort?</h2><p class="lead soft mb-lg-0">Tell us what you'd like MyDocuments to file for you, at home or at work.</p></div>
+  <p class="mb-0 flex-shrink-0"><button type="button" class="btn-main" data-contact>Get in touch</button></p>
+</div></section>
+</main>
+<footer><div class="container">
+  <p>&copy; 2026 <a href="../">Imagery Business Systems, LLC</a>. The pictures show MyDocuments with sample files.</p>
+  <p class="mb-0">Mac, macOS and Finder are trademarks of Apple Inc. The Imagery name and logos are not licensed for reuse.</p>
+</div></footer>
+</body>
+</html>

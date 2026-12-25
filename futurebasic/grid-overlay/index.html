@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Grid Overlay &middot; Imagery Business Systems for FutureBasic</title>
+<meta name="description" content="A record&#x27;s details in an overlay beside a grid&#x27;s row or a tile: click the info button, see the contact&#x27;s address; click elsewhere and it closes. Contacts as dictionaries, no database.">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../../css/contact.css"><link rel="icon" type="image/png" href="../images/favicon.png">
+<script src="../../js/contact.js" data-product="App Builder for FutureBasic" defer></script></head>
+<body>
+<header><a class="home" href="../../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> Imagery Home</a><a href="../index.html"><picture><source srcset="../images/imagery_logo_white.png" media="(prefers-color-scheme: dark)"><img src="../images/imagery_logo.png" alt="Imagery Business Systems"></picture></a>
+<a class="site" href="../index.html">FutureBasic tools</a>
+<nav><a href="../sql-generator/index.html">SQL Generator</a><a href="../logicbank/index.html">LogicBank</a><a href="../web-toolkit/index.html">Web Toolkit</a><a href="../app-builder/index.html">App Builder</a><a href="../samples/index.html">Samples</a><button type="button" class="button" data-contact>Get in touch</button></nav></header>
+<main>
+<span class="tag">free example &middot; MIT</span>
+<h1>Sample Grid Overlay</h1>
+<p class="lead">An info button in every row of a grid, and on every tile: click it and the contact's address opens in an overlay beside it. The overlay is part of the apps App Builder for FutureBasic generates (an Overlay part in the Page Designer, Professional edition); this is the same code, shared on its own.</p>
+<p><a class="button" href="../downloads/Grid-Overlay-Example-2026-12-20.dmg">Download the app and source (DMG, 3.1 MB)</a><a class="button secondary" href="../downloads/Grid-Overlay-Example-2026-12-14.zip">Download the source (zip, 1641 KB)</a><a class="button secondary" href="readme.html">Read the README</a></p>
+<figure><img class="figure" src="Screenshot.png" alt="Sample Grid Overlay: The grid: a contact&#x27;s address in the overlay beside the row clicked" loading="lazy"><figcaption>The grid: a contact's address in the overlay beside the row clicked</figcaption></figure>
+<p>Switch Grid to Tiles and the same twelve contacts are laid out as tiles, like a grid bag: each tile is an FB box with rounded corners holding a person symbol, the name and the details, made in code from the same dictionaries the grid shows. As many tiles fit across as the window allows; make the window wider or narrower and they reflow, row by row, under a cool grey that follows light and dark mode.</p>
+<p>Each tile has its own info button with a tag of its own, so the handler knows the contact from the tag alone. The overlay opens beside that button exactly as it does beside a grid row: the same RowOverlayShow, the same FB popover, no Objective-C.</p>
+<figure><img class="figure" src="Screenshot-Tiles.png" alt="Sample Grid Overlay: The same contacts as tiles, as many across as fit, on a cool grey" loading="lazy"><figcaption>The same contacts as tiles, as many across as fit, on a cool grey</figcaption></figure>
+<h2>What it shows</h2>
+<ul><li>A button in a view-based table cell, and how FB tells you which row it was in (TableViewRowForView)</li><li>FB's own popover statement anchored to the button clicked: a heading, titles and values laid out to fit, closed by a click elsewhere - no Objective-C</li><li>A person symbol in the first column, a colour for each contact</li><li>The same records as tiles, as many across as fit the window, with the same overlay</li><li>Records kept in the app as dictionaries: no database</li><li>Light and dark mode with no code</li></ul>
+<h2>In the download</h2>
+<table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>GridOverlayExample.fbeproj</code></td><td>the FB project: open it and run</td></tr><tr><td><code>Row Overlay.incl</code></td><td>the module: RowOverlayButton and RowOverlayShow</td></tr><tr><td><code>AppIcon.icns</code></td><td>the app icon: the Imagery mark, as App Builder and the apps it makes</td></tr><tr><td><code>Window.xib</code></td><td>the window: logo, title, paragraph, the contacts grid</td></tr><tr><td><code>Sample Contacts.incl</code></td><td>twelve made-up contacts as dictionaries</td></tr><tr><td><code>Contacts Grid.incl, Contact Tiles.incl</code></td><td>the grid and the tiles</td></tr><tr><td><code>README.md</code></td><td>how it works, and how to use the overlay in your app</td></tr></tbody></table>
+<h2>Run it</h2>
+<p>Unzip, open GridOverlayExample.fbeproj in FutureBasic and run it. Click the info button beside a name; then switch to Tiles and do the same.</p>
+<p><a class="button" href="../downloads/Grid-Overlay-Example-2026-12-20.dmg">Download the app and source (DMG, 3.1 MB)</a></p>
+<p>Free, MIT. Made by Imagery Business Systems, LLC, along with the <a href="../index.html">other FutureBasic tools</a> on this site.</p>
+</main>
+<footer>&copy; 2026 Imagery Business Systems, LLC. The SQL Generator, LogicBank for FutureBasic and the Web Toolkit for FutureBasic are free and open source (MIT).
+The Imagery name and logos are not licensed for reuse. FutureBasic is the work of its own authors.</footer>
+</body></html>

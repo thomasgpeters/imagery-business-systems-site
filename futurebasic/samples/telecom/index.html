@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telecom sample &middot; Imagery Business Systems for FutureBasic</title>
+<meta name="description" content="A mobile carrier&#x27;s travel plans, priced from its roaming agreements.">
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../../../css/contact.css"><link rel="icon" type="image/png" href="../../images/favicon.png">
+<script src="../../../js/contact.js" data-product="App Builder for FutureBasic" defer></script></head>
+<body>
+<header><a class="home" href="../../../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> Imagery Home</a><a href="../../index.html"><picture><source srcset="../../images/imagery_logo_white.png" media="(prefers-color-scheme: dark)"><img src="../../images/imagery_logo.png" alt="Imagery Business Systems"></picture></a>
+<a class="site" href="../../index.html">FutureBasic tools</a>
+<nav><a href="../../sql-generator/index.html">SQL Generator</a><a href="../../logicbank/index.html">LogicBank</a><a href="../../web-toolkit/index.html">Web Toolkit</a><a href="../../app-builder/index.html">App Builder</a><a href="../../samples/index.html">Samples</a><button type="button" class="button" data-contact>Get in touch</button></nav></header>
+<main>
+<h1 id="telecom-sample-northstar-mobile">Telecom sample: Northstar Mobile</h1>
+<p><a class="button" href="../../downloads/Telecom-Sample-2026-11-29.zip">Download the sample (zip)</a></p>
+<p>This is a second sample model for App Builder for FutureBasic, to sit beside Northwind. It's a mobile carrier (made up) with its customers, accounts, plans and phones, and with <strong>travel plans</strong> priced from its <strong>roaming agreements</strong> with partner networks abroad (also made up, though set in real countries). We built it to show LogicBank for FutureBasic on a real-world case that's quite unlike orders and products.</p>
+<h2 id="user-stories">User stories</h2>
+<ul><li>As a customer going abroad, I describe my trip (the countries, and my dates in each) and see what a travel plan costs before I buy it.</li><li>As a customer, I buy the travel plan, and it's billed to my account, unless that would take me over my credit limit.</li><li>As a customer, I cancel a trip I bought, and it comes off my bill.</li><li>As a family on a shared plan, we see how much of our data we've used, and how much we're over.</li><li>As the carrier's pricing team, when a partner network changes its rates, or we change a zone's markup, every country's day price follows, while the quotes customers already have keep their prices.</li><li>As the carrier, I never sell a trip to a country where we have no partner network, nor to a suspended phone.</li><li>As an account manager, I add a phone to a plan only when the plan has a free line.</li></ul>
+<h2 id="the-model">The model</h2>
+<pre><code>Customer ─&lt; Account ─&lt; Plan &gt;─ PlanOffer (the catalog: data, minutes, texts, price, lines, home zone)
+                        │
+                        └─&lt; Phone ─&lt; Usage
+                              └─&lt; TravelPlan ─&lt; TravelPlanCountry &gt;─ Country &gt;─ Zone (markup)
+                                                                        │
+                              PartnerNetwork ─&lt; RoamingAgreement ───────┘ (the country's preferred agreement)</code></pre>
+<p>A phone belongs to a plan (a family plan shares its data). A travel plan is a trip: its dates, and the countries visited with their own dates. Countries are grouped in zones, and the plan's home zone needs no travel plan.</p>
+<h2 id="the-rules-39-every-one-tested">The rules (39, every one tested)</h2>
+<p>The pricing engine is made entirely of rules over data, with no code of its own.</p>
+<ul><li><code>Country.CostPerDay</code> is a typical day abroad (0.5 GB, 30 minutes, 20 texts) at the rates of the country's <strong>preferred roaming agreement</strong>, recomputed whenever that agreement's rates change.</li><li><code>Country.DayPrice</code> is CostPerDay × the <strong>zone's markup</strong>, rounded up to the next 5.</li><li>A trip's country <strong>copies</strong> the day price when it's added, so a quote keeps its price when rates change later. It's <strong>free in the home zone</strong>, and <code>Amount</code> = Days × DayPrice.</li><li><code>TravelPlan.Price</code> = the sum of its countries; <code>Days</code> comes from its dates.</li></ul>
+<p><strong>What the account owes.</strong> Purchased travel plans add up from phone to plan to account (<code>Phone.TravelTotal</code>, <code>Plan.TravelTotal</code>, <code>Account.TravelCharges</code>), alongside the plans' monthly prices (<code>Account.MonthlyCharges</code>, each copied from its offer). <code>Account.Balance</code> is their sum and has to stay within the <strong>credit limit</strong>, which is why buying a trip can be refused.</p>
+<p><strong>Checks.</strong> A trip's countries fall within its dates, and you leave after you arrive. A country abroad needs a partner network (Kenya has none, so there's no service there). A suspended phone can get a quote but can't buy it. A plan holds at most its offer's lines, and agreement dates are in order with rates that aren't negative.</p>
+<p><strong>Usage.</strong> Data adds up from usage to phone to the plan's shared allowance, and <code>Plan.DataOverGB</code> is how much is over (never on an unlimited plan).</p>
+<p><strong>Deleting.</strong> A trip takes its countries with it, and a phone takes its usage and trips. An account with plans, or a plan with phones, can't be deleted.</p>
+<h2 id="files">Files</h2>
+<table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><code>schema.sql</code></td><td>the tables (the source of truth)</td></tr><tr><td><code>lookup.sql</code></td><td>the <strong>lookup data</strong> that stays: zones, countries, partner networks, roaming agreements, plan offers</td></tr><tr><td><code>sample.sql</code></td><td>the <strong>sample data</strong>, the demo scenario: customers, accounts, plans, phones, usage, travel plans</td></tr><tr><td><code>purge_sample.sql</code></td><td>removes the sample data and keeps the lookup data</td></tr><tr><td><code>telecom.sqlite</code></td><td>the database, with every row put in through the rules</td></tr><tr><td><code>build_db.py</code></td><td>makes <code>telecom.sqlite</code> from the three files; <code>--lookup-only</code> for an empty carrier, ready to use</td></tr><tr><td><code>telecom_rules.py</code></td><td>the rules, run here by <code>tools/logic_reference.py</code>'s engine (LogicBank for FutureBasic, function for function)</td></tr><tr><td><code>test_rules.py</code></td><td>32 scenarios (and the purge); <code>--prove</code> leaves each rule out in turn and needs a scenario to fail</td></tr><tr><td><code>Rules.incl</code></td><td>the same rules in FutureBasic, for the generated app</td></tr></tbody></table>
+<h2 id="building-the-app">Building the app</h2>
+<ol><li>In Studio for FB: <strong>New Project</strong> → choose <code>samples/Telecom/telecom.sqlite</code> → Create.</li><li><strong>Generate App.</strong></li><li>Copy <code>samples/Telecom/Rules.incl</code> over the generated app's <code>FBapp/Rules.incl</code> (it's the starting template, and it's never overwritten after that).</li><li>Open the generated project in FutureBasic and build. In the app, buy a quoted trip (Status Q → P) and watch the account's balance, or try one that goes over the credit limit.</li></ol>
+<h2 id="checking-the-rules-here">Checking the rules here</h2>
+<pre><code>python3 samples/Telecom/build_db.py            # remake telecom.sqlite (--lookup-only: without the demo scenario)
+python3 samples/Telecom/test_rules.py          # 32 scenarios
+python3 samples/Telecom/test_rules.py --prove  # 39 rules, each tested</code></pre>
+<p><code>tools/run_tests.sh</code> runs both, and lints <code>Rules.incl</code> with the runtime.</p>
+</main>
+<footer>&copy; 2026 Imagery Business Systems, LLC. The SQL Generator, LogicBank for FutureBasic and the Web Toolkit for FutureBasic are free and open source (MIT).
+The Imagery name and logos are not licensed for reuse. FutureBasic is the work of its own authors.</footer>
+</body></html>

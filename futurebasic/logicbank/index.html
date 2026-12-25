@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogicBank for FutureBasic &middot; Imagery Business Systems for FutureBasic</title>
+<meta name="description" content="Your business logic, looked after in one place. Sums, counts, formulas, copies, constraints and delete actions are declared once and enforced on every save. It works like your bank: what you put in, you can take out, and the arithmetic is done for you.">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../../css/contact.css"><link rel="icon" type="image/png" href="../images/favicon.png">
+<script src="../../js/contact.js" data-product="App Builder for FutureBasic" defer></script></head>
+<body>
+<header><a class="home" href="../../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> Imagery Home</a><a href="../index.html"><picture><source srcset="../images/imagery_logo_white.png" media="(prefers-color-scheme: dark)"><img src="../images/imagery_logo.png" alt="Imagery Business Systems"></picture></a>
+<a class="site" href="../index.html">FutureBasic tools</a>
+<nav><a href="../sql-generator/index.html">SQL Generator</a><a href="../logicbank/index.html">LogicBank</a><a href="../web-toolkit/index.html">Web Toolkit</a><a href="../app-builder/index.html">App Builder</a><a href="../samples/index.html">Samples</a><button type="button" class="button" data-contact>Get in touch</button></nav></header>
+<main>
+<span class="tag">free module &middot; MIT</span>
+<h1>LogicBank for FutureBasic</h1>
+<p class="lead">Business rules for your FutureBasic app, declared once and enforced on every save. Say what must be true (an order's total is the sum of its items; a balance never goes over the credit limit) and the engine keeps it true, whatever changes and in whatever order.</p>
+<p><a class="button" href="../downloads/LogicBank-for-FutureBasic-2026-12-20.dmg">Download the apps and source (DMG, 3.1 MB)</a><a class="button secondary" href="../downloads/LogicBank-for-FutureBasic-Example-App-2026-12-20.zip">Download the source (zip)</a><a class="button secondary" href="readme.html">Read the README</a><a class="button secondary" href="../help/logicbank/index.html">Read the user guide</a></p>
+<p><img class="figure" src="Picture.png" alt="LogicBank for FutureBasic: the example&#x27;s rules"></p>
+<h2>What it does</h2>
+<ul><li>Sums and counts kept up to date on the parent, as children are added, changed or deleted</li><li>Formulas, and values copied from a parent</li><li>Constraints: a save that breaks one is refused and rolled back, with a message you can show</li><li>Parent checks and delete actions (prevent, or delete the children)</li><li>Rules written as FB functions; the engine is FB too</li><li>Works with data in memory or in SQLite (with the SQL Generator)</li><li>Its acceptance tests as an app: run the suites, then trace any result back through the rules' code</li></ul>
+<h2>The downloads</h2>
+<ul><li><strong>The DMG</strong>: everything in one download: the example app and the Logic Test, built to run on Apple silicon and Intel Macs; their projects; the Starter project to begin your own app from; a README that says where to start</li><li><strong>The example app</strong>: the module and an example on Customer, Order and Item with no database: the rules in plain words, and a story of thirteen saves run a step at a time; a Help window with the user guide. With it, the Logic Test: the engine's acceptance tests on Northwind in SQLite, four suites to tick, Passed in green and FAILED in red, and Trace Rules - every step the engine took and the FB code of each rule involved</li><li><strong>The Starter</strong>: a project to start your own app from: the module, a Customer / Order model, its rules in one file, and a window that tries five saves - two kept, three refused with the reason</li></ul>
+<p><a class="button" href="../downloads/LogicBank-for-FutureBasic-2026-12-20.dmg">Download the apps and source (DMG, 3.1 MB)</a></p>
+<p>Free, MIT: use it in free or commercial apps, change it, share it. Made by Imagery Business Systems, LLC, along with the <a href="../index.html">other FutureBasic tools</a> on this site.</p>
+</main>
+<footer>&copy; 2026 Imagery Business Systems, LLC. The SQL Generator, LogicBank for FutureBasic and the Web Toolkit for FutureBasic are free and open source (MIT).
+The Imagery name and logos are not licensed for reuse. FutureBasic is the work of its own authors.</footer>
+</body></html>
