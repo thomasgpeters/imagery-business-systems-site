@@ -1,7 +1,7 @@
 # Imagery Business Systems website
 
 The company's site, with every product in a folder of its own.
-Address: <https://thomasgpeters.github.io/imagery-business-systems-site/> (`tools/address.txt`)
+Address: <https://imagery-business-systems.com/> (`tools/address.txt`)
 
 Plain files, nothing to build. No cookies, no tracking, nothing loaded from another server. The contact form sends what a visitor typed to our
 License Server, which emails it to us (its `docs/WEBSITE_FORMS.md`); nothing is sent before they press Send.
@@ -37,6 +37,7 @@ Open `press/index.html` and copy the block in the comment. It says what to fill 
 | `css/site.css` | layout and type of the pages made here; no colours. `.photo` is the picture that stays behind while the page scrolls over it |
 | `js/theme.js` | the theme menu; remembers the choice in the browser |
 | `js/contact.js`, `css/contact.css` | the contact form of every page. A new product goes in the list at the top of `contact.js`. `tools/copy_contact_form.py` copies it to the old sites |
+| `CNAME` | the domain, for GitHub Pages; keep it |
 | `tools/site.py` | brings products in; writes `sitemap.xml`, `robots.txt`, `404.html`'s address and the pages that forward old addresses; changes the site's address |
 | `images/`, `fonts/`, `vendor/bootstrap/` | pictures with sample data, Overpass (OFL), Bootstrap 5.3.3 (MIT) |
 

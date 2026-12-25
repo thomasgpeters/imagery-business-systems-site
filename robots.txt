@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://thomasgpeters.github.io/imagery-business-systems-site/sitemap.xml
+Sitemap: https://imagery-business-systems.com/sitemap.xml
