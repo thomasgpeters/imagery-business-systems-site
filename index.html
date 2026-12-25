@@ -35,14 +35,14 @@
     <p class="lead soft">We make applications for trucking fleets, repair shops and the skilled trades, and the tools to build applications like them. Pick a stop.</p>
   </div>
   <div class="container map">
-    <ul class="legend"><li><i></i>Applications</li><li><i class="t"></i>Tools to build with</li></ul>
+    <ul class="legend"><li><i></i>Applications</li><li><i class="t"></i>Tools</li></ul>
     <div class="plan">
       <svg viewBox="0 0 1200 560" aria-hidden="true" focusable="false">
         <path class="line edge" d="M-900 290H2100"/><path class="line tarmac" d="M-900 290H2100"/><path class="line stripe" d="M-900 290H2100"/>
         <g class="moving"><g><rect class="truck-b" x="-62" y="-13" width="44" height="21" rx="2"/><path class="truck-c" d="M-15 -8h12l8 9v7h-20z"/><circle class="truck-w" cx="-52" cy="9" r="4.5"/><circle class="truck-w" cx="-40" cy="9" r="4.5"/><circle class="truck-w" cx="-4" cy="9" r="4.5"/><animateMotion dur="26s" repeatCount="indefinite" path="M-300 288H1600"/></g></g>
-        <path class="line a" id="lineA" d="M140 150H460L740 430H930"/><path class="line t" id="lineT" d="M140 430H460L740 150H930"/>
-        <g class="moving"><circle class="spark" r="4.5"><animateMotion dur="7s" repeatCount="indefinite" path="M140 150H460L740 430H930"/></circle><circle class="spark" r="4.5"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite" path="M140 430H460L740 150H930"/></circle></g>
-        <g class="line" stroke-width="7"><circle class="dot a" cx="140" cy="150" r="15"/><circle class="dot a" cx="410" cy="150" r="15"/><circle class="dot a" cx="930" cy="430" r="15"/><circle class="dot t" cx="140" cy="430" r="15"/><circle class="dot t" cx="410" cy="430" r="15"/><circle class="dot t" cx="930" cy="150" r="15"/></g>
+        <path class="line a" id="lineA" d="M140 150H460L740 430H930"/><path class="line t" id="lineT" d="M140 430H460L740 150H1080"/>
+        <g class="moving"><circle class="spark" r="4.5"><animateMotion dur="7s" repeatCount="indefinite" path="M140 150H460L740 430H930"/></circle><circle class="spark" r="4.5"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite" path="M140 430H460L740 150H1080"/></circle></g>
+        <g class="line" stroke-width="7"><circle class="dot a" cx="140" cy="150" r="15"/><circle class="dot a" cx="410" cy="150" r="15"/><circle class="dot a" cx="930" cy="430" r="15"/><circle class="dot t" cx="140" cy="430" r="15"/><circle class="dot t" cx="410" cy="430" r="15"/><circle class="dot t" cx="820" cy="150" r="15"/><circle class="dot t" cx="1080" cy="150" r="15"/></g>
         <rect class="hub" x="516" y="266" width="168" height="48" rx="10"/><text class="hubtext" x="600" y="297">Business rules</text>
       </svg>
       <ul class="stops">
@@ -52,7 +52,8 @@
         <li class="meet d-lg-none"><a href="#rules">Business rules</a><span>Where the two lines meet</span></li>
         <li class="tools" style="--x:140;--y:430"><!--stop:imagery-fb-site|#app-builder|App Builder--><a href="https://thomasgpeters.github.io/imagery-fb-site/">App Builder</a><!--/stop--><span>A complete Mac app from your database</span></li>
         <li class="tools" style="--x:410;--y:430"><!--stop:imagery-logicbank-site|#studio|LogicBank Studio--><a href="https://thomasgpeters.github.io/imagery-logicbank-site/">LogicBank Studio</a><!--/stop--><span>Rules you can read, test and sign off</span></li>
-        <li class="tools up last" style="--x:930;--y:150"><!--stop:imagery-vcp-site|#vcp|Visual Control Plane--><a href="https://thomasgpeters.github.io/imagery-vcp-site/">Visual Control Plane</a><!--/stop--><span>Draw your application, then deploy it</span></li>
+        <li class="tools up" style="--x:820;--y:150"><!--stop:imagery-mydocuments-site|#mydocuments|MyDocuments--><a href="https://thomasgpeters.github.io/imagery-mydocuments-site/">MyDocuments</a><!--/stop--><span>Drop a file, say yes, and it is filed</span></li>
+        <li class="tools up last" style="--x:1080;--y:150"><!--stop:imagery-vcp-site|#vcp|Visual Control Plane--><a href="https://thomasgpeters.github.io/imagery-vcp-site/">Visual Control Plane</a><!--/stop--><span>Draw your application, then deploy it</span></li>
       </ul>
     </div>
   </div>
@@ -83,15 +84,18 @@
 </div></div></section>
 
 <section id="tools" class="toolbox"><div class="container">
-  <div class="linehead"><h2>Tools to build your own</h2><p class="soft mb-0">Build an application, agree on its rules, put it into service. Start with the one you need; none of them requires the others.</p></div>
+  <div class="linehead"><h2>Tools for builders, and for your own desk</h2><p class="soft mb-0">Build an application, agree on its rules and put it into service, or get your own files in order. Start with the one you need; none of them requires the others.</p></div>
   <div class="row g-4">
-    <div class="col-lg-4"><article class="stop" id="app-builder"><img loading="lazy" src="images/app-builder.webp" width="1120" height="630" alt="A Mac app made by App Builder: a list of Northwind customers and the details of one"><div><h3>App Builder for FutureBasic</h3>
+    <div class="col-lg-6"><article class="stop" id="app-builder"><img loading="lazy" src="images/app-builder.webp" width="1120" height="630" alt="A Mac app made by App Builder: a list of Northwind customers and the details of one"><div><h3>App Builder for FutureBasic</h3>
       <p>Point it at a SQLite database and it writes a complete Mac app in FutureBasic, with a list and a form for every table and the business rules built in. The code is yours to read and change.</p>
       <p class="state"><b>Free:</b> the Lite edition. Professional is coming.</p><p class="go"><!--go:imagery-fb-site|See the FutureBasic tools--><a href="https://thomasgpeters.github.io/imagery-fb-site/">See the FutureBasic tools</a><!--/go--></p></div></article></div>
-    <div class="col-lg-4"><article class="stop" id="studio"><img loading="lazy" src="images/studio.webp" width="1120" height="630" alt="An approved rule in LogicBank Studio, with its four passed tests"><div><h3>LogicBank Studio</h3>
+    <div class="col-lg-6"><article class="stop" id="studio"><img loading="lazy" src="images/studio.webp" width="1120" height="630" alt="An approved rule in LogicBank Studio, with its four passed tests"><div><h3>LogicBank Studio</h3>
       <p>Write the rules of an ApiLogicServer project in plain language. Studio checks the code against your data model, keeps the tests, and records who approved what.</p>
       <p class="state"><b>Free:</b> a Mac app, in an early release.</p><p class="go"><!--go:imagery-logicbank-site|See LogicBank Studio--><a href="https://thomasgpeters.github.io/imagery-logicbank-site/">See LogicBank Studio</a><!--/go--></p></div></article></div>
-    <div class="col-lg-4"><article class="stop" id="vcp"><img loading="lazy" src="images/vcp.webp" width="1120" height="630" alt="An application drawn in Visual Control Plane: two frontends, an API and a database"><div><h3>Visual Control Plane</h3>
+    <div class="col-lg-6"><article class="stop" id="mydocuments"><img loading="lazy" src="images/mydocuments.webp" width="1120" height="630" alt="New files in MyDocuments, each with a suggested category and the buttons Approve, Reject and Set aside"><div><h3>Imagery MyDocuments</h3>
+      <p>It watches a folder on your Mac and suggests where each new file belongs. Agree, and it moves the file there. Nothing is ever deleted or overwritten, and you can put a file back.</p>
+      <p class="state"><b>Free:</b> a Mac app. The download is coming soon.</p><p class="go"><!--go:imagery-mydocuments-site|See MyDocuments--><a href="https://thomasgpeters.github.io/imagery-mydocuments-site/">See MyDocuments</a><!--/go--></p></div></article></div>
+    <div class="col-lg-6"><article class="stop" id="vcp"><img loading="lazy" src="images/vcp.webp" width="1120" height="630" alt="An application drawn in Visual Control Plane: two frontends, an API and a database"><div><h3>Visual Control Plane</h3>
       <p>Put the database, the API and the frontend of an application on one canvas. It builds them, starts them in the right order and shows you what is running.</p>
       <p class="state"><b>Paid licence.</b> Docker Compose works today; Kubernetes is in progress.</p><p class="go"><!--go:imagery-vcp-site|See Visual Control Plane--><a href="https://thomasgpeters.github.io/imagery-vcp-site/">See Visual Control Plane</a><!--/go--></p></div></article></div>
   </div>
