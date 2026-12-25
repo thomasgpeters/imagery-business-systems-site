@@ -78,6 +78,7 @@ svg .dot { fill:var(--night); stroke-width:7; } svg .hub { fill:var(--sign); } s
 svg .spark { fill:var(--sign); } svg .truck-b { fill:var(--sign); } svg .truck-c { fill:var(--map-tools); } svg .truck-w { fill:var(--night); stroke:var(--sign); stroke-width:1.5; }
 
 /* The stops, one by one */
+.bright { background:var(--bright); }
 .linehead { border-left:10px solid var(--c); padding-left:1.2rem; margin-bottom:2.4rem; } .apps { --c:var(--apps); } .toolbox { --c:var(--tools); }
 .stop { background:var(--panel); border:1px solid var(--line); border-top:7px solid var(--c); border-radius:14px; overflow:hidden; height:100%; display:flex; flex-direction:column; box-shadow:var(--shadow); }
 .stop img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:left top; border-bottom:1px solid var(--line); background:var(--line); }
