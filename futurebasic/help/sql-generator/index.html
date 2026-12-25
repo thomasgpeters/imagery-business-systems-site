@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Generator: User Guide &middot; Imagery Business Systems for FutureBasic</title>
+<meta name="description" content="SQL Generator: User Guide">
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../../../css/contact.css"><link rel="icon" type="image/png" href="../../images/favicon.png">
+<script src="../../../js/contact.js" data-product="App Builder for FutureBasic" defer></script></head>
+<body>
+<header><a class="home" href="../../../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> Imagery Home</a><a href="../../index.html"><picture><source srcset="../../images/imagery_logo_white.png" media="(prefers-color-scheme: dark)"><img src="../../images/imagery_logo.png" alt="Imagery Business Systems"></picture></a>
+<a class="site" href="../../index.html">FutureBasic tools</a>
+<nav><a href="../../sql-generator/index.html">SQL Generator</a><a href="../../logicbank/index.html">LogicBank</a><a href="../../web-toolkit/index.html">Web Toolkit</a><a href="../../app-builder/index.html">App Builder</a><a href="../../samples/index.html">Samples</a><button type="button" class="button" data-contact>Get in touch</button></nav></header>
+<main>
+<h1>The SQL Generator for FutureBasic</h1>
+<p><strong>Use a SQL database from FutureBasic without writing SQL.</strong> You describe each statement with Cocoa dictionaries and arrays (the tables, the columns, how the tables join, the filters and the order) and the SQL Generator writes the SQL for you, keeping every value apart from it in <code>?</code> placeholders. The rows you get back are dictionaries too, the same shape as the ones you build, so your data goes in and comes out alike. This window explains the model first, then each function in turn.</p>
+<p><img class="figure" src="SQL%20Generator%20Diagram.png" alt="SQL Generator Diagram"></p>
+<p>The object model: a statement is a dictionary of arrays, and each entry is a small dictionary. <strong>View Diagram</strong> shows it full size.</p>
+<h2>How it fits together</h2>
+<p>A SELECT is a dictionary (InitQueryDictionary) with arrays inside it for the tables, the columns, the joins, the filters and the sort order. Each Add... function adds one dictionary to one array. GenerateSelectSQL reads the arrays and writes the SQL, and QueryParameterValues lists the values for its <code>?</code> placeholders, in order. INSERT, UPDATE and DELETE are a dictionary each, with the same filter entries. A runner (here, SQL Generator SQLite.incl) sends the SQL and the values to the database and hands the rows back to you as dictionaries.</p>
+<h1>The functions, one by one</h1>
+<h2>Describing a SELECT</h2>
+<p><strong>fn InitQueryDictionary</strong>: a new, empty query. Every SELECT starts here.</p>
+<pre><code>query = fn InitQueryDictionary</code></pre>
+<p><strong>fn AddTableToQuery( query, tableName, aliasName )</strong>: a table to read from, and the short name (alias) the other functions use for it.</p>
+<pre><code>fn AddTableToQuery( query, @"person", @"p" )</code></pre>
+<p><strong>fn AddColumnToQuery( query, columnName, aliasName )</strong>: a column to return, written alias.column, and its name in the result rows.</p>
+<pre><code>fn AddColumnToQuery( query, @"p.surName", @"Surname" )</code></pre>
+<p><strong>fn AddAssociationToQuery( query, leftAlias, leftColumn, rightAlias, rightColumn, operator )</strong>: how two tables join (use <code>_isEqual</code> for a join).</p>
+<pre><code>fn AddAssociationToQuery( query, @"a", @"personID", @"p", @"id", _isEqual )</code></pre>
+<p><strong>fn AddFilterToQuery( query, alias, column, value, type, 0, operator, logic )</strong>: one condition of the WHERE clause. The value goes to a <code>?</code> placeholder and never into the SQL. <code>logic</code> joins it to the condition before it: <code>_and</code> (or 0) or <code>_or</code>.</p>
+<pre><code>fn AddFilterToQuery( query, @"p", @"balance", fn NumberWithDouble( 100.0 ), _realType, 0, _isGreaterThan, 0 )</code></pre>
+<ul>
+<li><strong>operator</strong>: <code>_isEqual</code>, <code>_isNotEqual</code>, <code>_isLessThan</code>, <code>_isGreaterThan</code>, <code>_isLessThanOrEqual</code>, <code>_isGreaterThanOrEqual</code>, <code>_isLike</code>, <code>_isNotLike</code>, <code>_isIn</code>, <code>_isNotIn</code>, <code>_isNull</code>, <code>_isNotNull</code> (the last two take no value, so pass NULL). For <code>_isIn</code> and <code>_isNotIn</code>, pass an array of values: the SQL gets one <code>?</code> per value, <code>IN ( ?, ?, ? )</code></li>
+<li><strong>type</strong>: <code>_textType</code>, <code>_integerType</code>, <code>_realType</code>, <code>_blobType</code>, <code>_nullType</code></li>
+</ul>
+<p><strong>fn AddOrderToQuery( query, alias, column, descending )</strong>: one column of the ORDER BY, the most important first. YES sorts it descending.</p>
+<pre><code>fn AddOrderToQuery( query, @"p", @"surName", NO )</code></pre>
+<p><strong>fn GenerateSelectSQL( query )</strong>: the SELECT statement the query describes.</p>
+<pre><code>sql = fn GenerateSelectSQL( query )
+// SELECT "p"."surName" AS "Surname" FROM "person" AS "p" WHERE "p"."balance" &gt; ? ORDER BY "p"."surName"</code></pre>
+<h2>Adding a row: INSERT</h2>
+<p><strong>fn InitInsertIntoDictionary</strong>: a new, empty INSERT.</p>
+<p><strong>fn AddTableToInsert( statement, tableName )</strong>: the table the row goes into.</p>
+<p><strong>fn AddColumnToInsert( statement, columnName, value, type )</strong>: one column and its value (NULL for SQL NULL).</p>
+<p><strong>fn GenerateInsertIntoSQL( statement )</strong>: the INSERT statement, or NULL when the table or the columns are missing.</p>
+<pre><code>statement = fn InitInsertIntoDictionary
+fn AddTableToInsert( statement, @"person" )
+fn AddColumnToInsert( statement, @"surName", @"Lima", _textType )
+sql = fn GenerateInsertIntoSQL( statement )
+// INSERT INTO "person" ( "surName" ) VALUES ( ? )</code></pre>
+<h2>Adding many rows at once</h2>
+<p>This is a SELECT turned around: an array of dictionaries, column to value, goes in as one INSERT.</p>
+<p><strong>fn InitInsertRowsDictionary</strong>: a new, empty multi-row INSERT.</p>
+<p><strong>fn AddRowsToInsert( statement, rows )</strong>: the rows (an array of dictionaries). Their keys become the columns, sorted, and a column a row has no value for goes in as NULL.</p>
+<p><strong>fn SetInsertColumns( statement, columnNames )</strong>: choose the columns and their order yourself, instead of using the rows' keys.</p>
+<p><strong>fn GenerateInsertRowsSQL( statement )</strong>: one INSERT with a ( ?, ? ) group per row.</p>
+<pre><code>statement = fn InitInsertRowsDictionary
+fn AddTableToInsert( statement, @"person" )
+fn AddRowsToInsert( statement, rows )
+sql = fn GenerateInsertRowsSQL( statement )</code></pre>
+<p>If you have thousands of rows, insert a few hundred at a time inside one transaction.</p>
+<h2>Changing rows: UPDATE</h2>
+<p><strong>fn InitUpdateDictionary</strong>: a new, empty UPDATE.</p>
+<p><strong>fn AddTableToUpdate( statement, tableName )</strong>: the table.</p>
+<p><strong>fn AddColumnToUpdate( statement, columnName, value, type )</strong>: one column and its new value.</p>
+<p><strong>fn GenerateUpdateSQL( statement )</strong>: the UPDATE statement. It needs at least one filter (AddFilterToQuery, with an empty alias <code>@""</code>). Without one it returns NULL, so it can never change a whole table by accident.</p>
+<pre><code>statement = fn InitUpdateDictionary
+fn AddTableToUpdate( statement, @"person" )
+fn AddColumnToUpdate( statement, @"balance", fn NumberWithDouble( 99.95 ), _realType )
+fn AddFilterToQuery( statement, @"", @"surName", @"Okafor", _textType, 0, _isEqual, 0 )
+sql = fn GenerateUpdateSQL( statement )</code></pre>
+<h2>Removing rows: DELETE</h2>
+<p><strong>fn InitDeleteFromDictionary</strong>: a new, empty DELETE.</p>
+<p><strong>fn AddTableToDelete( statement, tableName )</strong>: the table.</p>
+<p><strong>fn GenerateDeleteFromSQL( statement )</strong>: the DELETE statement. Like UPDATE, it returns NULL without a filter.</p>
+<pre><code>statement = fn InitDeleteFromDictionary
+fn AddTableToDelete( statement, @"contact" )
+fn AddFilterToQuery( statement, @"", @"id", fn NumberWithInteger( 8 ), _integerType, 0, _isEqual, 0 )
+sql = fn GenerateDeleteFromSQL( statement )</code></pre>
+<h2>A whole list in one call</h2>
+<p>Each Add function above has a plural that takes a comma-separated list and calls it once per item, so a query can be written in a few lines. They build the same dictionaries, so the SQL and the values are the same.</p>
+<p><strong>fn AddTablesToQuery( query, list )</strong>: tables, each <code>name alias</code> or <code>name AS alias</code>; without an alias, the table's own name.</p>
+<p><strong>fn AddColumnsToQuery( query, list )</strong>: columns, each <code>alias.column alias</code>; without an alias, the column's name. Quote an alias with a space in it: <code>p.givenName 'Given Name'</code>.</p>
+<p><strong>fn AddAssociationsToQuery( query, list )</strong>: the joins, each <code>left = right</code> (or another comparison).</p>
+<p><strong>fn AddFiltersToQuery( query, list, values )</strong>: the WHERE clause as you would write it: <code>=</code>, <code>!=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>LIKE</code>, <code>NOT LIKE</code>, <code>IN ( ... )</code>, <code>NOT IN ( ... )</code>, <code>IS NULL</code>, <code>IS NOT NULL</code>, joined by AND or OR (a comma means AND). Each <code>?</code> takes the next value from the values array (NULL when there are none). Text in single quotes, numbers and NULL can be written in the list: they are bound to <code>?</code> too, never pasted into the SQL. With one table, a column without its alias takes the table's. It works on an UPDATE or a DELETE as well.</p>
+<p><strong>fn AddOrdersToQuery( query, list )</strong>: the order, each <code>alias.column</code>, with DESC for descending.</p>
+<p><strong>fn AddColumnsToInsert( statement, list, values )</strong> and <strong>fn AddColumnsToUpdate( statement, list, values )</strong>: the columns to write. A name alone takes the next value; <code>name = value</code> gives its own (<code>balance = 0</code>, <code>note = NULL</code>, <code>type = 'Personal'</code>).</p>
+<p>There is no type to give: a value is bound by its class (NSNumber, NSString, NSData, NSNull), and the type the dictionary records is taken from the value.</p>
+<pre><code>query = fn InitQueryDictionary
+fn AddTablesToQuery( query, @"person p, contact c" )
+fn AddColumnsToQuery( query, @"p.givenName 'Given Name', p.surName Surname, c.contact Contact" )
+fn AddAssociationsToQuery( query, @"c.personID = p.id" )
+fn AddFiltersToQuery( query, @"c.type IN ('Email', 'Phone') AND p.balance &gt; ?", @[ fn NumberWithDouble( 100.0 ) ] )
+fn AddOrdersToQuery( query, @"p.surName, c.type DESC" )
+sql = fn GenerateSelectSQL( query )</code></pre>
+<h2>Values as strings, dates, images and quotes</h2>
+<p>The values for the <code>?</code> placeholders of AddFiltersToQuery, AddColumnsToInsert and AddColumnsToUpdate can be an array or one comma-separated string. In the string, values are written the SQL way: <strong>text in single quotes, numbers and NULL bare</strong>. In an array each string is its own value and needs no quotes (<code>@"100"</code> becomes the number 100).</p>
+<pre><code>fn AddColumnsToInsert( statement, @"type, givenName, surName, balance", @"'Personal', 'Elif', 'Demir', 0" )
+fn AddFiltersToQuery( query, @"p.balance &gt; ? AND p.surName != ?", @[ @"100", @"Okafor" ] )</code></pre>
+<ul>
+<li><strong>Numbers</strong>: bare, and strictly a number: <code>15</code>, <code>-3</code>, <code>0</code>, <code>15.5</code>, <code>.5</code>, <code>1e3</code>. A zip code, a phone number or a date is text, so it is quoted: <code>'04101'</code>, <code>'608-555-0199'</code>. <code>'15'</code> is the text 15.</li>
+<li><strong>A word without quotes is refused</strong>: <code>Personal, 'Elif'</code> or <code>04101</code>. The statement then gives no SQL (its Generate...SQL returns NULL), and <strong>fn StatementListError( statement )</strong> says why. The same holds for a value written in the list itself: <code>surName = 'Demir'</code>, not <code>surName = Demir</code>.</li>
+<li><strong>Dates and times</strong>: SQLite keeps them as text, so write them the way it does, in quotes, and they sort and compare in order: a date <code>'2026-12-05'</code>, a time <code>'14:30:00'</code>, a timestamp <code>'2026-12-05 14:30:00'</code> (24-hour clock). <code>12/05/2026</code> is text too, but won't sort as a date. An NSDate in a values array becomes <code>2026-12-05 19:30:00</code> in UTC, as SQLite's <code>CURRENT_TIMESTAMP</code> is (<strong>fn SQLDateText( date )</strong>).</li>
+<li><strong>NULL</strong>: <code>NULL</code>, or an empty value (<code>Elif,,Demir</code>). <code>'NULL'</code> is the text.</li>
+<li><strong>Text with a comma or a quote</strong>: quoted like any text, <code>'Smith, Jr.'</code>, with a quote doubled, <code>'O''Brien'</code>.</li>
+<li><strong>Images and other binary data</strong>: a value <code>'base64:iVBORw0...'</code> or a data URI <code>'data:image/png;base64,iVBORw0...'</code> is decoded and stored as a BLOB. <strong>fn SQLImagePNGData( image )</strong> gives an image's PNG bytes; <strong>fn SQLBase64Encode( data )</strong> and <strong>fn SQLBase64Decode( text )</strong> convert; a BLOB comes back as NSData, and <code>fn ImageWithData( blob )</code> makes it an image again.</li>
+</ul>
+<p><strong>Quotes in your data</strong> (from JSON, another table, or a user's typing) need no escaping: a value passed for a <code>?</code> is bound, so it never becomes part of the SQL, quotes and all. Only text you write into a list yourself needs quoting, with its quotes doubled: <strong>fn SQLQuoteText( text )</strong> does that (<code>O'Brien</code> becomes <code>'O''Brien'</code>). Better still, write <code>?</code> and pass the value.</p>
+<h2>A whole query from JSON</h2>
+<p><strong>fn QueryFromJSON( json )</strong>: a query from JSON text (NULL when the text is not a JSON object). <strong>fn QueryFromDictionary( dict )</strong> does the same from a dictionary you already have.</p>
+<p>The keys are <code>tables</code>, <code>columns</code>, <code>associations</code>, <code>filters</code>, <code>orderby</code> - each a list as above, or an array of items - and <code>values</code>, the array for the <code>?</code> placeholders. An array of filters is joined with AND.</p>
+<pre><code>{ "tables": "person p", "columns": [ "p.surName Surname", "p.balance Balance" ],
+  "filters": "p.surName NOT IN ( ?, ? ) OR p.balance IS NULL", "values": [ "Okafor", "Fischer" ],
+  "orderby": "p.balance DESC" }</code></pre>
+<h2>The results as a list (CSV)</h2>
+<p>A SELECT's rows come back as an array of dictionaries, which suits a table view. For a simpler app that just writes them to the screen or a file, turn them into a list: the first line the column names, then a line per row, every value in double quotes (a quote inside doubled), the way Numbers and Excel read a CSV file.</p>
+<p><strong>fn ResultsToCSV( query, rows )</strong>: the query's results as that list. The column names come from the query, in its order.</p>
+<p><strong>fn RowsToCSV( rows, columnNames )</strong>: the same for any rows, with the columns you name. <strong>fn QueryColumnNames( query )</strong> gives a query's.</p>
+<p>NULL is an empty field, a date is <code>2026-12-05 14:30:00</code>, and an image (a BLOB) is its base64 text.</p>
+<pre><code>rows = fn MutableArrayNew
+fn SQLGenExecute( db, fn GenerateSelectSQL( query ), fn QueryParameterValues( query ), rows )
+list = fn ResultsToCSV( query, rows )
+// "ID","Given Name","Surname","Balance"
+// "4","Tom","Becker","75.25"</code></pre>
+<h2>The values and the names</h2>
+<p><strong>fn QueryParameterValues( statement )</strong>: the values for the <code>?</code> placeholders of any statement above, in placeholder order. The column values come first, then the rows of a multi-row INSERT, then the filters.</p>
+<p><strong>fn QueryNull</strong>: SQL NULL as a value (a Cocoa array or dictionary can't hold NULL itself).</p>
+<p><strong>fn QuoteSQLName( name )</strong>: a table or column name quoted for SQL, so <code>Order</code> becomes <code>"Order"</code> and <code>a.id</code> becomes <code>"a"."id"</code>. The generator does this for every name, and keeps a name that's already quoted as it is.</p>
+<h2>Running it on SQLite (SQL Generator SQLite.incl)</h2>
+<p>The generator only writes SQL, and this file is one way to run it. If you already have SQLite code of your own, you're welcome to use that instead.</p>
+<p><strong>fn SQLGenOpen( path, create, @db )</strong>: opens a database file (":memory:" for one in memory). YES creates it when it's missing. It returns <code>_sqlGenOK</code> when the database opened.</p>
+<p><strong>fn SQLGenExecute( db, sql, values, rows )</strong>: runs one statement with its values. When <code>rows</code> is a mutable array, each result row is added to it as a dictionary (column name or alias to value). It returns <code>_sqlGenDONE</code> when the statement ran.</p>
+<p><strong>fn SQLGenChanges( db )</strong>: how many rows the last INSERT, UPDATE or DELETE changed.</p>
+<p><strong>fn SQLGenLastInsertID( db )</strong>: the id of the last row inserted.</p>
+<p><strong>fn SQLGenErrorMessage( db )</strong>: SQLite's message for the last error.</p>
+<p><strong>fn SQLGenClose( db )</strong>: closes the database.</p>
+<pre><code>ptr db
+rows = fn MutableArrayNew
+fn SQLGenOpen( @"/path/to/crm.sqlite", YES, @db )
+fn SQLGenExecute( db, sql, fn QueryParameterValues( query ), rows )
+for row in rows
+  NSLog( @"%@", fn DictionaryObjectForKey( row, @"Surname" ) )
+next
+fn SQLGenClose( db )</code></pre>
+<p>Values come back as Cocoa objects: INTEGER and REAL as NSNumber, TEXT as NSString, BLOB as NSData, NULL as NSNull. The step-by-step calls underneath SQLGenExecute (SQLGenPrepare, SQLGenBind, SQLGenStep, SQLGenColumnValue, SQLGenFinalize) are there if you want to write your own loops.</p>
+<h1>Using the SQL Generator in your own app</h1>
+<p>You can do all of this in the FutureBasic editor and the Finder; you won't need any other tool. The SQL Generator is four FutureBasic source files. You copy them, drag them into your project, link SQLite, and call the functions.</p>
+<h2>1. Copy the four files</h2>
+<p>From this folder (or the download), copy these files into your own project's folder, next to your other source files:</p>
+<pre><code>DataObject.glbl            the constants: operators, AND / OR, value types
+DataObject_Super.incl      the builders: describe a statement
+DataObject.incl            the SQL: GenerateSelectSQL and the others, QueryParameterValues
+SQL Generator SQLite.incl  runs the SQL on SQLite (leave it out if you have your own SQLite code)</code></pre>
+<h2>2. Drag them into your project</h2>
+<ul>
+<li>Open your project in the FutureBasic editor, so that its <strong>project window</strong> (the list of its files) is on screen.</li>
+<li>Select the four files in the Finder and <strong>drag them into the project window</strong>.</li>
+<li>Put them in this order, <strong>above your own files</strong>. FutureBasic builds a project from the top of the list to the bottom, and a function has to be defined before anything uses it. You can drag a file up or down in the list to move it.</li>
+</ul>
+<pre><code>DataObject.glbl            (with your other .glbl files, near the top)
+DataObject_Super.incl
+DataObject.incl
+SQL Generator SQLite.incl
+... your own files ...</code></pre>
+<p>The example's own project, <strong>SQLGeneratorExample.fbeproj</strong>, is set up this way, so you can open it and look at its project window.</p>
+<h2>3. Link SQLite</h2>
+<p>Open <strong>Build Settings</strong> and add this to <strong>Compiler options</strong>:</p>
+<pre><code>-lsqlite3 -Wno-unused-command-line-argument</code></pre>
+<p>The first links the SQLite library that comes with macOS. The second stops clang from saying "-lsqlite3: linker input unused" once for every file, since FutureBasic passes the compiler options to every compile. Only the SQLite runner needs them.</p>
+<h2>Or: a single-file program</h2>
+<p>If your program is one .fb file rather than a project, include the files at its top and set the option with #build (which works in single files only). Keep the four files in the same folder as the .fb file:</p>
+<pre><code>include "DataObject.glbl"
+include "DataObject_Super.incl"
+include "DataObject.incl"
+include "SQL Generator SQLite.incl"
+#build CompilerOptions @"-lsqlite3 -Wno-unused-command-line-argument"</code></pre>
+<p><strong>SQL Generator - Smallest Program.fb</strong> in this folder is exactly that, in about 60 lines. Open it in FutureBasic and run it: it makes a table, adds three people with one INSERT, and reads back the ones with a balance over 100.</p>
+<h2>4. Open your database and make its tables</h2>
+<pre><code>ptr db
+fn SQLGenOpen( @"/Users/you/Library/Application Support/My App/my.sqlite", YES, @db )   // YES: create the file
+fn SQLGenExecute( db, @"CREATE TABLE IF NOT EXISTS person ( id INTEGER PRIMARY KEY, surName TEXT, balance REAL )", NULL, NULL )</code></pre>
+<p>A new database file starts out empty, so create its tables with plain SQL first (CREATE TABLE IF NOT EXISTS does no harm when they already exist). It's best to build the path from the Application Support folder rather than typing it in.</p>
+<h2>5. Describe, generate, run</h2>
+<pre><code>query = fn InitQueryDictionary
+fn AddTableToQuery( query, @"person", @"p" )
+fn AddColumnToQuery( query, @"p.surName", @"Surname" )
+fn AddFilterToQuery( query, @"p", @"balance", fn NumberWithDouble( 100.0 ), _realType, 0, _isGreaterThan, 0 )
+rows = fn MutableArrayNew
+fn SQLGenExecute( db, fn GenerateSelectSQL( query ), fn QueryParameterValues( query ), rows )</code></pre>
+<p>You'll find every one of these functions explained above.</p>
+<h2>Good to know</h2>
+<ul>
+<li><strong>Names it uses.</strong> Functions starting Init..., Add..., Generate..., Query..., QuoteSQLName and SQLGen...; constants <code>_isEqual</code> to <code>_isNotLike</code>, <code>_and</code>, <code>_or</code>, <code>_nullType</code> to <code>_blobType</code>, <code>_sqlGenOK</code>, <code>_sqlGenROW</code>, <code>_sqlGenDONE</code>. Please give your own functions and constants other names.</li>
+<li><strong>Your own SQLite code instead.</strong> Leave out SQL Generator SQLite.incl and the compiler options. Prepare the SQL, then bind the values of <code>fn QueryParameterValues( statement )</code> to its <code>?</code> placeholders, in order, starting at 1.</li>
+<li><strong>A newer version.</strong> Copy the four files again over the old ones. Nothing else needs to change.</li>
+<li><strong>Errors.</strong> When SQLGenExecute returns something other than <code>_sqlGenDONE</code>, <code>fn SQLGenErrorMessage( db )</code> tells you why. The SQL and the message are logged as well.</li>
+</ul>
+<h1>What it takes care of</h1>
+<p>Values never go into the SQL text; they're bound to <code>?</code> placeholders. That means no SQL injection, and no quoting trouble with names like O'Brien.</p>
+<p>Tables and columns are quoted, so names like <code>Order</code> or <code>Group</code>, or names with spaces, just work.</p>
+<p>An UPDATE or DELETE without a filter returns NULL instead of SQL (you can see this in example 9).</p>
+<p>SQLite's types come back as they went in: numbers as numbers, text as text, NULL as NSNull.</p>
+<p>One thing to keep in mind: the generator writes queries, leaving the schema to you, so create your tables with plain SQL (as CRM Database.incl does).</p>
+<h1>This example</h1>
+<p>When the window opens, all eighteen examples have already run, in one scrolling output. For each one you'll see the FutureBasic that builds its dictionaries, then the SQL, the values and what came back. <strong>Run All</strong> (Return or Command-R) runs them again, and the <strong>Examples</strong> menu runs one at a time (Command-1 to Command-0 for the first ten). <strong>Clear</strong> (Command-K) empties the output. <strong>Reset Database</strong> makes the database again, which is handy because examples 6, 7, 8, 10, 13 and 15 to 18 change it. <strong>Examples &gt; Log to NSLog</strong> writes the output, and the SQL Generator's own messages, to the NSLog window as well (through isLoggingOn, which is NO by default; every NSLog is gated on it).</p>
+<p>The database is <code>~/Library/Application Support/SQL Generator Example/crm.sqlite</code>, made the first time you launch the app:</p>
+<pre><code>person   id, type, givenName, middleName, surName, balance
+address  id, personID -&gt; person.id, type, street, apartment, city, state, zip
+contact  id, personID -&gt; person.id, type, contact</code></pre>
+<p>The five people in it are made up, and even their rows go in through the generator's INSERT builder.</p>
+<p>This Help window can be read elsewhere too. <strong>Open in Preview</strong> shows it as a PDF in Preview, where you can read, mark up or print it, and <strong>Export…</strong> saves it as PDF, or as Rich Text with the diagram for TextEdit, Pages or Word.</p>
+<h1>Licence</h1>
+<p>MIT. You're welcome to use it in free or commercial apps, change it and share it; just keep the copyright notice. Copyright (c) 2026 Imagery Business Systems, LLC.</p>
+<p><a class="button" href="../../downloads/SQL-Generator-Example-App-2026-12-13.zip">Download (zip)</a></p>
+</main>
+<footer>&copy; 2026 Imagery Business Systems, LLC. The SQL Generator, LogicBank for FutureBasic and the Web Toolkit for FutureBasic are free and open source (MIT).
+The Imagery name and logos are not licensed for reuse. FutureBasic is the work of its own authors.</footer>
+</body></html>

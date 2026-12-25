@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive Window &middot; Imagery Business Systems for FutureBasic</title>
+<meta name="description" content="A window laid out in a XIB that follows its size: fields that scale, buttons that float right, no frame arithmetic in the code. One .fb, one XIB, a README.">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../../css/contact.css"><link rel="icon" type="image/png" href="../images/favicon.png">
+<script src="../../js/contact.js" data-product="App Builder for FutureBasic" defer></script></head>
+<body>
+<header><a class="home" href="../../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> Imagery Home</a><a href="../index.html"><picture><source srcset="../images/imagery_logo_white.png" media="(prefers-color-scheme: dark)"><img src="../images/imagery_logo.png" alt="Imagery Business Systems"></picture></a>
+<a class="site" href="../index.html">FutureBasic tools</a>
+<nav><a href="../sql-generator/index.html">SQL Generator</a><a href="../logicbank/index.html">LogicBank</a><a href="../web-toolkit/index.html">Web Toolkit</a><a href="../app-builder/index.html">App Builder</a><a href="../samples/index.html">Samples</a><button type="button" class="button" data-contact>Get in touch</button></nav></header>
+<main>
+<span class="tag">free example &middot; MIT</span>
+<h1>Responsive Window</h1>
+<p class="lead">A FutureBasic window laid out in a XIB that keeps its layout as you resize it. There is no frame arithmetic in the code, not one CGRectMake: Cocoa does the layout, from what the XIB says.</p>
+<p><a class="button" href="../downloads/Responsive-Window-Example-2026-12-06.zip">Download the source (zip, 13 KB)</a><a class="button secondary" href="readme.html">Read the README</a></p>
+<h2>What it shows</h2>
+<ul><li>A white tile that fills the window and keeps its margins</li><li>Fields that widen and narrow with the window</li><li>Fixed-size fields (State, Postcode) pinned to the right while City scales</li><li>A Save button that floats right and keeps to the bottom</li><li>Light and dark mode with no code</li><li>Every view named, so the hierarchy reads in Xcode's Document Outline</li></ul>
+<h2>In the download</h2>
+<table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>Responsive Window.fb</code></td><td>the program, about 50 lines: it loads the window and answers the button</td></tr><tr><td><code>Window.xib</code></td><td>the window: every view nested, each with its autoresizing mask</td></tr><tr><td><code>README.md</code></td><td>how it works, the rules, and where each setting is in Interface Builder</td></tr></tbody></table>
+<h2>Run it</h2>
+<p>Unzip, open Responsive Window.fb in FutureBasic and run it: a single-file build, no project. FB finds Window.xib beside it. Then resize the window.</p>
+<p><a class="button" href="../downloads/Responsive-Window-Example-2026-12-06.zip">Download the source (zip, 13 KB)</a></p>
+<p>Free, MIT. Made by Imagery Business Systems, LLC, along with the <a href="../index.html">other FutureBasic tools</a> on this site.</p>
+</main>
+<footer>&copy; 2026 Imagery Business Systems, LLC. The SQL Generator, LogicBank for FutureBasic and the Web Toolkit for FutureBasic are free and open source (MIT).
+The Imagery name and logos are not licensed for reuse. FutureBasic is the work of its own authors.</footer>
+</body></html>

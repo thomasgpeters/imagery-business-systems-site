@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboards and BAM: the whole job on one page</title>
+<meta name="description" content="In Imagery ERP, choose the few figures and charts on your dashboard; the BAM page shows every figure, dial, chart and table for a project. A chart builder is on the way.">
+<link rel="canonical" href="https://thomasgpeters.github.io/imagery-business-systems-site/buildforce/dashboards.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BuildForce">
+<meta property="og:title" content="Dashboards and BAM: the whole job on one page">
+<meta property="og:description" content="In Imagery ERP, choose the few figures and charts on your dashboard; the BAM page shows every figure, dial, chart and table for a project. A chart builder is on the way.">
+<meta property="og:url" content="https://thomasgpeters.github.io/imagery-business-systems-site/buildforce/dashboards.html">
+<meta property="og:image" content="https://thomasgpeters.github.io/imagery-business-systems-site/buildforce/assets/img/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BuildForce: skilled trades, matched to the projects that need them">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [
+ {"@type": "Organization", "@id": "https://thomasgpeters.github.io/imagery-business-systems-site/buildforce/#org", "name": "Imagery Business Systems, LLC", "logo": "https://thomasgpeters.github.io/imagery-business-systems-site/buildforce/assets/img/imagery-logo.png"},
+ {"@type": "WebSite", "name": "BuildForce", "url": "https://thomasgpeters.github.io/imagery-business-systems-site/buildforce/", "publisher": {"@id": "https://thomasgpeters.github.io/imagery-business-systems-site/buildforce/#org"}},
+ {"@type": "SoftwareApplication", "name": "BuildForce", "applicationCategory": "BusinessApplication", "url": "https://thomasgpeters.github.io/imagery-business-systems-site/buildforce/", "publisher": {"@id": "https://thomasgpeters.github.io/imagery-business-systems-site/buildforce/#org"}, "description": "BuildForce: skilled trades, matched to the projects that need them"}
+]}
+</script>
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="assets/imagery.css">
+</head>
+<body>
+<a class="visually-hidden-focusable skip" href="#main">Skip to the content</a>
+<header class="im-header">
+  <nav class="container" aria-label="BuildForce">
+    <a class="im-home" href="../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> <span class="wide">Imagery </span>Home</a>
+    <a class="im-brand" href="index.html">
+      <img class="logo-light" src="assets/img/imagery-logo-white.png" width="160" height="139" alt="Imagery Business Systems">
+      <img class="logo-dark" src="assets/img/imagery-logo.png" width="160" height="138" alt="Imagery Business Systems">
+      <span><span class="im-brand-name">BuildForce</span><span class="im-brand-note">working name</span></span>
+    </a>
+    <button class="im-menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="im-nav-links" id="nav-links">
+      <a href="index.html#features">Features</a>
+      <a href="buildforce.html">BuildForce</a>
+      <a href="erp.html">ERP</a>
+      <a href="crm.html">CRM</a>
+      <a href="status.html">Where it stands</a>
+      <a href="involved.html">Get involved</a>
+      <label class="theme-pick">
+        <span class="visually-hidden">Theme</span>
+        <select id="theme" aria-label="Theme">
+          <option value="dark">Imagery blue</option>
+          <option value="light">Light</option>
+          <option value="colorful">Colorful</option>
+          <option value="base">Base</option>
+        </select>
+      </label>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="container py-5">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5">
+        <p class="eyebrow mb-2" style="color: var(--im-gold)">Feature <span class="label label-early">in early testing</span></p>
+        <h1 class="display-6 fw-bold">See the whole job at once.</h1>
+        <p class="lead mt-3">A dashboard should be calm. Choose the few figures and charts you want on it; when you want everything,
+          the BAM page (business activity monitoring) shows every figure, dial, chart and table for the project.</p>
+      </div>
+      <div class="col-lg-7"><figure class="shot-card">
+  <div class="callout-shot"><img src="assets/img/erp-bam.png" width="1150" height="900" alt="Imagery ERP BAM page: every figure and dial for a project" loading="lazy">
+    <button class="pin" type="button" style="left:50%;top:35%" data-title="1. Every figure" data-note="Hours, cost, price, margin, rates, materials, travel, staffing." aria-label="1: Every figure">1</button>
+    <button class="pin" type="button" style="left:16%;top:89%" data-title="2. Quoted margin" data-note="Against the target and the floor; a quote under the floor needs a recorded approval." aria-label="2: Quoted margin">2</button>
+    <button class="pin" type="button" style="left:40%;top:89%" data-title="3. Peak-week staffing" data-note="Whether the crew you have covers the busiest week." aria-label="3: Peak-week staffing">3</button>
+  </div>
+  <figcaption>Imagery ERP: every figure, dial, chart and table on one page. Made-up sample data.</figcaption>
+</figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="split">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5">
+        <p class="eyebrow mb-2">Your dashboard</p>
+        <h2 class="h3">Pick what matters to you</h2>
+        <p>Twenty-three figures, dials, charts and tables in four groups. Tick the ones you want; your choice is kept in your own
+          browser, and "Back to the default" is one click away.</p>
+        <ol class="callouts">
+  <li data-title="1. Choose what&#x27;s on it" data-note="Pick a few figures and charts for the dashboard; the BAM page shows all of them."><strong>Choose what&#x27;s on it</strong>Pick a few figures and charts for the dashboard; the BAM page shows all of them.</li>
+  <li data-title="2. Cost, price, margin, staffing" data-note="Worked out from the roles, rates and hours of the estimate."><strong>Cost, price, margin, staffing</strong>Worked out from the roles, rates and hours of the estimate.</li>
+  <li data-title="3. Cost by week" data-note="Against the weekly average, so a heavy week stands out."><strong>Cost by week</strong>Against the weekly average, so a heavy week stands out.</li>
+</ol>
+      </div>
+      <div class="col-lg-7"><figure class="shot-card">
+  <div class="callout-shot"><img src="assets/img/erp-dashboard.png" width="1150" height="900" alt="Imagery ERP dashboard: cost, sell price, margin and staffing, and cost by week" loading="lazy">
+    <button class="pin" type="button" style="left:10%;top:29%" data-title="1. Choose what&#x27;s on it" data-note="Pick a few figures and charts for the dashboard; the BAM page shows all of them." aria-label="1: Choose what&#x27;s on it">1</button>
+    <button class="pin" type="button" style="left:30%;top:36%" data-title="2. Cost, price, margin, staffing" data-note="Worked out from the roles, rates and hours of the estimate." aria-label="2: Cost, price, margin, staffing">2</button>
+    <button class="pin" type="button" style="left:50%;top:60%" data-title="3. Cost by week" data-note="Against the weekly average, so a heavy week stands out." aria-label="3: Cost by week">3</button>
+  </div>
+  <figcaption>Imagery ERP: a project&#x27;s dashboard. Made-up sample data.</figcaption>
+</figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="split band">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-6">
+        <ol class="callouts">
+  <li data-title="1. Every figure" data-note="Hours, cost, price, margin, rates, materials, travel, staffing."><strong>Every figure</strong>Hours, cost, price, margin, rates, materials, travel, staffing.</li>
+  <li data-title="2. Quoted margin" data-note="Against the target and the floor; a quote under the floor needs a recorded approval."><strong>Quoted margin</strong>Against the target and the floor; a quote under the floor needs a recorded approval.</li>
+  <li data-title="3. Peak-week staffing" data-note="Whether the crew you have covers the busiest week."><strong>Peak-week staffing</strong>Whether the crew you have covers the busiest week.</li>
+</ol>
+      </div>
+      <div class="col-lg-6">
+        <div class="tile">
+          <h2 class="h5">A chart builder <span class="label label-dev">in development</span></h2>
+          <p>Choose what to measure (planned or estimated hours, cost, sell price, material cost), what to group it by (role, week,
+            phase, component, status, material) and how to draw it (bar, line, pie, donut or table). The engine is built and tested,
+            and it says in words when a combination doesn't make sense, such as a pie chart of weeks. The screen to use it is next.</p>
+          <p class="mb-0">Every chart can also be read as a table, so the numbers are never only a picture.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <h2 class="h3 mb-4">More features</h2>
+    <div class="row g-4 feature-grid">
+  <div class="col-md-6 col-lg-4"><a class="feature-tile ft-blue" href="buildforce.html">
+    <span class="ft-kicker">The app</span><h3>BuildForce</h3>
+    <p>Skilled tradespeople matched to the projects that need them, with every match explained.</p>
+    <span class="ft-foot"><span class="label label-early">in early testing</span><span class="ft-more">Read more</span></span></a></div>
+  <div class="col-md-6 col-lg-4"><a class="feature-tile ft-orange" href="erp.html">
+    <span class="ft-kicker">The app</span><h3>Imagery ERP</h3>
+    <p>Estimate a job: roles and rates, materials, equipment, subcontractors, a schedule and a quote.</p>
+    <span class="ft-foot"><span class="label label-early">in early testing</span><span class="ft-more">Read more</span></span></a></div>
+  <div class="col-md-6 col-lg-4"><a class="feature-tile ft-teal" href="crm.html">
+    <span class="ft-kicker">The app</span><h3>Imagery CRM</h3>
+    <p>Customers and proposals, with invoices, receipts and a ledger being built underneath.</p>
+    <span class="ft-foot"><span class="label label-dev">in development</span><span class="ft-more">Read more</span></span></a></div>
+</div>
+
+<div class="row my-5">
+  <div class="col-lg-9">
+    <p class="eyebrow mb-2" style="color: var(--im-gold)">Underneath the three applications</p>
+    <h2 class="h3 mb-3">The deep features, shared by the whole suite</h2>
+    <p class="mb-2">The three applications stand on one platform. Below are the features that run through all of them: one Imagery
+      account, matching you can read, dashboards that show a whole job at once, documents shared only with consent, branded PDFs,
+      apprenticeships, and screens built for the phone. Each tile opens a page with screenshots, callouts and the detail.</p>
+    <p class="mb-0 muted">Every feature is part of the suite, and each tile shows where it stands today: in early testing, in development
+      or planned. We change a label only when the work behind it is done.</p>
+  </div>
+</div>
+<div class="row g-4 feature-grid">
+  <div class="col-md-6 col-lg-4"><a class="feature-tile ft-violet" href="identity.html">
+    <span class="ft-kicker">Platform</span><h3>One sign-in</h3>
+    <p>Imagery Identity: one account opens all three applications, with e-mail confirmation and password reset.</p>
+    <span class="ft-foot"><span class="label label-early">in early testing</span><span class="ft-more">Read more</span></span></a></div>
+  <div class="col-md-6 col-lg-4"><a class="feature-tile ft-green" href="matching.html">
+    <span class="ft-kicker">Feature</span><h3>Explainable matching</h3>
+    <p>Must-haves first, then a 0 to 100 score with plain reasons. Protected characteristics never count.</p>
+    <span class="ft-foot"><span class="label label-early">in early testing</span><span class="ft-more">Read more</span></span></a></div>
+  <div class="col-md-6 col-lg-4"><a class="feature-tile ft-pink" href="dashboards.html">
+    <span class="ft-kicker">Feature</span><h3>Dashboards and BAM</h3>
+    <p>Choose the figures on your dashboard; see every figure, dial, chart and table on one page.</p>
+    <span class="ft-foot"><span class="label label-early">in early testing</span><span class="ft-more">Read more</span></span></a></div>
+  <div class="col-md-6 col-lg-4"><a class="feature-tile ft-gold" href="documents.html">
+    <span class="ft-kicker">Platform</span><h3>Documents and consent</h3>
+    <p>Résumés and certificates kept in Imagery ECM, opened only by employers a worker chose.</p>
+    <span class="ft-foot"><span class="label label-dev">in development</span><span class="ft-more">Read more</span></span></a></div>
+  <div class="col-md-6 col-lg-4"><a class="feature-tile ft-navy" href="pdf.html">
+    <span class="ft-kicker">Feature</span><h3>PDF templates</h3>
+    <p>Branded quotes, change orders, statements and receipts, every one carrying the Imagery line.</p>
+    <span class="ft-foot"><span class="label label-planned">planned</span><span class="ft-more">Read more</span></span></a></div>
+  <div class="col-md-6 col-lg-4"><a class="feature-tile ft-blue" href="training.html">
+    <span class="ft-kicker">Feature</span><h3>Apprenticeships</h3>
+    <p>Paid training places, shared by the schools, colleges and agencies that serve people starting out.</p>
+    <span class="ft-foot"><span class="label label-planned">planned</span><span class="ft-more">Read more</span></span></a></div>
+  <div class="col-md-6 col-lg-4"><a class="feature-tile ft-orange" href="mobile.html">
+    <span class="ft-kicker">Feature</span><h3>Phone and themes</h3>
+    <p>Worker screens built for the phone, and four looks: base, light, dark and colorful.</p>
+    <span class="ft-foot"><span class="label label-early">in early testing</span><span class="ft-more">Read more</span></span></a></div>
+  <div class="col-md-6 col-lg-4"><a class="feature-tile ft-teal" href="status.html">
+    <span class="ft-kicker">Honest status</span><h3>Where it stands</h3>
+    <p>Every part with its stage, and the five steps to a first release.</p>
+    <span class="ft-foot"><span class="label label-early">prototype</span><span class="ft-more">Read more</span></span></a></div>
+  <div class="col-md-6 col-lg-4"><a class="feature-tile ft-violet" href="involved.html">
+    <span class="ft-kicker">You</span><h3>Get involved</h3>
+    <p>Tell us what slows hiring down for you, and whether you'd try an early version.</p>
+    <span class="ft-foot"><span class="label label-early">open now</span><span class="ft-more">Read more</span></span></a></div>
+</div>
+
+
+  </div>
+</section>
+
+
+<section class="py-5 cta-band">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7">
+        <p class="eyebrow mb-2" style="color: var(--im-gold)">Talk to us</p>
+        <h2 class="h3 mb-2">Want to see it, try it, or help shape it?</h2>
+        <p class="mb-0">BuildForce isn't open to the public yet. If you work in the trades, hire for them or train people for them,
+          we'd like to hear from you. Take the two-page overview with you, or get in touch.</p>
+      </div>
+      <div class="col-lg-5 d-flex flex-wrap gap-2 justify-content-lg-end">
+        <a class="btn btn-outline-light btn-lg" href="assets/img/buildforce-overview.pdf" download>Download the PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+<footer class="im-footer py-4">
+  <div class="container d-flex flex-wrap align-items-center gap-3">
+    <img class="logo-light" src="assets/img/imagery-logo-white.png" width="160" height="139" alt="Imagery Business Systems">
+    <img class="logo-dark" src="assets/img/imagery-logo.png" width="160" height="138" alt="Imagery Business Systems">
+    <div class="me-auto">
+      <div>BuildForce is made by Imagery Business Systems, LLC.</div>
+      <div class="small">© 2026 Imagery Business Systems, LLC. All rights reserved. BuildForce is a working name.
+        <a href="privacy.html">This site and your privacy</a>.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

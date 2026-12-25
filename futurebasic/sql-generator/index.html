@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Generator &middot; Imagery Business Systems for FutureBasic</title>
+<meta name="description" content="Describe a SELECT, INSERT, UPDATE or DELETE as a dictionary (its tables, columns, filters and joins) and get safe, parameterized SQL for SQLite. Names are quoted for you, and every value is bound rather than pasted into the SQL.">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../../css/contact.css"><link rel="icon" type="image/png" href="../images/favicon.png">
+<script src="../../js/contact.js" data-product="App Builder for FutureBasic" defer></script></head>
+<body>
+<header><a class="home" href="../../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> Imagery Home</a><a href="../index.html"><picture><source srcset="../images/imagery_logo_white.png" media="(prefers-color-scheme: dark)"><img src="../images/imagery_logo.png" alt="Imagery Business Systems"></picture></a>
+<a class="site" href="../index.html">FutureBasic tools</a>
+<nav><a href="../sql-generator/index.html">SQL Generator</a><a href="../logicbank/index.html">LogicBank</a><a href="../web-toolkit/index.html">Web Toolkit</a><a href="../app-builder/index.html">App Builder</a><a href="../samples/index.html">Samples</a><button type="button" class="button" data-contact>Get in touch</button></nav></header>
+<main>
+<span class="tag">free module &middot; MIT &middot; version 1.1</span>
+<h1>SQL Generator</h1>
+<p class="lead">Use a SQL database from FutureBasic without writing the SQL yourself. Describe each statement with dictionaries and arrays (its tables, columns, joins and filters) and the SQL Generator writes safe, parameterized SQL for SQLite.</p>
+<p><a class="button" href="../downloads/SQL-Generator-Module-2026-12-13.zip">Download the module and a one-file demo (zip)</a><a class="button secondary" href="../downloads/SQL-Generator-Example-App-2026-12-13.zip">Download the example app (zip)</a><a class="button secondary" href="readme.html">Read the README</a><a class="button secondary" href="../help/sql-generator/index.html">Read the user guide</a></p>
+<p><img class="figure" src="Picture.png" alt="The SQL Generator: a query is a dictionary of arrays of dictionaries"></p>
+<h2>What it does</h2>
+<ul><li>SELECT, INSERT (one row or many), UPDATE and DELETE, described as dictionaries</li><li>Joins and filters, with AND and OR</li><li>Every value bound to a placeholder, never pasted into the SQL</li><li>Table and column names quoted for you</li><li>An UPDATE or DELETE with no filter is refused: it never changes a whole table</li><li>Rows come back as an array of dictionaries</li></ul>
+<h2>New in 1.1</h2>
+<ul><li>Lists in one call: AddTablesToQuery, AddColumnsToQuery, AddFiltersToQuery, AddOrdersToQuery, AddAssociationsToQuery, AddColumnsToInsert, AddColumnsToUpdate</li><li>A whole query from JSON or a dictionary: QueryFromJSON, QueryFromDictionary</li><li>Values as one string, the SQL way ("'Personal', 'O''Brien', 0, NULL"): text in quotes, numbers and NULL bare</li><li>IN and NOT IN write one placeholder per value</li><li>Dates (NSDate) stored as SQLite text; images as BLOBs, with base64 in and out</li><li>Quotes from outside data handled: SQLQuoteText for text written into a list</li><li>Results as CSV: ResultsToCSV, column names first, every value quoted</li><li>Eighteen examples in the app, each naming the module functions it calls</li></ul>
+<h2>The downloads</h2>
+<ul><li><strong>The module and a one-file demo</strong>: the module's four files and a demo of about 40 lines: run it and watch the SQL it wrote and the rows it read back</li><li><strong>The example app</strong>: a complete project: eighteen examples on a CRM database, each showing the FB, the SQL it produced, its values and the result; a Help window with the user guide</li></ul>
+<p><a class="button" href="../downloads/SQL-Generator-Module-2026-12-13.zip">Download the module and a one-file demo (zip)</a></p>
+<p>Free, MIT: use it in free or commercial apps, change it, share it. Made by Imagery Business Systems, LLC, along with the <a href="../index.html">other FutureBasic tools</a> on this site.</p>
+</main>
+<footer>&copy; 2026 Imagery Business Systems, LLC. The SQL Generator, LogicBank for FutureBasic and the Web Toolkit for FutureBasic are free and open source (MIT).
+The Imagery name and logos are not licensed for reuse. FutureBasic is the work of its own authors.</footer>
+</body></html>

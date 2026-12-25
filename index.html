@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Imagery Business Systems: software for people who build, haul and repair</title>
 <meta name="description" content="Applications for trucking fleets, repair shops and the skilled trades, and the tools to build applications like them. From Imagery Business Systems, LLC.">
+<link rel="canonical" href="https://thomasgpeters.github.io/imagery-business-systems-site/">
 <meta property="og:title" content="Imagery Business Systems">
 <meta property="og:description" content="Software for people who build, haul and repair, and the tools to build it.">
 <meta property="og:type" content="website">
@@ -17,6 +18,7 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/contact.css">
 <script src="js/theme.js"></script>
+<script src="js/parallax.js" defer></script>
 <script src="js/contact.js" defer></script>
 </head>
 <body>
@@ -25,17 +27,20 @@
   <header class="container masthead">
     <a href="#top"><img src="images/imagery_logo_white.png" alt="Imagery Business Systems"></a>
     <nav aria-label="Main">
-      <a href="#applications">Applications</a><a href="#tools">Tools</a><a href="#rules">How we build</a><a href="https://thomasgpeters.github.io/imagery-overview-site/">Overview</a>
+      <a href="#applications">Applications</a><a href="#tools">Tools</a><a href="#services">Services</a><a href="#rules">How we build</a><a href="overview/">Overview</a>
       <label hidden>Theme <select id="theme"><option value="base">Base</option><option value="light">Light</option><option value="dark">Dark</option><option value="colorful">Colorful</option></select></label>
     </nav>
   </header>
 </div>
 <main id="main">
-<div class="night lower">
-  <div class="container opening" id="top">
+<section class="photo" id="top" data-depth="0.9"><img class="photo-back" src="images/towers.webp" width="1667" height="1000" alt="" fetchpriority="high">
+  <div class="container">
     <h1>Software for people who build, haul and repair.</h1>
-    <p class="lead soft">We make applications for trucking fleets, repair shops and the skilled trades, and the tools to build applications like them. Pick a stop.</p>
+    <p class="lead">We make applications for trucking fleets, repair shops and the skilled trades, and the tools to build applications like them.</p>
+    <p class="mb-0"><a class="btn-sign d-inline-block text-decoration-none" href="#map">Pick a stop</a></p>
   </div>
+</section>
+<div class="night" id="map">
   <div class="container map">
     <ul class="legend"><li><i></i>Applications</li><li><i class="t"></i>Tools</li></ul>
     <div class="plan">
@@ -48,14 +53,14 @@
         <rect class="hub" x="516" y="266" width="168" height="48" rx="10"/><text class="hubtext" x="600" y="297">Business rules</text>
       </svg>
       <ul class="stops">
-        <li class="up" style="--x:140;--y:150"><!--stop:imagery-buildforce-site|#buildforce|BuildForce--><a href="https://thomasgpeters.github.io/imagery-buildforce-site/">BuildForce</a><!--/stop--><span>Skilled trades, matched to the projects that need them</span></li>
-        <li class="up" style="--x:410;--y:150"><!--stop:imagery-fleet-site|#fleet|Fleet Dispatcher--><a href="https://thomasgpeters.github.io/imagery-fleet-site/">Fleet Dispatcher</a><!--/stop--><span>Dispatch, drivers and driver pay</span></li>
-        <li style="--x:930;--y:430"><!--stop:imagery-service-center-site|#service-center|Service Center--><a href="https://thomasgpeters.github.io/imagery-service-center-site/">Service Center</a><!--/stop--><span>Jobs, parts and invoices for heavy-truck repair</span></li>
+        <li class="up" style="--x:140;--y:150"><a href="buildforce/">BuildForce</a><span>Skilled trades, matched to the projects that need them</span></li>
+        <li class="up" style="--x:410;--y:150"><a href="fleet/">Fleet Dispatcher</a><span>Dispatch, drivers and driver pay</span></li>
+        <li style="--x:930;--y:430"><a href="service-center/">Service Center</a><span>Jobs, parts and invoices for heavy-truck repair</span></li>
         <li class="meet d-lg-none"><a href="#rules">Business rules</a><span>Where the two lines meet</span></li>
-        <li class="tools" style="--x:140;--y:430"><!--stop:imagery-fb-site|#app-builder|App Builder--><a href="https://thomasgpeters.github.io/imagery-fb-site/">App Builder</a><!--/stop--><span>A complete Mac app from your database</span></li>
-        <li class="tools" style="--x:410;--y:430"><!--stop:imagery-logicbank-site|#studio|LogicBank Studio--><a href="https://thomasgpeters.github.io/imagery-logicbank-site/">LogicBank Studio</a><!--/stop--><span>Rules you can read, test and sign off</span></li>
-        <li class="tools up" style="--x:820;--y:150"><!--stop:imagery-mydocuments-site|#mydocuments|MyDocuments--><a href="https://thomasgpeters.github.io/imagery-mydocuments-site/">MyDocuments</a><!--/stop--><span>Drop a file, say yes, and it is filed</span></li>
-        <li class="tools up last" style="--x:1080;--y:150"><!--stop:imagery-vcp-site|#vcp|Visual Control Plane--><a href="https://thomasgpeters.github.io/imagery-vcp-site/">Visual Control Plane</a><!--/stop--><span>Draw your application, then deploy it</span></li>
+        <li class="tools" style="--x:140;--y:430"><a href="futurebasic/">App Builder</a><span>A complete Mac app from your database</span></li>
+        <li class="tools" style="--x:410;--y:430"><a href="logicbank-studio/">LogicBank Studio</a><span>Rules you can read, test and sign off</span></li>
+        <li class="tools up" style="--x:820;--y:150"><a href="mydocuments/">MyDocuments</a><span>Drop a file, say yes, and it is filed</span></li>
+        <li class="tools up last" style="--x:1080;--y:150"><a href="vcp/">Visual Control Plane</a><span>Draw your application, then deploy it</span></li>
       </ul>
     </div>
   </div>
@@ -66,23 +71,23 @@
   <div class="row g-4">
     <div class="col-lg-4"><article class="stop" id="fleet"><img loading="lazy" src="images/fleet.webp" width="800" height="450" alt="Fleet Dispatcher's wall display: trucks on a live map of the United States"><div><h3>Fleet Dispatcher</h3>
       <p>Plan the week's loads, follow your trucks on a live map and settle driver pay from the same records. Your drivers get an app, and they can ask Hey Dispatch by voice.</p>
-      <p class="state"><b>Available now:</b> the dispatch core. Customer invoicing is still to come.</p><p class="go"><!--go:imagery-fleet-site|See Fleet Dispatcher--><a href="https://thomasgpeters.github.io/imagery-fleet-site/">See Fleet Dispatcher</a><!--/go--></p></div></article></div>
+      <p class="state"><b>Available now:</b> the dispatch core. Customer invoicing is still to come.</p><p class="go"><a href="fleet/">See Fleet Dispatcher</a></p></div></article></div>
     <div class="col-lg-4"><article class="stop" id="service-center"><img loading="lazy" src="images/service-center.webp" width="1120" height="630" alt="The Service Center dashboard: active jobs, parts on order and projected revenue"><div><h3>Imagery Service Center</h3>
       <p>The counter, the bays and the parts room of a heavy-truck repair shop on one system, from the first labor line to the paid invoice. Mechanics have a screen of their own.</p>
-      <p class="state"><b>Available now:</b> the shop system. Card payments and accounting are planned.</p><p class="go"><!--go:imagery-service-center-site|See Service Center--><a href="https://thomasgpeters.github.io/imagery-service-center-site/">See Service Center</a><!--/go--></p></div></article></div>
+      <p class="state"><b>Available now:</b> the shop system. Card payments and accounting are planned.</p><p class="go"><a href="service-center/">See Service Center</a></p></div></article></div>
     <div class="col-lg-4"><article class="stop" id="buildforce"><img loading="lazy" src="images/buildforce.webp" width="1120" height="630" alt="A match in BuildForce, scored 100, with the reasons listed"><div><h3>BuildForce</h3>
       <p>Pipefitters, electricians, welders and crane operators, matched to the projects that need them. Every match comes with its reasons in plain words, for both sides.</p>
-      <p class="state"><b>In early testing:</b> a working prototype on made-up data, under a working name.</p><p class="go"><!--go:imagery-buildforce-site|See BuildForce--><a href="https://thomasgpeters.github.io/imagery-buildforce-site/">See BuildForce</a><!--/go--></p></div></article></div>
+      <p class="state"><b>In early testing:</b> a working prototype on made-up data, under a working name.</p><p class="go"><a href="buildforce/">See BuildForce</a></p></div></article></div>
   </div>
 </div></section>
 
-<section id="rules" class="night meetband"><div class="container"><div class="row g-5 align-items-center">
+<section id="rules" class="night meetband"><div class="container"><div class="row gy-5 gx-lg-5 align-items-center">
   <div class="col-lg-6"><p class="rule">“A customer’s balance may not pass their credit limit.”</p></div>
   <div class="col-lg-6"><h2>Where the two lines meet</h2>
     <p class="soft">A sentence like that is a business rule. The person who runs the business can read it, and the application enforces it every time something is saved.</p>
     <p class="soft">In our web applications the rules live in one place, behind every screen, phone and voice assistant, so nobody can go around them. With our tools you write the rules, test them and carry them into service.</p>
     <p class="soft">We build on ApiLogicServer and LogicBank, open-source projects from GenAI-Logic.</p>
-    <p class="soft mb-0">How we build with AI as a partner, and how far along each product is: <!--go:imagery-overview-site|Read the Imagery Systems Overview--><a href="https://thomasgpeters.github.io/imagery-overview-site/">Read the Imagery Systems Overview</a><!--/go--></p></div>
+    <p class="soft mb-0">How we build with AI as a partner, and how far along each product is: <a href="overview/">Read the Imagery Systems Overview</a></p></div>
 </div></div></section>
 
 <section id="tools" class="toolbox"><div class="container">
@@ -90,16 +95,25 @@
   <div class="row g-4">
     <div class="col-lg-6"><article class="stop" id="app-builder"><img loading="lazy" src="images/app-builder.webp" width="1120" height="630" alt="A Mac app made by App Builder: a list of Northwind customers and the details of one"><div><h3>App Builder for FutureBasic</h3>
       <p>Point it at a SQLite database and it writes a complete Mac app in FutureBasic, with a list and a form for every table and the business rules built in. The code is yours to read and change.</p>
-      <p class="state"><b>Free:</b> the Lite edition. Professional is coming.</p><p class="go"><!--go:imagery-fb-site|See the FutureBasic tools--><a href="https://thomasgpeters.github.io/imagery-fb-site/">See the FutureBasic tools</a><!--/go--></p></div></article></div>
+      <p class="state"><b>Free:</b> the Lite edition. Professional is coming.</p><p class="go"><a href="futurebasic/">See the FutureBasic tools</a></p></div></article></div>
     <div class="col-lg-6"><article class="stop" id="studio"><img loading="lazy" src="images/studio.webp" width="1120" height="630" alt="An approved rule in LogicBank Studio, with its four passed tests"><div><h3>LogicBank Studio</h3>
       <p>Write the rules of an ApiLogicServer project in plain language. Studio checks the code against your data model, keeps the tests, and records who approved what.</p>
-      <p class="state"><b>Free:</b> a Mac app, in an early release.</p><p class="go"><!--go:imagery-logicbank-site|See LogicBank Studio--><a href="https://thomasgpeters.github.io/imagery-logicbank-site/">See LogicBank Studio</a><!--/go--></p></div></article></div>
+      <p class="state"><b>Free:</b> a Mac app, in an early release.</p><p class="go"><a href="logicbank-studio/">See LogicBank Studio</a></p></div></article></div>
     <div class="col-lg-6"><article class="stop" id="mydocuments"><img loading="lazy" src="images/mydocuments.webp" width="1120" height="630" alt="New files in MyDocuments, each with a suggested category and the buttons Approve, Reject and Set aside"><div><h3>Imagery MyDocuments</h3>
       <p>It watches a folder on your Mac and suggests where each new file belongs. Agree, and it moves the file there. Nothing is ever deleted or overwritten, and you can put a file back.</p>
-      <p class="state"><b>Free:</b> a Mac app. The download is coming soon.</p><p class="go"><!--go:imagery-mydocuments-site|See MyDocuments--><a href="https://thomasgpeters.github.io/imagery-mydocuments-site/">See MyDocuments</a><!--/go--></p></div></article></div>
+      <p class="state"><b>Free:</b> a Mac app. The download is coming soon.</p><p class="go"><a href="mydocuments/">See MyDocuments</a></p></div></article></div>
     <div class="col-lg-6"><article class="stop" id="vcp"><img loading="lazy" src="images/vcp.webp" width="1120" height="630" alt="An application drawn in Visual Control Plane: two frontends, an API and a database"><div><h3>Visual Control Plane</h3>
       <p>Put the database, the API and the frontend of an application on one canvas. It builds them, starts them in the right order and shows you what is running.</p>
-      <p class="state"><b>Paid licence.</b> Docker Compose works today; Kubernetes is in progress.</p><p class="go"><!--go:imagery-vcp-site|See Visual Control Plane--><a href="https://thomasgpeters.github.io/imagery-vcp-site/">See Visual Control Plane</a><!--/go--></p></div></article></div>
+      <p class="state"><b>Paid licence.</b> Docker Compose works today; Kubernetes is in progress.</p><p class="go"><a href="vcp/">See Visual Control Plane</a></p></div></article></div>
+  </div>
+</div></section>
+
+<section id="services" class="services pt-0"><div class="container">
+  <div class="linehead"><h2>Work we do with you</h2><p class="soft mb-0">When you need people as well as software.</p></div>
+  <div class="row g-4">
+    <div class="col-lg-4"><article class="stop"><div><h3>API-in-a-Box</h3><p>A small server for your office, set up with your applications, their database and their business rules.</p><p class="go"><a href="api-in-a-box/">See API-in-a-Box</a></p></div></article></div>
+    <div class="col-lg-4"><article class="stop"><div><h3>FileMaker solutions</h3><p>Twenty years of FileMaker Pro work, with a workflow of our own and a way to connect to your other systems.</p><p class="go"><a href="filemaker/">See our FileMaker work</a></p></div></article></div>
+    <div class="col-lg-4"><article class="stop"><div><h3>Data transformation</h3><p>Records from an old database, or a folder of spreadsheets, moved into one database your applications can use.</p><p class="go"><a href="data-transformation/">See how we move data</a></p></div></article></div>
   </div>
 </div></section>
 

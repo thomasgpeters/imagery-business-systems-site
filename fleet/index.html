@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Dispatcher: dispatch, a driver app and driver pay for trucking fleets</title>
+<meta name="description" content="Fleet Dispatcher puts your loads, drivers, equipment and driver pay on one screen, with a driver app for the phone. The dispatch core is available now.">
+<script>
+  /* Apply the remembered theme before the page paints (js/theme.js does the rest). */
+  try { const t = localStorage.getItem("ibs-theme"); if (t) document.documentElement.dataset.ibsTheme = t; } catch (e) {}
+</script>
+<link rel="canonical" href="https://thomasgpeters.github.io/imagery-business-systems-site/fleet/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fleet Dispatcher">
+<meta property="og:title" content="Fleet Dispatcher: dispatch, a driver app and driver pay for trucking fleets">
+<meta property="og:description" content="Loads, drivers, equipment and driver pay on one screen, with a driver app for the phone, from Imagery Business Systems.">
+<meta property="og:url" content="https://thomasgpeters.github.io/imagery-business-systems-site/fleet/">
+<meta property="og:image" content="https://thomasgpeters.github.io/imagery-business-systems-site/fleet/assets/img/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fleet Dispatcher: dispatch, a driver app and driver pay for trucking fleets">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [
+ {"@type": "Organization", "@id": "https://thomasgpeters.github.io/imagery-business-systems-site/fleet/#org", "name": "Imagery Business Systems, LLC", "logo": "https://thomasgpeters.github.io/imagery-business-systems-site/fleet/assets/img/imagery-logo.png"},
+ {"@type": "WebSite", "name": "Fleet Dispatcher", "url": "https://thomasgpeters.github.io/imagery-business-systems-site/fleet/", "publisher": {"@id": "https://thomasgpeters.github.io/imagery-business-systems-site/fleet/#org"}},
+ {"@type": "SoftwareApplication", "name": "Fleet Dispatcher", "applicationCategory": "BusinessApplication", "url": "https://thomasgpeters.github.io/imagery-business-systems-site/fleet/", "publisher": {"@id": "https://thomasgpeters.github.io/imagery-business-systems-site/fleet/#org"}, "description": "Fleet Dispatcher: dispatch, a driver app and driver pay for trucking fleets"}
+]}
+</script>
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/overview/themes.css">
+<link rel="stylesheet" href="assets/overview/overview.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg site-nav" aria-label="Main">
+  <div class="wrap w-100 d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <a class="home-link" href="../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> <span class="wide">Imagery </span>Home</a>
+    <a class="navbar-brand" href="#top">
+      <img class="logo-light" src="assets/img/imagery-logo.png" alt="Imagery Business Systems" width="42" height="36">
+      <img class="logo-dark" src="assets/img/imagery-logo-white.png" alt="Imagery Business Systems" width="42" height="36">
+      <span>Fleet Dispatcher</span>
+    </a>
+    <button class="navbar-toggler btn-theme" type="button" data-bs-toggle="collapse" data-bs-target="#nav-links" aria-controls="nav-links" aria-expanded="false" aria-label="Show the menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse flex-grow-0" id="nav-links">
+      <ul class="navbar-nav align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#what">What it is</a></li>
+        <li class="nav-item"><a class="nav-link" href="#hud">The screens</a></li>
+        <li class="nav-item"><a class="nav-link" href="#today">Works today</a></li>
+        <li class="nav-item"><a class="nav-link" href="#suite">The suite</a></li>
+        <li class="nav-item"><a class="nav-link" href="#next">Coming next</a></li>
+        <li class="nav-item"><a class="nav-link" href="#fit">Is it for you</a></li>
+        <li class="nav-item dropdown theme-menu">
+          <button class="btn btn-theme dropdown-toggle ms-lg-2" type="button" id="theme-button" data-bs-toggle="dropdown" aria-expanded="false">
+            Theme: <span id="theme-current">Auto</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="theme-button">
+            <li><button class="dropdown-item" type="button" data-ibs-set="auto"><span class="swatch" style="background:linear-gradient(90deg,#f6f8fc 50%,#0a1424 50%)"></span>Auto (follow my device)</button></li>
+            <li><button class="dropdown-item" type="button" data-ibs-set="base"><span class="swatch" style="background:#fff"></span>Base</button></li>
+            <li><button class="dropdown-item" type="button" data-ibs-set="light"><span class="swatch" style="background:#0b4bb3"></span>Light</button></li>
+            <li><button class="dropdown-item" type="button" data-ibs-set="dark"><span class="swatch" style="background:#0a1424"></span>Dark</button></li>
+            <li><button class="dropdown-item" type="button" data-ibs-set="colorful"><span class="swatch" style="background:linear-gradient(90deg,#0b4bb3 50%,#e3202b 50%)"></span>Colorful</button></li>
+          </ul>
+        </li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-brand" href="#licensed">Get in touch</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Fleet Dispatcher</h1>
+      <p class="lead-text">When you run trucks, your loads, your drivers, your equipment and their pay need to sit on one screen. Fleet Dispatcher puts them there, and gives your drivers an app that keeps them in the conversation.</p>
+      <p class="stage-line">The dispatch core is available now. We're still building the business side around it, so it isn't a complete transportation management system yet: customer invoicing, IFTA fuel-tax reporting and per-role permissions are still to come.</p>
+      <div class="hero-actions">
+        <a class="btn btn-brand" href="#today">See what works today</a>
+        <a class="btn btn-ghost" href="#licensed">Get in touch</a>
+      </div>
+    </div>
+    <div>
+      <div class="scene">
+        <div class="board" role="img" aria-label="A dispatch board for the week of Sunday 13 to Saturday 19 December, with four drivers and their loads">
+          <div class="board-top"><span class="dots"><i></i><i></i><i></i></span><b>Dispatch board</b><span>Week of Sun 13 Dec</span></div>
+          <div class="grid-days" id="board-grid"></div>
+        </div>
+        <div class="phone" aria-label="The driver app on a phone, showing messages and an Arrived button">
+          <div class="phone-screen">
+            <div class="phone-head">Load 2291 · Dispatch</div>
+            <div class="msg">Dock 4 is ready for you. Call when you're 30 minutes out.</div>
+            <div class="msg me">Will do. About 40 out now.</div>
+            <div class="arrived">Arrived</div>
+          </div>
+        </div>
+      </div>
+      <p class="sample">Sample data: the drivers, units and loads are made up.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><nav class="section-links" aria-label="On this page">
+  <a href="#what">What it is</a><a href="#hud">The screens</a><a href="#today">What works today</a><a href="#suite">The Fleet suite</a><a href="#next">Where it's going</a><a href="#fit">Who it's for</a><a href="#labels">The stage labels</a>
+</nav></div>
+
+<section class="band" id="what">
+  <div class="wrap">
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-5">
+        <h2>One board for the week, one app in the cab</h2>
+        <p>You plan the week's loads, assign them to drivers and the trucks and trailers they're running, and watch the fleet on a live map. Your drivers see their trips, message you and tap Arrived from their phones. When the week is done, driver pay is settled from the same records, by contract type.</p>
+        <p>Every screen reads and writes through one API, and the business rules live there. A dispatch lock or a settlement rule holds whichever screen, phone or assistant changes the data.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="stack-diagram" aria-label="How Fleet Dispatcher fits together">
+          <div class="tier">
+            <div class="node"><h3>Dispatcher console</h3><p>The board, the map, messages and the finance portal, in your browser.</p></div>
+            <div class="node"><h3>Driver app</h3><p>On the driver's phone: messages, location, trips and load detail.</p></div>
+            <div class="node"><h3>Hey Dispatch</h3><p>A voice assistant for dispatch questions, push-to-talk.</p></div>
+          </div>
+          <div class="flow">every screen goes through one API</div>
+          <div class="node core"><h3>The API and its business rules</h3><p>Dispatch locks, data integrity, communications and settlement rules, checked on every change.</p></div>
+          <div class="flow">stored in</div>
+          <div class="tier">
+            <div class="node"><h3>Your database</h3><p>PostgreSQL. A Lite edition on SQLite, for a single computer, is in development.</p></div>
+            <div class="node"><h3>The map service</h3><p>Truck positions and the addresses behind them.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band day-band" id="day">
+  <div class="wrap">
+    <h2>A week on the road, seen from the office</h2>
+    <p class="lead-text">Follow one load from the first call to the driver's pay.</p>
+    <ol class="day">
+      <li><time>Mon 6:00</time><div><h3>The wall is already on</h3><p>The drivers on the road float over the map with where they are and how fast they're going, or Parked.</p></div></li>
+      <li><time>Mon 6:20</time><div><h3>A load comes in</h3><p>Laredo to Chicago. Take it in, assign it to a driver and rig, and it's on the week's board with its status and rate.</p></div></li>
+      <li><time>Mon 6:25</time><div><h3>It's in the cab</h3><p>The driver sees the trip, the route and the load detail on their phone.</p></div></li>
+      <li><time>Tue 9:45</time><div><h3>A question about the receiver</h3><p>The driver writes in the week's channel. Whoever is on shift can read it and answer, and so can the next dispatcher.</p></div></li>
+      <li><time>Tue 2:00</time><div><h3>Hands on the wheel <span class="stage early">Early</span></h3><p>The driver holds the button and says &ldquo;Hey Dispatch&rdquo;. The message reaches the office without typing.</p></div></li>
+      <li><time>Wed 8:10</time><div><h3>Arrived</h3><p>One tap on the phone when the truck reaches the receiver.</p></div></li>
+      <li><time>Fri</time><div><h3>Pay day <span class="stage dev">In development</span></h3><p>The settlement comes from the same loads the week ran, by the driver's contract.</p></div></li>
+    </ol>
+    <p class="small-note mb-0">A made-up week. Steps with no label are available now.</p>
+  </div>
+</section>
+
+<section class="hud band" id="hud">
+  <div class="wrap">
+    <div class="row g-3 align-items-end">
+      <div class="col-lg-6">
+        <h2>On the wall and on the desk: the screens your office uses</h2>
+      </div>
+      <div class="col-lg-6">
+        <p class="mb-0">The whole fleet on the wall, the week on the dispatcher's board, the conversation with your drivers beside it, and the pay run at the end of the week. These are the real screens from the product.</p>
+      </div>
+    </div>
+  </div>
+  <figure class="hud-shot">
+    <img src="assets/img/hud-map.jpg" width="1600" height="517" loading="lazy" alt="The Fleet HUD: a map of the United States edge to edge with truck markers across the Southwest, and a panel of eight drivers on the road on its left, each with a position and a speed or Parked">
+  </figure>
+  <div class="wrap">
+    <div class="feature-text hud-intro">
+      <div class="eyebrow">The wall display</div>
+      <h3>The whole fleet at a glance <span class="stage available">Available</span></h3>
+      <p>Put the HUD on a TV or monitor in the dispatch office. The map runs edge to edge, the drivers on the road float over its left side with where they are and their speed, or Parked, and the week's board sits below it. Nobody signs in at the wall: it follows the dispatcher's console, desk and Today or Week.</p>
+    </div>
+
+    <div class="showcase">
+      <article class="feature">
+        <figure class="shot-frame">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Board: the week</span></div>
+          <a href="assets/img/fl-board-week.jpg" target="_blank" rel="noopener" aria-label="Open the week's board screenshot full size">
+            <img src="assets/img/fl-board-week.jpg" width="1200" height="579" loading="lazy" alt="The dispatcher console's week board: the menu and work panel on the left, and a row per driver with a column per day from Sunday to Saturday, each load a card with its status and rate">
+          </a>
+        </figure>
+        <div class="feature-text">
+          <div class="eyebrow">The dispatch board</div>
+          <h3>Plan the whole week on one board</h3>
+          <p>Every driver has a row and every day a column, so you see at a glance who's loaded, who's empty and where the gaps are. Switch to Today for just the day's runs, or narrow the board to one dispatch desk, and the wall display follows.</p>
+          <ul>
+            <li>Each load on its day, with its status and rate</li>
+            <li>Today or Week, compact rows, and one desk or the whole fleet</li>
+            <li>New loads and drivers a click away in the menu</li>
+          </ul>
+          <span class="stage available">Available</span>
+        </div>
+      </article>
+
+      <article class="feature flip">
+        <figure class="shot-frame">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Communications</span></div>
+          <a href="assets/img/fl-communications.jpg" target="_blank" rel="noopener" aria-label="Open the communications screenshot full size">
+            <img src="assets/img/fl-communications.jpg" width="745" height="610" loading="lazy" alt="The console's communications screen: channel groups for the week's dispatch, each desk and fleet announcements on the left, a desk's conversation in the middle, and the message box with a file button at the bottom">
+          </a>
+        </figure>
+        <div class="feature-text">
+          <div class="eyebrow">Communications</div>
+          <h3>Talk to your drivers where the work is</h3>
+          <p>Messages with your drivers stay with the week's dispatch and each desk, not scattered across personal phones and texts. A driver's question about a receiver or a fuel stop sits in the same place as everyone else's, where the next dispatcher on shift can read it.</p>
+          <ul>
+            <li>Channels for each week's dispatch, each desk, and announcements to the whole fleet</li>
+            <li>Files attached to a message, pinned messages and your own saved list</li>
+            <li>The same conversation on the driver's phone in the driver app</li>
+          </ul>
+          <span class="stage available">Available</span>
+        </div>
+      </article>
+
+      <article class="feature">
+        <figure class="shot-frame">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Finance: pay run</span></div>
+          <a href="assets/img/fl-pay-run.jpg" target="_blank" rel="noopener" aria-label="Open the pay run screenshot full size">
+            <img src="assets/img/fl-pay-run.jpg" width="1100" height="758" loading="lazy" alt="The finance portal's pay run: a date range, the settlements listed per driver and load with pay type, gross and driver pay, a total per driver, and buttons to export CSV and generate weekly and owner statements">
+          </a>
+        </figure>
+        <div class="feature-text">
+          <div class="eyebrow">The pay run</div>
+          <h3>Pay drivers from the loads they ran</h3>
+          <p>At the end of the week, driver pay comes from the same loads you dispatched, worked out on the server by each driver's contract: per mile or a percentage. The people who pay drivers get their own portal, and nobody retypes a load into a spreadsheet.</p>
+          <ul>
+            <li>The settlements in a date range, per driver and load, with gross and driver pay</li>
+            <li>A total per driver, and an export to CSV</li>
+            <li>Buttons to start the weekly driver statements and the statements for owners of leased equipment</li>
+          </ul>
+          <span class="stage dev">In development</span>
+        </div>
+      </article>
+    </div>
+
+    <p class="showcase-note">Screens from the product on 13 and 14 December 2026, with demo drivers and loads. Map data &copy; OpenStreetMap contributors. Select a screen to see it full size.</p>
+  </div>
+</section>
+
+<section class="band" id="today">
+  <div class="wrap">
+    <h2>What works today</h2>
+    <p class="lead-text">Most of this is available now. Where a piece is still being finished, the label says so.</p>
+    <div class="caps" id="caps"></div>
+  </div>
+</section>
+
+<section class="band suite" id="suite">
+  <div class="wrap">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <h2>The Fleet suite <span class="stage dev">In development</span></h2>
+        <p>Fleet Dispatcher is the lead of a suite we're bringing together: one database, one API and one sign-in for dispatch, the repair shop and your customer records. Someone who works dispatch and the shop signs in once, and each person sees only the applications their roles allow.</p>
+        <p>The installer is built and has passed its tests on a scratch copy of our server layout. It brings an existing Fleet and an existing Smitty Services shop into the suite with their data: Fleet's people keep their passwords, and the shop's staff set a new one once. The first live installation is next.</p>
+      </div>
+    </div>
+    <div class="suite-grid" id="suite-grid"></div>
+  </div>
+</section>
+
+<section class="band" id="next">
+  <div class="wrap">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h2>Where it's going</h2>
+        <p>Everything here is still to come. The label on each item tells you how far along it is, and we change it when the piece ships.</p>
+      </div>
+      <div class="col-lg-8"><div class="road" id="road"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pt-0" id="fit">
+  <div class="wrap">
+    <h2>Who it's for</h2>
+    <div class="fit mt-3">
+      <div class="fit-card">
+        <h3>A good fit now</h3>
+        <ul>
+          <li>You dispatch your own trucks and want one system for the board, the driver and the pay run.</li>
+          <li>Your drivers carry phones and you'd rather message them in the app than by text.</li>
+          <li>You want the whole office to see the fleet at once, on a TV or monitor on the wall.</li>
+        </ul>
+      </div>
+      <div class="fit-card">
+        <h3>Worth waiting for</h3>
+        <ul>
+          <li>You need to invoice customers and track receivables from the same system.</li>
+          <li>You report fuel tax (IFTA).</li>
+          <li>You take most of your loads from a load board.</li>
+          <li>You're a small carrier who wants the whole system on one computer: the Lite edition is in development.</li>
+        </ul>
+        <p class="small-note mt-2 mb-0">Those pieces are planned or in development. We'll tell you plainly when they're ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band pt-0" id="labels">
+  <div class="wrap">
+    <h2>The stage labels</h2>
+    <div class="legend mt-3">
+      <div><span class="stage available">Available</span><br>Built and working. You can use it today.</div>
+      <div><span class="stage dev">In development</span><br>Being built now. Parts of it may already work.</div>
+      <div><span class="stage early">Early</span><br>Working, and in early testing with us.</div>
+      <div><span class="stage planned">Planned</span><br>Designed or on our list. Not built yet.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band cta" id="licensed">
+  <div class="wrap d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div>
+      <h2>Run your week on one screen</h2>
+      <p class="mb-0">We'd like to hear from owner-operators who are growing, small and mid-size carriers, dispatchers and drivers. Tell us what your dispatch day looks like, where pay goes wrong, and what you'd want from an app on the road. We won't add you to a mailing list you didn't ask for.</p>
+      <p class="mb-0 mt-2">Our interest form isn't open yet. It will be here soon.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+    </div>
+  </div>
+  <div class="wrap mt-4">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <span class="me-1">Share this page:</span>
+      <a class="btn btn-sm btn-ghost" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthomasgpeters.github.io%2Fimagery-business-systems-site%2Ffleet%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn btn-sm btn-ghost" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthomasgpeters.github.io%2Fimagery-business-systems-site%2Ffleet%2F" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="btn btn-sm btn-ghost" href="https://wa.me/?text=Fleet%20Dispatcher%3A%20dispatch%2C%20a%20driver%20app%20and%20driver%20pay%20for%20trucking%20fleets%20https%3A%2F%2Fthomasgpeters.github.io%2Fimagery-business-systems-site%2Ffleet%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <button class="btn btn-sm btn-ghost" type="button" id="copy-link" data-url="https://thomasgpeters.github.io/imagery-business-systems-site/fleet/">Copy the link</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap d-flex flex-wrap justify-content-between gap-2">
+    <span>&copy; 2026 Imagery Business Systems, LLC</span>
+    <span>Fleet Dispatcher is a product of Imagery Business Systems. This page sets no cookies and does no tracking; the theme you pick is kept in your own browser.</span>
+  </div>
+</footer>
+
+<script src="assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="assets/overview/theme.js"></script>
+<script>
+{
+  const STAGE = { available: "Available", dev: "In development", early: "Early", planned: "Planned" };
+  const tag = (s) => `<span class="stage ${s}">${STAGE[s]}</span>`;
+
+  /* The sample board, as the product shows it: Sunday 13 to Saturday 19. */
+  const days = ["Sun 13", "Mon 14", "Tue 15", "Wed 16", "Thu 17", "Fri 18", "Sat 19"];
+  const drivers = [
+    { name: "Unit 104", who: "Rosa M.", loads: [[1, 2.2, 1, "Laredo TX to Chicago IL"], [3.6, 1.8, 2, "Chicago to Columbus OH"]] },
+    { name: "Unit 117", who: "Dev P.", loads: [[0.4, 1.5, 3, "Memphis to Atlanta"], [2.4, 2.8, 1, "Atlanta GA to Dallas TX"]] },
+    { name: "Unit 122", who: "Ann K.", loads: [[1, 2, 4, "Reno NV to Boise ID"], [4.2, 1.8, 2, "Boise to Salt Lake"]] },
+    { name: "Unit 130", who: "Luis T.", loads: [[0, 1.2, 2, "Home time"], [1.6, 3.6, 3, "Houston TX to Denver CO"]] }
+  ];
+  document.getElementById("board-grid").innerHTML =
+    `<div class="hd drv">Driver</div>` + days.map((d) => `<div class="hd">${d}</div>`).join("") +
+    drivers.map((r) =>
+      `<div class="drv">${r.name}<small>${r.who}</small></div><div class="lane">` +
+      r.loads.map(([from, len, c, text]) =>
+        `<div class="load" style="left:calc(${(from / 7) * 100}% + 3px);width:calc(${(len / 7) * 100}% - 6px);background:var(--load-${c})" title="${text}">${text}</div>`
+      ).join("") + `</div>`
+    ).join("");
+
+  const caps = [
+    ["Dispatch board", "available", "A row per driver and a column per day for the week, each load with its status and rate. Take in a new load and assign it to a driver and rig."],
+    ["Live map", "available", "Your fleet's positions on the console's map, with a route overlay and a 3D view, and on the wall display. Points of interest on the map are still to come."],
+    ["Shippers and receivers on the map", "early", "Your shippers and receivers show as pins on the console's map. Each pin shows how exact its address is: the building itself, the ZIP code's centre, the city's centre, or a spot someone set by hand. Pins on the wall display and the driver's map are still to come."],
+    ["Driver app", "available", "On the phone: messages with dispatch, location sharing, trips and routes, load detail, and an Arrived button."],
+    ["Team messaging", "available", "Channels, replies, pinned and saved messages, attachments and unread counts. Invitations, reactions and mentions are still to come."],
+    ["Hey Dispatch voice assistant", "early", "Push-to-talk from the driver app. Today it sends a message to dispatch, gives an ETA, and answers a short list of truck questions, passing anything else to dispatch or the shop. Route checks and alternate routes are built and wait for the routing service to be switched on. It knows which driver is talking from their sign-in, and it never says what a load pays. A wake word is still to come."],
+    ["Sign-in and roles", "available", "Each person signs in with their e-mail and their own password, through Imagery-Identity, and gets the roles you grant them."],
+    ["Business rules at the API", "available", "Dispatch locks, data integrity, communications and settlement rules run in the API and are tested through the real rules engine."],
+    ["Lite edition", "dev", "For a small carrier, the whole system on one computer with SQLite. The database side is built and checked; the first install on a real machine is next."],
+    ["Driver pay settlements", "dev", "Pay is settled by contract type, with the rules in the API. We're finishing the screens and moving the last pay arithmetic out of the desktop."],
+    ["Finance portal", "dev", "The first slice works: settlements and owner statements in one place for the people who pay drivers."],
+    ["Live updates", "dev", "Today the screens refresh by checking for changes. The push pipeline to every screen is built and waits for its message server on the production box."]
+  ];
+  document.getElementById("caps").innerHTML = caps.map(([h, s, p]) =>
+    `<div class="cap"><h3>${h}</h3>${tag(s)}<p>${p}</p></div>`).join("");
+
+  const suite = [
+    ["Fleet Dispatcher", "dev", "The lead: dispatch, drivers, the map and driver pay."],
+    ["Smitty Services", "dev", "The repair shop: work orders, service vehicles, parts and invoices. An existing shop's data moves in with the installer."],
+    ["Imagery CRM", "dev", "Your customers, contacts and accounts, beside dispatch."],
+    ["Imagery-Identity", "dev", "One account per person, one password, and roles for each application."],
+    ["Imagery ECM add-on", "dev", "Pay statements filed as documents. The code is written and waits for a live ECM address."]
+  ];
+  document.getElementById("suite-grid").innerHTML = suite.map(([h, s, p]) =>
+    `<div class="suite-item"><h3>${h}</h3><p>${p}</p></div>`).join("");
+
+  const road = [
+    ["Customer invoicing and receivables", "planned", "Bill shippers from the loads you've run and see what's owed."],
+    ["IFTA fuel-tax reporting", "planned", "Miles and fuel by state, ready for your quarterly return."],
+    ["Truck-legal routes and place search", "dev", "Routes that respect the rig's height, width, length and weight, through one gateway. Built and tested with the routing provider simulated; it hasn't run with a live key yet."],
+    ["Load finding", "dev", "The first slice is built: importing loads from pasted text and CSV, with its tests. Matching loads to drivers and the search agents are planned."],
+    ["Fine-grained permissions and a full audit trail", "dev", "Who may do what, screen by screen, and a record of who changed what."],
+    ["Licence checks by module", "dev", "The module table exists; Fleet doesn't enforce it yet."],
+    ["A hosted load board", "planned", "Shippers post loads straight to carriers. So far it's a design with no code."],
+    ["Driver and carrier payments", "planned", "Paying drivers and carriers through the Imagery Payments Platform."],
+    ["Vehicle detail and asset management", "planned", "A detail view for each truck and trailer, managed as an asset."],
+    ["A tablet layout for the driver app", "dev", "A side menu, messages, loads and trips beside their detail, and a landscape view with the map. Under way."],
+    ["Fuel cards and driver expenses", "planned", "Fuel cards, payment apps and the purchases drivers pay for themselves, with the back-office side to match."]
+  ];
+  document.getElementById("road").innerHTML = road.map(([h, s, p]) =>
+    `<div class="road-row"><h3>${h}</h3>${tag(s)}<p>${p}</p></div>`).join("");
+
+  const copy = document.getElementById("copy-link");
+  if (copy && navigator.clipboard) {
+    copy.addEventListener("click", () => navigator.clipboard.writeText(copy.dataset.url).then(() => {
+      copy.textContent = "Link copied";
+      setTimeout(() => { copy.textContent = "Copy the link"; }, 2000);
+    }));
+  }
+}
+</script>
+</body>
+</html>

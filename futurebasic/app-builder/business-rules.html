@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Rules in App Builder for FutureBasic &middot; Imagery Business Systems for FutureBasic</title>
+<meta name="description" content="Business rules in App Builder for FutureBasic: declare them once in FutureBasic, and every save keeps them true. A walk-through on Northwind.">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../../css/contact.css"><link rel="icon" type="image/png" href="../images/favicon.png">
+<script src="../../js/contact.js" data-product="App Builder for FutureBasic" defer></script></head>
+<body>
+<header><a class="home" href="../../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> Imagery Home</a><a href="../index.html"><picture><source srcset="../images/imagery_logo_white.png" media="(prefers-color-scheme: dark)"><img src="../images/imagery_logo.png" alt="Imagery Business Systems"></picture></a>
+<a class="site" href="../index.html">FutureBasic tools</a>
+<nav><a href="../sql-generator/index.html">SQL Generator</a><a href="../logicbank/index.html">LogicBank</a><a href="../web-toolkit/index.html">Web Toolkit</a><a href="../app-builder/index.html">App Builder</a><a href="../samples/index.html">Samples</a><button type="button" class="button" data-contact>Get in touch</button></nav></header>
+<main>
+<p><a class="button" href="../downloads/Business-Rules-Guide.pdf">Download this guide (PDF)</a></p>
+<h1 id="business-rules-in-app-builder-for-futurebasic">Business Rules in App Builder for FutureBasic</h1>
+<p><em>Declare what must be true about your data once, in FutureBasic, and every save keeps it true. A walk-through on Northwind you can try in about twenty minutes.</em></p>
+<p>Imagery Business Systems, LLC. App Builder for FutureBasic, Lite edition (free).</p>
+<h2 id="contents">Contents</h2>
+<ol><li><a href="#1-what-a-business-rule-is">What a business rule is</a></li><li><a href="#2-northwind-in-one-page">Northwind in one page</a></li><li><a href="#3-try-it-five-rules-on-northwind">Try it: five rules on Northwind</a></li><li><a href="#4-the-rules-you-can-declare">The rules you can declare</a></li><li><a href="#5-what-happens-when-you-press-save">What happens when you press Save</a></li><li><a href="#6-customizing-more-rules-for-northwind">Customizing: more rules for Northwind</a></li><li><a href="#7-saving-through-the-rules-from-your-own-code">Saving through the rules from your own code</a></li><li><a href="#8-when-something-goes-wrong">When something goes wrong</a></li><li><a href="#9-where-rules-live-and-what-app-builder-keeps">Where rules live, and what App Builder keeps</a></li><li><a href="#10-rules-as-sentences-in-testing">Rules as sentences (in testing)</a></li><li><a href="#11-things-worth-knowing">Things worth knowing</a></li><li><a href="#12-quick-reference">Quick reference</a></li></ol>
+<h2 id="1-what-a-business-rule-is">1. What a business rule is</h2>
+<p>Every business database has facts that must stay true whoever changes the data:</p>
+<ul><li>an order's total is the sum of its lines;</li><li>a customer's balance is the total of the orders not yet shipped;</li><li>that balance may not go over the customer's credit limit;</li><li>a new order line takes its price from the product.</li></ul>
+<p>The usual way to keep them true is code in the button handlers: when Save is clicked on an order line, add up the order again, then add up the customer, then check the limit. That code ends up in many places (the order line page, the order page, the import, the menu command someone adds next year), and the one place it was forgotten is where the numbers go wrong.</p>
+<p>App Builder does it the other way. You <strong>declare</strong> each rule once, as a small FutureBasic function and one line that says what it is for. <strong>LogicBank for FutureBasic</strong>, the rules engine inside every app App Builder generates, runs the rules on <strong>every</strong> save, from any page or any code that saves through it. Change an order line and the engine works out the rest: the line's amount, the order's total, the customer's balance, the credit check. If any rule refuses, nothing is saved, and the user is told why.</p>
+<p>The idea comes from LogicBank, the rules engine of API Logic Server (Python). LogicBank for FutureBasic is a clean-room version written in FutureBasic, for FutureBasic apps. The four rules above take five lines of declarations and three small functions. The same logic written by hand in button handlers is usually some hundreds of lines.</p>
+<h2 id="2-northwind-in-one-page">2. Northwind in one page</h2>
+<p>Northwind is the sample database Microsoft first published for its database products: a small trading company that sells food to customers around the world. The guide uses the version API Logic Server uses for its own examples, which adds the columns the rules keep: <strong>Balance</strong>, <strong>CreditLimit</strong>, <strong>AmountTotal</strong> and <strong>Amount</strong>.</p>
+<p>The four tables the rules touch:</p>
+<pre><code>Customer  1 ──&lt; many  Order  1 ──&lt; many  OrderDetail  many &gt;── 1  Product
+  Id                    Id                 Id                       Id
+  CompanyName           CustomerId         OrderId                  ProductName
+  Balance               ShippedDate        ProductId                UnitPrice
+  CreditLimit           AmountTotal        Quantity                 UnitsInStock
+  UnpaidOrderCount      OrderDetailCount   UnitPrice                UnitsShipped
+                                           Amount
+                                           ShippedDate</code></pre>
+<p>Two names in this guide come from the relationships, not from columns:</p>
+<ul><li><strong>child lists</strong>, the "many" side seen from the parent: a Customer's <code>OrderList</code>, an Order's <code>OrderDetailList</code>, a Product's <code>OrderDetailList</code>;</li><li><strong>parent roles</strong>, the "one" side seen from the child: an OrderDetail's <code>Order</code> and <code>Product</code>, an Order's <code>Customer</code>.</li></ul>
+<p>App Builder reads them from the database's foreign keys. The entity list (click an entity, then its relationships) shows the names for your own database.</p>
+<p>The walk-through follows one customer and one order:</p>
+<table><thead><tr><th>What</th><th>In the downloaded database</th></tr></thead><tbody><tr><td>Customer <strong>ALFKI</strong>, Alfreds Futterkiste</td><td>Balance <strong>2102</strong>, CreditLimit <strong>2300</strong>, 10 unpaid orders</td></tr><tr><td>Order <strong>10643</strong> (Alfreds Futterkiste's)</td><td>not shipped, AmountTotal <strong>1086</strong>, 3 lines</td></tr><tr><td>Product <strong>11</strong>, Queso Cabrales</td><td>UnitPrice <strong>21</strong></td></tr></tbody></table>
+<h2 id="3-try-it-five-rules-on-northwind">3. Try it: five rules on Northwind</h2>
+<h3 id="31-what-you-need">3.1 What you need</h3>
+<ul><li>A Mac with <strong>FutureBasic</strong>, free from Brilor Software: <a href="https://www.brilorsoftware.com/fb/pages/downloads.html">FutureBasic downloads</a>.</li><li><strong>App Builder for FutureBasic, Lite edition</strong>, free: <a href="../../futurebasic/app-builder/lite.html">App Builder Lite</a>.</li><li>The <strong>Northwind database</strong>, <code>NW_with_geolocation.sqlite</code>: <a href="https://github.com/thomasgpeters/Api_Logic_Client/raw/main/samples/Northwind/NW_with_geolocation.sqlite">download it</a> (the same data is inside <a href="../../futurebasic/examples/northwind/index.html">the Northwind example</a> on the site).</li></ul>
+<h3 id="32-generate-the-app">3.2 Generate the app</h3>
+<ol><li>Open App Builder. <em>Project → New Project…</em> (⌘N), <strong>Choose…</strong> the Northwind database, and <strong>Create</strong>. App Builder copies the database into the project; your download is never changed.</li><li><em>Generate → Generate App</em>. App Builder writes a complete FutureBasic project into the project's <code>FBapp Lite/</code> folder (in App Builder's workspace; <em>Show in Finder</em> takes you there).</li><li>Open the <code>.fbeproj</code> in that folder in FutureBasic, build and run it (⌘R). You have a Mac app with a page for every table. It already saves through the rules engine; it simply has no rules yet.</li></ol>
+<h3 id="33-add-the-rules">3.3 Add the rules</h3>
+<p>Quit the app. In the FutureBasic project, open <code>Rules.incl</code>. It is yours: App Builder created it once and never writes over it. Replace its <code>DeclareRules</code> function at the bottom with this:</p>
+<pre><code>// an order is unpaid until it ships: the orders a customer's balance counts
+local fn OrderIsUnshipped( logicRow as LogicRowRef ) as BOOL
+end fn = fn LogicIsEmpty( logicRow, @"ShippedDate" )
+
+// OrderDetail.Amount = Quantity * UnitPrice
+local fn OrderDetailAmount( logicRow as LogicRowRef ) as CFTypeRef
+end fn = fn NumberWithDouble( fn LogicDouble( logicRow, @"Quantity" ) * fn LogicDouble( logicRow, @"UnitPrice" ) )
+
+// Customer.Balance may not exceed CreditLimit
+local fn CustomerCreditCheck( logicRow as LogicRowRef ) as BOOL
+end fn = ( fn LogicDouble( logicRow, @"Balance" ) &lt;= fn LogicDouble( logicRow, @"CreditLimit" ) )
+
+void local fn DeclareRules
+// 1. a new line takes the product's price
+fn LogicCopy( @"OrderDetail", @"UnitPrice", @"Product", @"UnitPrice" )
+// 2. a line's amount
+fn LogicFormula( @"OrderDetail", @"Amount", @fn OrderDetailAmount, @[ @"Quantity", @"UnitPrice" ] )
+// 3. an order's total: the sum of its lines' amounts
+fn LogicSum( @"Order", @"AmountTotal", @"OrderDetailList", @"Amount", NULL )
+// 4. a customer's balance: the total of the orders not shipped yet
+fn LogicSum( @"Customer", @"Balance", @"OrderList", @"AmountTotal", @fn OrderIsUnshipped )
+// 5. the credit limit
+fn LogicConstraint( @"Customer", @fn CustomerCreditCheck, @"Balance {Balance} exceeds credit limit {CreditLimit}" )
+end fn</code></pre>
+<p>The functions come before <code>DeclareRules</code> because FutureBasic needs a function defined before it is used. Build and run.</p>
+<h3 id="34-watch-them-work">3.4 Watch them work</h3>
+<p>Each step says what to do and what you should see. The numbers are exact: the guide's walk-through is run on the rules engine's reference implementation as part of App Builder's tests.</p>
+<p><strong>Step 1: look first.</strong> On the <strong>Customer</strong> page, choose <em>Alfreds Futterkiste</em>: Balance <strong>2102</strong>, CreditLimit <strong>2300</strong>. On the <strong>Order</strong> page, choose order <strong>10643</strong>: AmountTotal <strong>1086</strong>, no ShippedDate.</p>
+<p><strong>Step 2: add a line.</strong> On the <strong>OrderDetail</strong> page, click <strong>New</strong>. Order 10643, Product <em>Queso Cabrales</em>, Quantity <strong>2</strong>; leave UnitPrice and Amount empty. <strong>Save</strong>.</p>
+<ul><li>The line's UnitPrice is <strong>21</strong> (copied from the product, rule 1) and its Amount <strong>42</strong> (rule 2).</li><li>Order 10643's AmountTotal is now <strong>1128</strong> (rule 3). Click <strong>Refresh</strong> on the Order page if it was already open.</li><li>Alfreds Futterkiste's Balance is now <strong>2144</strong> (rule 4).</li></ul>
+<p>One save, four tables' worth of logic. You wrote none of it in the page.</p>
+<p><strong>Step 3: go over the limit.</strong> Change the line's Quantity to <strong>10</strong> and <strong>Save</strong>. The app refuses:</p>
+<blockquote>The record was not saved.</blockquote>
+<blockquote>Balance 2312 exceeds credit limit 2300</blockquote>
+<p>Nothing changed: the line still says 2, the order 1128, the balance 2144. The engine worked out that 10 cheeses would raise the order by 168 and the balance to 2312, found that rule 5 fails on the customer, and rolled the whole save back. The check is on the <em>customer</em>, yet it stopped a save on an <em>order line</em>, two tables away.</p>
+<p><strong>Step 4: a quantity that fits.</strong> Quantity <strong>5</strong>, <strong>Save</strong>. Amount <strong>105</strong>, order <strong>1191</strong>, balance <strong>2207</strong>.</p>
+<p><strong>Step 5: ship the order.</strong> On the Order page, give order 10643 a <strong>ShippedDate</strong> and <strong>Save</strong>. The balance drops to <strong>1016</strong>: a shipped order no longer counts (the <code>OrderIsUnshipped</code> condition on rule 4). Empty the ShippedDate again and save: back to <strong>2207</strong>.</p>
+<p><strong>Step 6: put it back.</strong> Delete the line you added. The order is <strong>1086</strong> again and the balance <strong>2102</strong>: a delete takes its amount off the totals the same way an insert added it.</p>
+<h2 id="4-the-rules-you-can-declare">4. The rules you can declare</h2>
+<p>Every rule is declared in <code>DeclareRules</code> with one call. Some take a function of yours, which gets the row being saved (<code>logicRow</code>) and reads it:</p>
+<table><thead><tr><th>To read</th><th>Call</th></tr></thead><tbody><tr><td>a number</td><td><code>fn LogicDouble( logicRow, @"Quantity" )</code>, <code>fn LogicLong( ... )</code></td></tr><tr><td>text</td><td><code>fn LogicString( logicRow, @"ShipCountry" )</code></td></tr><tr><td>any value (NSNumber, NSString, NSNull)</td><td><code>fn LogicValue( logicRow, @"ShippedDate" )</code></td></tr><tr><td>empty or not</td><td><code>fn LogicIsEmpty( logicRow, @"ShippedDate" )</code></td></tr><tr><td>the value before this save</td><td><code>fn LogicOldValue( logicRow, @"Quantity" )</code></td></tr><tr><td>whether it changed in this save</td><td><code>fn LogicChanged( logicRow, @"Quantity" )</code></td></tr><tr><td>insert or update</td><td><code>fn LogicIsInsert( logicRow )</code>, <code>fn LogicIsUpdate( logicRow )</code></td></tr><tr><td>the parent's value</td><td><code>fn LogicParentValue( logicRow, @"Order", @"ShippedDate" )</code>, <code>fn LogicParentDouble( logicRow, @"Product", @"UnitPrice" )</code></td></tr></tbody></table>
+<h3 id="formula-a-column-computed-from-the-row-and-its-parents">Formula: a column computed from the row (and its parents)</h3>
+<pre><code>local fn OrderDetailAmount( logicRow as LogicRowRef ) as CFTypeRef
+end fn = fn NumberWithDouble( fn LogicDouble( logicRow, @"Quantity" ) * fn LogicDouble( logicRow, @"UnitPrice" ) )
+
+fn LogicFormula( @"OrderDetail", @"Amount", @fn OrderDetailAmount, @[ @"Quantity", @"UnitPrice" ] )</code></pre>
+<p>The list names what the formula reads. The engine uses it twice: formulas run in dependency order (a formula that reads <code>Amount</code> runs after the one that computes it, whatever order you declared them in), and on an update a formula whose inputs did not change is skipped. A parent's column is named <code>@"Order.ShippedDate"</code>; when it changes on the order, every line of the order recomputes (section 6.2).</p>
+<h3 id="sum-and-count-a-parents-total-over-a-child-list">Sum and count: a parent's total over a child list</h3>
+<pre><code>fn LogicSum( @"Order", @"AmountTotal", @"OrderDetailList", @"Amount", NULL )
+fn LogicSum( @"Customer", @"Balance", @"OrderList", @"AmountTotal", @fn OrderIsUnshipped )
+fn LogicCount( @"Customer", @"UnpaidOrderCount", @"OrderList", @fn OrderIsUnshipped )</code></pre>
+<p>The last argument is an optional condition on the child (<code>NULL</code> for every child). Totals are <strong>adjusted</strong>, never recounted: adding a line adds its amount, changing it adds the difference, deleting it takes it off, and moving an order to another customer takes it off one balance and adds it to the other. A customer with a thousand orders costs no more to update than one with two.</p>
+<h3 id="constraint-a-condition-that-must-hold">Constraint: a condition that must hold</h3>
+<pre><code>local fn CustomerCreditCheck( logicRow as LogicRowRef ) as BOOL
+end fn = ( fn LogicDouble( logicRow, @"Balance" ) &lt;= fn LogicDouble( logicRow, @"CreditLimit" ) )
+
+fn LogicConstraint( @"Customer", @fn CustomerCreditCheck, @"Balance {Balance} exceeds credit limit {CreditLimit}" )</code></pre>
+<p>Return <code>YES</code> when the row is acceptable. <code>{Column}</code> in the message shows the row's value. A failed constraint fails the whole save, however it was reached.</p>
+<h3 id="copy-a-parents-value-taken-once">Copy: a parent's value, taken once</h3>
+<pre><code>fn LogicCopy( @"OrderDetail", @"UnitPrice", @"Product", @"UnitPrice" )</code></pre>
+<p>Copied on insert, and again when the row moves to another parent (a line changed to another product). After that the line keeps its price: raising the product's price tomorrow does not reprice yesterday's orders. That is the difference between a copy and a formula that reads the parent.</p>
+<h3 id="parent-check-a-foreign-key-must-find-its-parent">Parent check: a foreign key must find its parent</h3>
+<pre><code>fn LogicParentCheck( @"OrderDetail", @"Product", @"Product {ProductId} does not exist" )</code></pre>
+<h3 id="delete-action-what-deleting-a-parent-does-to-its-children">Delete action: what deleting a parent does to its children</h3>
+<pre><code>fn LogicDeleteAction( @"Customer", @"OrderList", @"prevent", @"Customer {Id} still has orders" )
+fn LogicDeleteAction( @"Order", @"OrderDetailList", @"cascade", NULL )</code></pre>
+<p><code>prevent</code> refuses while there are children; <code>cascade</code> deletes them too, each through its own rules (so the totals follow); <code>nullify</code> empties their foreign key.</p>
+<h3 id="events-your-code-at-a-set-moment">Events: your code at a set moment</h3>
+<pre><code>void local fn OrderShipped( logicRow as LogicRowRef )
+if ( fn LogicChanged( logicRow, @"ShippedDate" ) == NO ) then exit fn
+if ( isLoggingOn ) then NSLog( @"Order %@ shipped", fn LogicString( logicRow, @"Id" ) )
+end fn
+
+fn LogicRowEvent( @"Order", @fn OrderAudit )        // during the save; must not change the row
+fn LogicCommitEvent( @"Order", @fn OrderShipped )   // after the save has committed, once per row</code></pre>
+<p>A commit event is the place for anything outside the database (a mail, a file, a notification): it runs only when the save has committed, never for one that was rolled back.</p>
+<h2 id="5-what-happens-when-you-press-save">5. What happens when you press Save</h2>
+<pre><code>insert   copy -&gt; parent check -&gt; formulas -&gt; adjust parents -&gt; constraints -&gt; row events -&gt; write
+update   the same (formulas whose inputs did not change are skipped) -&gt; write -&gt; children follow
+delete   delete actions -&gt; adjust parents -&gt; row events -&gt; write
+commit   commit events, once per row</code></pre>
+<p>Adjusting a parent saves the parent through its own rules, which is how a change <strong>chains</strong>: Step 2 of the walk-through was one insert of an OrderDetail, which</p>
+<ol><li>copied the price and computed the amount (OrderDetail),</li><li>adjusted AmountTotal and saved the Order through its rules,</li><li>which adjusted Balance and saved the Customer through its rules,</li><li>where the credit-limit constraint ran.</li></ol>
+<p>All of it is <strong>one transaction</strong>. If any step refuses (Step 3), nothing is written: not the line, not the order, not the customer.</p>
+<p>At start-up the app calls <code>LogicActivate</code>, which checks every rule against the database: the tables, the columns, the child lists, the parent roles, and formulas that depend on each other in a circle. If something is wrong the rules do not start, an alert says so, and the details are in the NSLog window.</p>
+<h2 id="6-customizing-more-rules-for-northwind">6. Customizing: more rules for Northwind</h2>
+<p>Add these to <code>DeclareRules</code> (the functions above it). Each is checked in the same walk-through.</p>
+<h3 id="61-guard-rails">6.1 Guard rails</h3>
+<pre><code>local fn OrderDetailQuantityCheck( logicRow as LogicRowRef ) as BOOL
+end fn = ( fn LogicDouble( logicRow, @"Quantity" ) &gt; 0 )
+
+fn LogicConstraint( @"OrderDetail", @fn OrderDetailQuantityCheck, @"Quantity {Quantity} must be more than 0" )
+fn LogicParentCheck( @"OrderDetail", @"Product", @"Product {ProductId} does not exist" )
+fn LogicDeleteAction( @"Customer", @"OrderList", @"prevent", @"Customer {Id} still has orders" )
+fn LogicDeleteAction( @"Order", @"OrderDetailList", @"cascade", NULL )</code></pre>
+<p>Try them: a line with Quantity 0 is refused with <em>Quantity 0 must be more than 0</em>; a line for product 999 with <em>Product 999 does not exist</em>; deleting Alfreds Futterkiste with <em>Customer ALFKI still has orders</em>. Deleting an order now deletes its lines, and the customer's balance follows.</p>
+<h3 id="62-counts-and-a-value-from-the-parent">6.2 Counts, and a value from the parent</h3>
+<pre><code>fn LogicCount( @"Customer", @"UnpaidOrderCount", @"OrderList", @fn OrderIsUnshipped )
+fn LogicCount( @"Order", @"OrderDetailCount", @"OrderDetailList", NULL )</code></pre>
+<p>Shipping order 10643 now also takes Alfreds Futterkiste from 10 unpaid orders to 9.</p>
+<p>A line can carry its order's ShippedDate, so a report on lines needs no join:</p>
+<pre><code>local fn OrderDetailShippedDate( logicRow as LogicRowRef ) as CFTypeRef
+end fn = fn LogicParentValue( logicRow, @"Order", @"ShippedDate" )
+
+fn LogicFormula( @"OrderDetail", @"ShippedDate", @fn OrderDetailShippedDate, @[ @"Order.ShippedDate" ] )</code></pre>
+<p>When the order's ShippedDate changes, every line of the order takes it.</p>
+<h3 id="63-a-rule-that-builds-on-another-units-shipped-per-product">6.3 A rule that builds on another: units shipped per product</h3>
+<p>Now the lines know when they shipped, the product can count what has gone out the door:</p>
+<pre><code>local fn OrderDetailIsShipped( logicRow as LogicRowRef ) as BOOL
+end fn = ( fn LogicIsEmpty( logicRow, @"ShippedDate" ) == NO )
+
+fn LogicSum( @"Product", @"UnitsShipped", @"OrderDetailList", @"Quantity", @fn OrderDetailIsShipped )</code></pre>
+<p>Ship order 10643 with its 5 Queso Cabrales, and the product's UnitsShipped goes up by 5; unship it and it goes back. Nobody wrote "when an order ships, update the products": the order's date reaches the lines (6.2), and the lines' condition changes the product's sum. That is the point of declaring rules instead of writing the steps: the engine finds the steps.</p>
+<h3 id="64-ideas-to-try-on-your-own">6.4 Ideas to try on your own</h3>
+<ul><li>A discount on big lines: a formula for <code>Discount</code> (0.05 when Amount is over 1000) and Amount as <code>Quantity * UnitPrice * ( 1 - Discount )</code>. Formulas run in dependency order, so declare them in any order.</li><li>No shipping before the order date: a constraint on Order comparing <code>ShippedDate</code> and <code>OrderDate</code> (ISO dates compare as text).</li><li>A product that may not be sold once discontinued: a constraint on OrderDetail reading <code>fn LogicParentValue( logicRow, @"Product", @"Discontinued" )</code>.</li><li>An NSLog line, or a mail, when an order ships: a commit event, as in section 4.</li></ul>
+<h2 id="7-saving-through-the-rules-from-your-own-code">7. Saving through the rules from your own code</h2>
+<p>The generated pages save through the engine already. In your own code (an import, a menu command, a button of yours) do the same instead of writing SQL:</p>
+<pre><code>CFMutableDictionaryRef line = fn MutableDictionaryWithDictionary( @{ @"OrderId":@10643, @"ProductId":@11, @"Quantity":@2 } )
+if ( fn LogicInsert( @"OrderDetail", line ) == NO ) then alert 1, NSAlertStyleWarning, @"Not saved", fn LogicMessage, @[@"OK"], NO
+
+fn LogicUpdate( @"Order", anOrder, NULL )            // NULL: the record's own key
+fn LogicUpsert( @"OrderDetail", line )                // update when the key exists, else insert
+fn LogicDelete( @"Customer", @{ @"Id":@"ALFKI" } )</code></pre>
+<p>A record is a mutable dictionary of column -&gt; value; after an insert it holds what the rules computed and the new key. <code>LogicMessage</code> says why a save was refused. Rules run only for saves made this way: SQL written directly to the database bypasses them, which is the one way to get the numbers wrong.</p>
+<h2 id="8-when-something-goes-wrong">8. When something goes wrong</h2>
+<ul><li><strong>The app says the rules could not start.</strong> <code>LogicActivate</code> found a name that is not in the database (a typo in a column, a child list that is <code>OrderDetailsList</code> instead of <code>OrderDetailList</code>) or formulas that read each other in a circle. The NSLog window names it.</li><li><strong>See every rule fire.</strong> Set <code>isLoggingOn = YES</code> in <code>App Globals.glbl</code> and run: the NSLog window shows each rule as it runs, indented by how far the save has chained.</li><li><strong>A total does not change.</strong> The column a sum adds up, or the condition, is not what you think: check the child list's name and the condition function. Remember that a sum adjusts from the stored total; it does not recount (section 11).</li><li><strong>"A row event changed ..."</strong> A row event set a column. Row events may only look; compute the column with a formula or a copy.</li></ul>
+<h2 id="9-where-rules-live-and-what-app-builder-keeps">9. Where rules live, and what App Builder keeps</h2>
+<table><thead><tr><th>File</th><th>Whose</th><th>What</th></tr></thead><tbody><tr><td><code>Rules.incl</code></td><td><strong>yours</strong></td><td>your rules, in <code>DeclareRules</code>; created once, never overwritten</td></tr><tr><td><code>Studio Rules.incl</code></td><td>App Builder's</td><td>the rules kept in App Builder (section 10), rewritten on every Generate App; don't edit it</td></tr><tr><td><code>Logic Rules.incl</code>, <code>Logic Row.incl</code>, <code>Logic Engine.incl</code></td><td>the runtime</td><td>LogicBank for FutureBasic itself, MIT licensed</td></tr></tbody></table>
+<p>The app's main program calls <code>DeclareStudioRules</code>, then your <code>DeclareRules</code>, then <code>LogicActivate</code>.</p>
+<p>Generate App again (a column added to the database, another control for a field) and your <code>Rules.incl</code> stays as it is. The <strong>web app</strong> (<em>Generate → Generate Web App</em>, Lite) runs the same engine on the same database and has its own <code>Rules.incl</code> in its folder: copy your rules there too, or keep them in App Builder (section 10), which writes them into both.</p>
+<p>The engine also comes on its own, with no database and no App Builder: <strong>LogicBank for FutureBasic</strong>, free and MIT licensed, with an example app on Customer, Order and Item kept in memory and a user guide in its Help window.</p>
+<h2 id="10-rules-as-sentences-in-testing">10. Rules as sentences (in testing)</h2>
+<p>App Builder has a <strong>Business Rules</strong> page (<em>Project → Customize → Business Rules</em>, ⌘4) where you write a rule as a sentence in your database's own names:</p>
+<blockquote>A Customer's Balance is the sum of its Orders' AmountTotal where ShippedDate is empty.</blockquote>
+<p>Claude, Anthropic's AI, translates it into the same LogicBank for FutureBasic rules as in this guide, App Builder checks them against your database, and you read each one (its title, the rule in plain terms, its FutureBasic) before you keep it. A kept rule is a draft: select it, <strong>Review</strong>, then <strong>Approve</strong> or <strong>Reject</strong> - each step shows only once the one before is done, and a decision names who made it and their role. Approved rules are kept in the project's <code>Rules.json</code> and written into <code>Studio Rules.incl</code> on every Generate App. A rule that no longer fits the database (a column renamed) is written switched off, with the reason, so the app still builds.</p>
+<p>It needs a Professional licence and your own Anthropic API key, entered in <em>App Builder &gt; Settings…</em>, <strong>API Keys</strong> (kept in your Keychain). What leaves your Mac is the sentence and your database's names and types; never your data. The page is <strong>in testing</strong>: the rules it writes are ordinary FutureBasic you can read, and everything in this guide works without it.</p>
+<h2 id="11-things-worth-knowing">11. Things worth knowing</h2>
+<ul><li><strong>Totals belong to the rules.</strong> A sum or count column is the engine's: a new row starts it at 0, and a value typed over it on a page or set from your code is kept as the rules have it (try it: set Alfreds Futterkiste's Balance to 0 and save; it keeps the balance the rules computed).</li><li><strong>Totals adjust; they do not recount.</strong> The engine adds and takes off differences, so a total is right when the data it started from was right. Downloaded Northwind is close but not exact (Alfreds Futterkiste's unshipped orders add up to 2046, not 2102); the walk-through measures changes from what is stored. For your own database, set the totals right once (one SQL <code>UPDATE</code> per total) before you rely on them.</li><li><strong>A formula runs when its inputs change.</strong> On an update that leaves Quantity and UnitPrice alone, Amount is not recomputed. Name every column a formula reads in its list.</li><li><strong>Professional apps</strong> (from an API Logic Server project) keep their rules on the server, in API Logic Server's own LogicBank; the desktop and web apps send every save there. The rules are the same kinds with the same meaning, written in Python.</li></ul>
+<h2 id="12-quick-reference">12. Quick reference</h2>
+<pre><code>fn LogicFormula( entity, attr, @fn F, @[ inputs ] )                      F returns CFTypeRef
+fn LogicConstraint( entity, @fn C, @"message {Column}" )                 C returns BOOL (YES: acceptable)
+fn LogicSum( parent, attr, @"ChildList", childAttr, @fn Where or NULL )   Where returns BOOL
+fn LogicCount( parent, attr, @"ChildList", @fn Where or NULL )
+fn LogicCopy( entity, attr, @"ParentRole", parentAttr )
+fn LogicParentCheck( entity, @"ParentRole", @"message" )
+fn LogicDeleteAction( parent, @"ChildList", @"prevent" | @"cascade" | @"nullify", @"message" or NULL )
+fn LogicRowEvent( entity, @fn E )       during the save, read only
+fn LogicCommitEvent( entity, @fn E )    after the commit
+
+fn LogicInsert( entity, record )   fn LogicUpdate( entity, record, keyOrNULL )
+fn LogicUpsert( entity, record )   fn LogicDelete( entity, key )   fn LogicMessage</code></pre>
+<p><a href="../../futurebasic/app-builder/lite.html">App Builder for FutureBasic, Lite</a> (free) · <a href="https://www.brilorsoftware.com/fb/pages/downloads.html">FutureBasic</a> (free, from Brilor Software)</p>
+<p>© 2026 Imagery Business Systems, LLC.</p>
+<p><a href="lite.html">The Lite edition</a> &middot; <a href="index.html">Back to App Builder</a></p>
+</main>
+<footer>&copy; 2026 Imagery Business Systems, LLC. The SQL Generator, LogicBank for FutureBasic and the Web Toolkit for FutureBasic are free and open source (MIT).
+The Imagery name and logos are not licensed for reuse. FutureBasic is the work of its own authors.</footer>
+</body></html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BuildForce and the Imagery suite: an overview</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  @page { size: Letter; margin: 0.55in 0.6in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 10.5pt/1.45 "IBM Plex Sans", "Segoe UI", sans-serif; color: #1B2533;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", "Segoe UI", sans-serif; margin: 0; line-height: 1.15; }
+  .band { background: linear-gradient(180deg, #051430, #123B80); color: #fff; border-radius: 10px; padding: 18pt 20pt;
+          display: flex; gap: 18pt; align-items: center; }
+  .band img.logo { height: 46pt; }
+  .band h1 { font-size: 22pt; }
+  .band p { margin: 4pt 0 0; color: #C2D1EE; }
+  .eyebrow { font: 500 8pt "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #B07A00; margin: 14pt 0 4pt; }
+  .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16pt; align-items: start; }
+  .shot { height: 3in; object-fit: cover; object-position: top; }
+  .shot.sm { height: 1.8in; }
+  .cols img, .shot { width: 100%; border: 1px solid #D5DEEC; border-radius: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; }
+  .tile { border: 1px solid #D5DEEC; border-top: 4px solid var(--c); border-radius: 6px; padding: 7pt 9pt; break-inside: avoid; }
+  .tile h3 { font-size: 11pt; color: var(--c); }
+  .tile p { margin: 3pt 0 4pt; font-size: 9pt; }
+  .lab { font: 500 7pt "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .08em; border: 1px solid; border-radius: 9pt; padding: 1pt 6pt; }
+  .early { color: #8A5A00; } .dev { color: #1F4FA8; } .planned { color: #555; border-style: dashed; }
+  .page2 { break-before: page; }
+  .cap { font-size: 8.5pt; color: #4A5568; margin: 3pt 0 0; }
+  .foot { margin-top: 14pt; padding-top: 8pt; border-top: 1px solid #D5DEEC; font-size: 8.5pt; color: #4A5568; }
+</style>
+</head>
+<body>
+<div class="band">
+  <img class="logo" src="assets/img/imagery-logo-white.png" alt="Imagery Business Systems">
+  <div>
+    <h1>BuildForce: skilled trades, matched to the projects that need them</h1>
+    <p>With Imagery ERP and Imagery CRM, on one Imagery account. A working prototype, in early testing.</p>
+  </div>
+</div>
+
+<p class="eyebrow">Executive summary</p>
+<div class="cols">
+  <div>
+    <p style="margin-top:0">America is building factories, chip plants, data centers, power plants, roads and bridges, and every one of
+      them needs pipefitters, electricians, welders and crane operators. <strong>BuildForce</strong> matches those tradespeople to the
+      projects that need them, and explains every match in plain words, so both sides can see why.</p>
+    <p>Behind it, <strong>Imagery ERP</strong> estimates and schedules a job and shows where the crew is short, and <strong>Imagery
+      CRM</strong> keeps the customer and the proposal. One Imagery account opens all three.</p>
+    <p>It runs today as a working prototype on made-up data. Every part in this overview carries an honest label: in early testing,
+      in development or planned. We change a label only when the work behind it is done.</p>
+  </div>
+  <img src="assets/img/app-match.png" alt="BuildForce: a match with its score and the reasons behind it">
+</div>
+
+<p class="eyebrow">The three applications</p>
+<div class="grid">
+  <div class="tile" style="--c:#1F5FD1"><h3>BuildForce</h3><p>Skilled tradespeople matched to the projects that need them, with every match explained.</p><span class="lab early">in early testing</span></div>
+  <div class="tile" style="--c:#D9530F"><h3>Imagery ERP</h3><p>Estimate a job: roles and rates, materials, equipment, subcontractors, a schedule and a quote.</p><span class="lab early">in early testing</span></div>
+  <div class="tile" style="--c:#0E8A8A"><h3>Imagery CRM</h3><p>Customers and proposals, with invoices, receipts and a ledger being built underneath.</p><span class="lab dev">in development</span></div>
+</div>
+
+<p class="eyebrow">Signed in once, across the suite</p>
+<img class="shot sm" src="assets/img/erp-suitebar.png" alt="The suite bar: BuildForce, Imagery ERP and Imagery CRM, one click apart">
+<p class="cap">The suite bar: someone with roles in more than one application switches with one click, without signing in again.</p>
+
+<div class="page2">
+  <p class="eyebrow" style="margin-top:0">The deep features, shared by the whole suite</p>
+  <div class="grid">
+    <div class="tile" style="--c:#6B3FC4"><h3>One sign-in</h3><p>Imagery Identity: one account opens all three applications, with e-mail confirmation and password reset. Single sign-on with your own provider is planned.</p><span class="lab early">in early testing</span></div>
+    <div class="tile" style="--c:#1E8A3E"><h3>Explainable matching</h3><p>Must-haves first, then a 0 to 100 score with plain reasons. Protected characteristics never count.</p><span class="lab early">in early testing</span></div>
+    <div class="tile" style="--c:#C8234F"><h3>Dashboards and BAM</h3><p>Choose the figures on your dashboard; see every figure, dial, chart and table on one page. A chart builder is in development.</p><span class="lab early">in early testing</span></div>
+    <div class="tile" style="--c:#B07A00"><h3>Documents and consent</h3><p>Résumés and certificates kept in Imagery ECM, opened only by employers a worker chose.</p><span class="lab dev">in development</span></div>
+    <div class="tile" style="--c:#123B80"><h3>PDF templates</h3><p>Branded quotes, change orders, statements and receipts, every one carrying the Imagery line.</p><span class="lab planned">planned</span></div>
+    <div class="tile" style="--c:#1F5FD1"><h3>Apprenticeships</h3><p>Paid training places, shared by the schools, colleges and agencies that serve people starting out.</p><span class="lab planned">planned</span></div>
+    <div class="tile" style="--c:#D9530F"><h3>Phone and themes</h3><p>Worker screens built for the phone, and four looks: base, light, dark and colorful.</p><span class="lab early">in early testing</span></div>
+  </div>
+
+  <p class="eyebrow">One page, the whole job</p>
+  <img class="shot" src="assets/img/erp-bam.png" alt="Imagery ERP: every figure, dial, chart and table for a project on one page">
+
+  <p class="eyebrow">Get involved</p>
+  <p style="margin:0">We're building this with the people it's for. If you hire skilled trades, or you are one, tell us what slows
+    hiring down for you and whether you'd try an early version.<span> More, with screenshots: https://thomasgpeters.github.io/imagery-business-systems-site/buildforce/</span></p>
+
+  <p class="foot">Screenshots show made-up sample data. BuildForce is a working name. © 2026 Imagery Business Systems, LLC.</p>
+</div>
+
+</body>
+</html>
