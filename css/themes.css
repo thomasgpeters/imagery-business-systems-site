@@ -31,3 +31,9 @@
   --map-apps:#6fd0ff; --map-tools:#ff8b6b; --map-road:#ffd84d; --asphalt:#190a4d;
   --shadow:0 16px 40px rgba(59,26,143,.2);
 }
+
+/* The contact form (contact.css, the same file in every site) in this site's colours */
+:root {
+  --form-back:var(--panel); --form-field:var(--page); --form-text:var(--text); --form-soft:var(--soft); --form-line:var(--line); --form-edge:var(--soft);
+  --form-accent:var(--link); --form-on-accent:var(--panel); --form-shadow:var(--shadow); --form-backdrop:rgba(5,12,25,.6); --form-wrong:light-dark(#b42318,#ffa39b);
+}
