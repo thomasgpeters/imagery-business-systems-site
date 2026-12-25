@@ -34,9 +34,8 @@ Open `press/index.html` and copy the block in the comment. It says what to fill 
 | File | What it is |
 |---|---|
 | `css/themes.css` | colours only: Base (follows the computer), Light, Dark, Colorful |
-| `css/site.css` | layout and type of the pages made here; no colours |
+| `css/site.css` | layout and type of the pages made here; no colours. `.photo` is the picture that stays behind while the page scrolls over it |
 | `js/theme.js` | the theme menu; remembers the choice in the browser |
-| `js/parallax.js` | the picture that stays behind while the page scrolls over it; still when the visitor asked for less motion |
 | `js/contact.js`, `css/contact.css` | the contact form of every page. A new product goes in the list at the top of `contact.js`. `tools/copy_contact_form.py` copies it to the old sites |
 | `tools/site.py` | brings products in; writes `sitemap.xml`, `robots.txt`, `404.html`'s address and the pages that forward old addresses; changes the site's address |
 | `images/`, `fonts/`, `vendor/bootstrap/` | pictures with sample data, Overpass (OFL), Bootstrap 5.3.3 (MIT) |
