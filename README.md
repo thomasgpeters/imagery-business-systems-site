@@ -3,7 +3,8 @@
 The company's front page: what we make, how far along each thing is, and the way to each product's own site.
 Address, once GitHub Pages is on: <https://thomasgpeters.github.io/imagery-business-systems-site/>
 
-Plain files, nothing to build. No cookies, no tracking, nothing loaded from another server.
+Plain files, nothing to build. No cookies, no tracking, nothing loaded from another server. The contact form sends what a visitor typed to our
+License Server, which emails it to us (its `docs/WEBSITE_FORMS.md`); nothing is sent before they press Send.
 
 | File | What it is |
 |---|---|
@@ -11,6 +12,7 @@ Plain files, nothing to build. No cookies, no tracking, nothing loaded from anot
 | `css/themes.css` | colours only: Base (follows the computer), Light, Dark, Colorful |
 | `css/site.css` | layout and type; no colours |
 | `js/theme.js` | the theme menu; remembers the choice in the browser |
+| `js/contact.js`, `css/contact.css` | the contact form; **the master copy for every site**, copied by `tools/copy_contact_form.py`. A new product goes in the list at the top of `contact.js` |
 | `tools/update_links.py` | points each stop at its site once that site is live |
 | `images/`, `fonts/`, `vendor/bootstrap/` | pictures of the products with sample data, Overpass (OFL), Bootstrap 5.3.3 (MIT) |
 

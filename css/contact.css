@@ -1,0 +1,24 @@
+/* Copyright (c) 2026 Imagery Business Systems, LLC. */
+/* The form of the Imagery sites (js/contact.js). No colours here: each site names its own for the --form-* tokens in its themes file. */
+.contact { width:min(36rem,calc(100vw - 2rem)); max-height:calc(100dvh - 2rem); overflow-y:auto; padding:clamp(1.25rem,4vw,2rem); background:var(--form-back); color:var(--form-text); border:1px solid var(--form-line); border-radius:16px; box-shadow:var(--form-shadow); font-size:1rem; line-height:1.5; }
+.contact::backdrop { background:var(--form-backdrop); }
+.contact h2 { font-size:1.6rem; line-height:1.2; margin:0 0 .4rem; color:inherit; }
+.contact p { margin:0 0 1rem; max-width:none; }
+.contact a { color:var(--form-accent); }
+.contact-intro, .contact-note, .contact small { color:var(--form-soft); }
+.contact small { font-size:.875rem; font-weight:400; }
+.contact-pair { display:grid; gap:0 1rem; } @media (min-width:576px) { .contact-pair { grid-template-columns:1fr 1fr; } }
+.contact-field { margin-bottom:.9rem; }
+.contact-field label { display:block; font-weight:600; margin-bottom:.25rem; }
+.contact-field :is(input,select,textarea) { display:block; width:100%; min-height:44px; padding:.5rem .7rem; font:inherit; color:var(--form-text); background:var(--form-field); border:1px solid var(--form-edge); border-radius:8px; }
+.contact-field [aria-invalid] { border-color:var(--form-wrong); outline:1px solid var(--form-wrong); }
+.contact :focus-visible { outline:3px solid var(--form-accent); outline-offset:2px; }
+.contact-check { display:flex; align-items:center; gap:.6rem; margin-bottom:1rem; } .contact-check input { width:1.15rem; height:1.15rem; accent-color:var(--form-accent); }
+.contact-extra { position:absolute; left:-9999px; }
+.contact .contact-note { font-size:.9rem; }
+.contact .contact-status { color:var(--form-wrong); font-weight:600; } .contact .contact-status:empty { display:none; }
+/* always in sight, also when the form is taller than a phone */
+.contact-buttons { display:flex; flex-wrap:wrap; gap:.7rem; position:sticky; bottom:calc(-1*clamp(1.25rem,4vw,2rem)); margin-bottom:calc(-1*clamp(1.25rem,4vw,2rem)); padding-block:.8rem clamp(1rem,4vw,1.6rem); background:var(--form-back); }
+.contact button { min-height:44px; padding:.6rem 1.3rem; font:inherit; font-weight:600; border-radius:10px; border:1px solid transparent; cursor:pointer; }
+.contact .contact-main { background:var(--form-accent); color:var(--form-on-accent); } .contact .contact-main:hover { filter:brightness(1.08); } .contact .contact-main:disabled { opacity:.6; cursor:progress; }
+.contact .contact-skip { background:transparent; color:var(--form-text); border-color:var(--form-edge); }
