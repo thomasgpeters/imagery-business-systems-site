@@ -41,7 +41,8 @@ Open `press/index.html` and copy the block in the comment. It says what to fill 
 | `tools/site.py` | brings products in; writes `sitemap.xml`, `robots.txt`, `404.html`'s address and the pages that forward old addresses; changes the site's address |
 | `images/`, `fonts/`, `vendor/bootstrap/` | pictures with sample data, Overpass (OFL), Bootstrap 5.3.3 (MIT) |
 
-After adding or removing a page here: `python3 tools/site.py finish`.
+After any change to a page, a style or a script here: `python3 tools/site.py finish`. It also marks the css and js links (`site.css?v=…`), so visitors see
+the change at once and not a saved copy. A new page made here goes in `OWN_PAGES` at the top of `tools/site.py`.
 
 ## Look at it on your computer
 

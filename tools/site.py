@@ -5,12 +5,12 @@
     python3 tools/site.py bring-in                 every product, from origin/main of the repositories cloned beside this one
     python3 tools/site.py bring-in fleet vcp       only these
     python3 tools/site.py bring-in fleet --from X  from folder X (a site just built, not merged yet)
-    python3 tools/site.py finish                   sitemap.xml, robots.txt, 404.html and the forwarding pages
+    python3 tools/site.py finish                   after any change here: sitemap.xml, robots.txt, 404.html, the forwarding pages and the marks on css and js
     python3 tools/site.py address https://NEW/     the site has moved: change its address everywhere, then finish
 
 A product folder is replaced whole: change the product's source, not the copy here (README.md, "Where to change what").
 """
-import html, io, pathlib, re, shutil, subprocess, sys, tarfile, tempfile
+import hashlib, html, io, pathlib, re, shutil, subprocess, sys, tarfile, tempfile
 from urllib.parse import quote
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
@@ -28,6 +28,7 @@ FORWARDS = {   # pages of the website before this one, and names people may type
     "tower-enclosures": "api-in-a-box/", "desktop-enclosures": "api-in-a-box/", "transformation": "data-transformation/",
     "solutions": "#services", "media": "press/", "products": "#applications",
 }
+OWN_PAGES = ["index.html", "404.html", "api-in-a-box/index.html", "filemaker/index.html", "data-transformation/index.html", "press/index.html"]
 NOT_NEEDED = {"README.md", ".gitignore", ".nojekyll", "robots.txt", "sitemap.xml", "404.html"}   # one of each for the whole site
 
 
@@ -85,7 +86,17 @@ def bring_in(names, source=None):
         print(f"{name}: {PRODUCTS[name]} {what}")
 
 
+def stamp():
+    """css/site.css?v=1a2b3c4d: the mark changes with the file, so a browser never shows a new page with a saved, older style."""
+    def mark(m):
+        return f'{m[1]}?v={hashlib.sha256((HERE / m[2]).read_bytes()).hexdigest()[:8]}"'
+    for name in OWN_PAGES:
+        f = HERE / name
+        f.write_text(re.sub(r'((?:href|src)="(?:\.\./)?((?:css|js)/[\w.-]+\.(?:css|js)))(?:\?v=\w+)?"', mark, f.read_text(encoding="utf-8")), encoding="utf-8")
+
+
 def finish():
+    stamp()
     home, path = address(), re.sub(r"^https?://[^/]+", "", address())
     for old, to in FORWARDS.items():
         target = html.escape("../" + to)
