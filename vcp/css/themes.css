@@ -1,0 +1,30 @@
+/* Copyright (c) 2026 Imagery Business Systems, LLC. */
+/* Colours only. Each theme sets the same tokens; css/site.css uses nothing else. "Base" follows the computer's light or dark setting. */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --page:#f4f8f9; --panel:#ffffff; --text:#0f1f2b; --soft:#4c626e; --line:#cfdde1;
+  --accent:#0f766e; --on-accent:#ffffff; --mark:#0b7a70;
+  --band:#07111d; --band-2:#0b2a35; --band-3:#12234f; --band-text:#eef8f8; --band-soft:#a9c3cb; --band-line:#2b5a66; --band-accent:#3ee6d0; --on-band-accent:#04201d; --band-panel:#0e1d2b;
+  --shadow:0 18px 50px rgba(10,40,55,.16);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page:#0a121c; --panel:#111d2a; --text:#e8f1f3; --soft:#a3b7c0; --line:#263a48;
+  --accent:#2dd4bf; --on-accent:#04201d; --mark:#3ee6d0;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --page:#0a121c; --panel:#111d2a; --text:#e8f1f3; --soft:#a3b7c0; --line:#263a48;
+    --accent:#2dd4bf; --on-accent:#04201d; --mark:#3ee6d0;
+    --shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+}
+[data-theme="colorful"] {
+  color-scheme: light;
+  --page:#fff8ee; --panel:#ffffff; --text:#2a1747; --soft:#65527f; --line:#ead9f2;
+  --accent:#c2255c; --on-accent:#ffffff; --mark:#b3204f;
+  --band:#2a1052; --band-2:#5a1a6e; --band-3:#1c3a94; --band-text:#ffffff; --band-soft:#dccbf0; --band-line:#8a5bb5; --band-accent:#ffd166; --on-band-accent:#2a1052; --band-panel:#371865;
+  --shadow:0 18px 50px rgba(90,26,110,.18);
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imagery Visual Control Plane: draw your application, then deploy it</title>
+<meta name="description" content="Put the database, the API and the frontend of a business application on one canvas and deploy them together with Docker Compose. For ApiLogicServer applications.">
+<meta property="og:title" content="Imagery Visual Control Plane">
+<meta property="og:description" content="Draw your application, then deploy it. Database, API and frontend as one stack.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imagery-business-systems.com/vcp/">
+<meta property="og:image" content="https://imagery-business-systems.com/vcp/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="band top">
+  <header class="container masthead">
+    <a class="home" href="../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> <span class="wide">Imagery </span>Home</a>
+    <a class="brand" href="#main"><img src="images/imagery_mark_white.png" alt="">Imagery Visual Control Plane</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a><a href="#today">What works today</a><a href="#sample">Try it</a><a href="#family">Our tools</a><a href="#licence">Licence</a>
+      <label hidden>Theme <select id="theme"><option value="base">Base</option><option value="light">Light</option><option value="dark">Dark</option><option value="colorful">Colorful</option></select></label>
+    </nav>
+  </header>
+</div>
+<main id="main">
+<div class="band lower">
+  <div class="container opening">
+    <div class="row gx-4 gx-lg-5 gy-5 align-items-center">
+      <div class="col-lg-6">
+        <h1><em>Draw</em> your application. Then <em>deploy</em> it.</h1>
+        <p class="lead soft mt-4">Visual Control Plane (VCP) puts the database, the API and the frontend of a business application on one canvas. It builds their images, starts them in the right order and shows you what is running.</p>
+        <p class="mt-4 mb-0 d-flex flex-wrap align-items-center gap-3"><a class="btn-main" href="#licence">Get a licence</a><a href="#how">See how it works</a></p>
+      </div>
+      <div class="col-lg-6"><img class="shot" src="images/stack-builder.webp" width="1800" height="958" alt="The Stack Builder: two frontends linked to an API, the API linked to a PostgreSQL database, and two supporting services below"></div>
+    </div>
+  </div>
+  <div class="container journey">
+    <h2 class="visually-hidden">One application, from drawing to running</h2>
+    <ol>
+      <li><h3>1. The drawing</h3><p class="say">A <span class="turn">frontend</span> that calls an <span class="turn">API</span> that keeps its data in <span class="turn">PostgreSQL</span></p></li>
+      <li><h3>2. The Compose file VCP writes</h3><pre tabindex="0">als-api:
+  image: northwind-api-server
+  depends_on:
+    <span class="turn">primary-db</span>:
+      condition: <span class="turn">service_healthy</span></pre></li>
+      <li><h3>3. The running stack</h3><ul><li>Database healthy</li><li>API healthy</li><li>Frontend healthy</li></ul><p class="after">Stop it, start it or take it down from the same screen.</p></li>
+    </ol>
+  </div>
+</div>
+
+<section id="how"><div class="container">
+  <div class="row g-4 g-lg-5 align-items-center feature">
+    <div class="col-lg-5"><h2>The whole application on one canvas</h2>
+      <p>Add a node for each part, link them, and say which Git repository each one is built from. An application can have more than one frontend: a C++ one and a TypeScript one on the same API, for example.</p>
+      <p>VCP keeps the drawing. You don't write the Dockerfiles or the Compose file.</p></div>
+    <div class="col-lg-7"><img class="shot" loading="lazy" src="images/canvas.webp" width="1790" height="680" alt="The canvas close up: a Wt frontend and a TypeScript frontend, each linked to the middleware, which is linked to the database"></div>
+  </div>
+  <div class="row g-4 g-lg-5 align-items-center feature">
+    <div class="col-lg-5 order-lg-2"><h2>An API from your database</h2>
+      <p>The middle of the stack is <a href="https://apilogicserver.github.io/Docs/">ApiLogicServer</a>. During a deploy, VCP loads your schema, has ApiLogicServer create a REST API for its tables, and builds that into an image.</p>
+      <p>If your application has its own business rules and sign-in, its install script adds them before the image is made.</p></div>
+    <div class="col-lg-7 order-lg-1"><div class="get"><h3>What one deploy does</h3>
+      <ol class="steps mb-0"><li>Fetches your source from Git.</li><li>Builds the frontend images.</li><li>Creates the API from your schema and builds its image.</li><li>Loads the schema, the seed data and your patches into the database.</li><li>Starts everything, and waits for each part to be healthy before starting the next.</li></ol></div></div>
+  </div>
+  <div class="row g-4 g-lg-5 align-items-center feature">
+    <div class="col-lg-5"><h2>From development to production</h2>
+      <p>Environments stand in a row: development, test, production. Each has its own settings and credentials, and the same stack moves along the row when you promote it.</p></div>
+    <div class="col-lg-7"><img class="shot" loading="lazy" src="images/environments.webp" width="1720" height="420" alt="Three environments in a row, development, test and production, each holding the same stack, with promote links between them"></div>
+  </div>
+</div></section>
+
+<section id="deploy" class="pt-0"><div class="container"><div id="deploy-demo" class="get" hidden>
+  <div class="row g-4 g-lg-5">
+    <div class="col-lg-6"><h2>Press Deploy</h2>
+      <p>One button, and the parts come up in the order they need each other. If the database isn't ready, the API waits for it.</p>
+      <div class="parts">
+        <div class="part" data-part="web"><b>Web frontend</b><small>waiting</small></div><div class="part" data-part="web"><b>Second frontend</b><small>waiting</small></div>
+        <div class="part" data-part="api"><b>API</b><small>waiting</small></div>
+        <div class="part" data-part="db"><b>PostgreSQL</b><small>waiting</small></div>
+      </div>
+      <button type="button" class="btn-main">Deploy</button></div>
+    <div class="col-lg-6"><ol class="log" aria-live="polite" aria-label="What is happening"></ol></div>
+  </div>
+  <p class="soft mb-0 mt-3">A picture of the steps, in seconds. The real thing takes a few minutes the first time, because it builds the images.</p>
+</div></div><script src="js/deploy-demo.js" defer></script></section>
+
+<section id="today" class="boundary"><div class="container">
+  <h2>What works today</h2>
+  <p class="soft mb-4">We list a feature as available once we have run it, not when it is planned.</p>
+  <table class="states"><tbody>
+    <tr><th scope="row">Stack Builder</th><td>Applications with a database, an API and one or more frontends</td><td><span class="tag yes">Available</span></td></tr>
+    <tr><th scope="row">Docker Compose</th><td>Build, deploy, stop, take down and deploy again</td><td><span class="tag yes">Available</span></td></tr>
+    <tr><th scope="row">Environments</th><td>Development, test and production, with promotion</td><td><span class="tag yes">Available</span></td></tr>
+    <tr><th scope="row">Kubernetes</th><td>The same stack on kind, AKS, EKS or GKE</td><td><span class="tag">In progress</span></td></tr>
+    <tr><th scope="row">Monitoring</th><td>Dashboards with Prometheus and Grafana</td><td><span class="tag">Planned</span></td></tr>
+  </tbody></table>
+</div></section>
+
+<section id="sample"><div class="container">
+  <div class="row g-4 g-lg-5 align-items-center">
+    <div class="col-lg-5"><h2>Try it with a real application</h2>
+      <p>Northwind is a small order desk with 91 customers, 77 products and 830 orders. Open its file in VCP Lite, the free edition, and it runs on your computer a few minutes later. Take an order and watch the stock go down.</p>
+      <p class="mt-4 d-flex flex-wrap align-items-center gap-3"><a class="btn-main" href="downloads/northwind.vcpapp" download>Download Northwind</a><a href="lite.html">Guide with pictures</a></p>
+      <p class="soft mt-3">You need VCP Lite and Docker Desktop. Don't have VCP Lite yet? <a href="../">Ask Imagery for it</a>.</p></div>
+    <div class="col-lg-7"><img class="shot" loading="lazy" src="images/guide/northwind.webp" width="1600" height="800" alt="The dashboard of Northwind: sales of the last 30 days, orders to ship, and charts of the sales by month and the best products"></div>
+  </div>
+</div></section>
+
+<section id="family" class="boundary"><div class="container">
+  <h2>Three tools from Imagery</h2>
+  <p class="soft mb-4">Build an application, agree on its rules, put it into service. Each tool works on its own; start with the one you need.</p>
+  <ul class="family">
+    <li><span class="tag yes">Free</span><h3>App Builder Lite</h3><p>Point it at a SQLite database and it builds a complete Mac app in FutureBasic: a list and a form for every table, with business rules.</p><p class="go"><a href="../futurebasic/app-builder/lite.html">Go to App Builder Lite</a></p></li>
+    <li><span class="tag yes">Free</span><h3>LogicBank Studio</h3><p>Write the business rules of an ApiLogicServer project in plain language, test them and have them signed off. A Mac app.</p><p class="go"><a href="../logicbank-studio/">Go to LogicBank Studio</a></p></li>
+    <li class="here"><span class="tag">Paid licence</span><h3>Visual Control Plane</h3><p>Deploy an ApiLogicServer application, with its database and its frontends, and look after it from the browser.</p><p class="go">You are here</p></li>
+  </ul>
+</div></section>
+
+<section id="licence" class="ask"><div class="container"><div class="row gx-4 gx-lg-5 gy-5">
+  <div class="col-lg-6"><h2>Get a licence</h2>
+    <p>VCP Professional is a paid product, licensed with a key for your organization. If you use VCP Lite, you enter the key there: <a href="lite.html#10-upgrade-to-the-professional-edition">nothing to install again</a>. Tell us what you want to deploy and where, and we will send you a price.</p>
+    <p class="mt-4"><a class="btn-main" href="../">Contact Imagery</a></p>
+    <table class="states mt-4"><tbody>
+      <tr><th scope="row">Runs on</th><td>Linux or macOS, used from any browser</td></tr>
+      <tr><th scope="row">Needs</th><td>Docker with Compose, and PostgreSQL</td></tr>
+      <tr><th scope="row">Your source</th><td>In Git, one repository or several</td></tr>
+    </tbody></table></div>
+  <div class="col-lg-6"><h2>Questions</h2>
+    <details><summary>Where does it run?</summary><p>On your own machine or server. Your source, your images and your data stay where you put them.</p></details>
+    <details><summary>Does my application have to use ApiLogicServer?</summary><p>It is what VCP is made for: the API in the middle of a stack is an ApiLogicServer project.</p></details>
+    <details><summary>Which frontends can it build?</summary><p>C++ with the Wt framework, and TypeScript.</p></details>
+    <details><summary>Can I bring rules from LogicBank Studio?</summary><p>The rules live in your application's repository. When the application installs them into its ApiLogicServer project, VCP builds them into the image.</p></details>
+    <details><summary>Do I need all three tools?</summary><p>No. App Builder Lite and LogicBank Studio are free and don't need VCP.</p></details>
+  </div>
+</div></div></section>
+</main>
+<footer><div class="container">
+  <p>&copy; 2026 <a href="../">Imagery Business Systems, LLC</a>. The pictures show VCP with sample data.</p>
+  <p class="mb-0">ApiLogicServer and LogicBank are open-source projects of their own authors. Docker, Kubernetes, PostgreSQL, FutureBasic and Mac are names of their owners. The Imagery name and logos are not licensed for reuse.</p>
+</div></footer>
+</body>
+</html>

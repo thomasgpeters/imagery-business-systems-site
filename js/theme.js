@@ -8,6 +8,7 @@
   apply(saved);
   document.addEventListener("DOMContentLoaded", function () {
     var menu = document.getElementById("theme");
+    if (!menu) return;   // a page without the menu, such as 404.html
     menu.value = saved; menu.parentElement.hidden = false;
     menu.addEventListener("change", function () { apply(menu.value); try { localStorage.setItem("imagery-site-theme", menu.value); } catch (e) { /* not kept */ } });
   });

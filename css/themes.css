@@ -3,31 +3,33 @@
    "Base" follows the computer's light or dark setting. */
 :root, [data-theme="light"] {
   color-scheme:light;
-  --page:#f5f8fd; --panel:#ffffff; --text:#0f1a2e; --soft:#4d5b74; --line:#d3dcec;
+  --page:#f5f8fd; --bright:#ffffff; --panel:#ffffff; --text:#0f1a2e; --soft:#4d5b74; --line:#d3dcec;
   --apps:#0b4bb3; --tools:#c81622; --link:#0b4bb3;
   --night:#071633; --night-2:#0d2a63; --night-3:#3a0f2b; --night-text:#ffffff; --night-soft:#b9c9e8; --night-line:#2c4678; --night-panel:#0d2148;
   --map-apps:#5b9bff; --map-tools:#ff5a62; --map-road:#ffc93c; --asphalt:#1d2c4a; --sign:#ffffff; --sign-text:#071633;
+  --photo-panel:rgba(7,22,51,.7); --photo-text:#ffffff;
   --shadow:0 16px 40px rgba(6,31,77,.14);
 }
 [data-theme="dark"] {
   color-scheme:dark;
-  --page:#0a1424; --panel:#111f36; --text:#e7eef9; --soft:#a5b4cd; --line:#26395a;
+  --page:#0a1424; --bright:#0e1a2e; --panel:#111f36; --text:#e7eef9; --soft:#a5b4cd; --line:#26395a;
   --apps:#7fb0ff; --tools:#ff8087; --link:#8fbaff;
   --shadow:0 16px 40px rgba(0,0,0,.45);
 }
 @media (prefers-color-scheme:dark) {
   :root:not([data-theme]) {
     color-scheme:dark;
-    --page:#0a1424; --panel:#111f36; --text:#e7eef9; --soft:#a5b4cd; --line:#26395a;
+    --page:#0a1424; --bright:#0e1a2e; --panel:#111f36; --text:#e7eef9; --soft:#a5b4cd; --line:#26395a;
     --apps:#7fb0ff; --tools:#ff8087; --link:#8fbaff;
     --shadow:0 16px 40px rgba(0,0,0,.45);
   }
 }
 [data-theme="colorful"] {
   color-scheme:light;
-  --page:#fff7ec; --panel:#ffffff; --text:#1a1230; --soft:#5a4a6b; --line:#f0d4ae;
+  --page:#fff7ec; --bright:#ffffff; --panel:#ffffff; --text:#1a1230; --soft:#5a4a6b; --line:#f0d4ae;
   --apps:#0b4bb3; --tools:#c81622; --link:#3b1a8f;
   --night:#24106a; --night-2:#0b4bb3; --night-3:#a3123f; --night-text:#ffffff; --night-soft:#e3d9ff; --night-line:#7a63d6; --night-panel:#31198a;
+  --photo-panel:rgba(36,16,106,.7);
   --map-apps:#6fd0ff; --map-tools:#ff8b6b; --map-road:#ffd84d; --asphalt:#190a4d;
   --shadow:0 16px 40px rgba(59,26,143,.2);
 }

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Output Window &middot; Imagery Business Systems for FutureBasic</title>
+<meta name="description" content="Which window FB&#x27;s tag functions look in, shown with three XIB windows - and a four-function include that names the window, so a read never lands in the wrong one.">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../../css/contact.css"><link rel="icon" type="image/png" href="../images/favicon.png">
+<script src="../../js/contact.js" data-product="App Builder for FutureBasic" defer></script></head>
+<body>
+<header><a class="home" href="../../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> Imagery Home</a><a href="../index.html"><picture><source srcset="../images/imagery_logo_white.png" media="(prefers-color-scheme: dark)"><img src="../images/imagery_logo.png" alt="Imagery Business Systems"></picture></a>
+<a class="site" href="../index.html">FutureBasic tools</a>
+<nav><a href="../sql-generator/index.html">SQL Generator</a><a href="../logicbank/index.html">LogicBank</a><a href="../web-toolkit/index.html">Web Toolkit</a><a href="../app-builder/index.html">App Builder</a><a href="../samples/index.html">Samples</a><button type="button" class="button" data-contact>Get in touch</button></nav></header>
+<main>
+<span class="tag">free example &middot; MIT</span>
+<h1>Output Window</h1>
+<p class="lead">FB's tag functions look for a tag in one window: the output window. Open a second window and a read by tag can find the wrong field, or none. Three small windows show it, and an include fixes it.</p>
+<p><a class="button" href="../downloads/Output-Window-Example-2026-12-06.zip">Download the source (zip, 10 KB)</a><a class="button secondary" href="readme.html">Read the README</a></p>
+<h2>What it shows</h2>
+<ul><li>A read that gets another window's field with the same tag - with no error</li><li>A read that stops with "Control 10 does not exist in window 3"</li><li>The same reads from a timer, as a server's answer would run</li><li>The output window shown after every event</li><li>The fix: name the window for the call, then put the one before back</li></ul>
+<h2>In the download</h2>
+<table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>Output Window.fb</code></td><td>the page: three windows, six buttons, the reads</td></tr><tr><td><code>Output Window.incl</code></td><td>the fix: OutputWindowBegin / End, OutputWindowStringValue, OutputWindowSetStringValue</td></tr><tr><td><code>Main.xib, Inspector.xib, Settings.xib</code></td><td>the three windows</td></tr><tr><td><code>README.md</code></td><td>what the output window is, the steps to try, and the habit</td></tr></tbody></table>
+<h2>Run it</h2>
+<p>Unzip, open Output Window.fb in FutureBasic and run it: a single-file build, no project. FB finds the include and the XIBs beside it. Then follow the steps in the README.</p>
+<p><a class="button" href="../downloads/Output-Window-Example-2026-12-06.zip">Download the source (zip, 10 KB)</a></p>
+<p>Free, MIT. Made by Imagery Business Systems, LLC, along with the <a href="../index.html">other FutureBasic tools</a> on this site.</p>
+</main>
+<footer>&copy; 2026 Imagery Business Systems, LLC. The SQL Generator, LogicBank for FutureBasic and the Web Toolkit for FutureBasic are free and open source (MIT).
+The Imagery name and logos are not licensed for reuse. FutureBasic is the work of its own authors.</footer>
+</body></html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imagery LogicBank Studio: business rules you can read, test and sign off</title>
+<meta name="description" content="Write the business rules of an ApiLogicServer project in plain language, check the code against your model, test it and get it signed off. A free Mac app.">
+<meta property="og:title" content="Imagery LogicBank Studio">
+<meta property="og:description" content="Business rules you can read, test and sign off. For ApiLogicServer projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imagery-business-systems.com/logicbank-studio/">
+<meta property="og:image" content="https://imagery-business-systems.com/logicbank-studio/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="../css/contact.css">
+<script src="js/theme.js"></script>
+<script src="../js/contact.js" data-product="LogicBank Studio" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="band top">
+  <header class="container masthead">
+    <a class="home" href="../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> <span class="wide">Imagery </span>Home</a>
+    <a class="brand" href="#main"><img src="images/imagery_mark_white.png" alt="">Imagery LogicBank Studio</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a><a href="#download">Download</a><a href="#questions">Questions</a><a href="#contact">Contact</a>
+      <label hidden>Theme <select id="theme"><option value="base">Base</option><option value="light">Light</option><option value="dark">Dark</option><option value="colorful">Colorful</option></select></label>
+    </nav>
+  </header>
+</div>
+<main id="main">
+<div class="band lower">
+  <div class="container opening">
+    <div class="row gx-4 gx-lg-5 gy-5 align-items-center">
+      <div class="col-lg-6">
+        <h1>Business rules you can <em>read</em>, <em>test</em> and <em>sign&nbsp;off</em>.</h1>
+        <p class="lead soft mt-4">Studio keeps each business rule of your ApiLogicServer project in one place: the sentence that says what it means, the code that enforces it, the tests that prove it, and the name of the person who approved it.</p>
+        <p class="mt-4 mb-0 d-flex flex-wrap align-items-center gap-3"><a class="btn-main" href="#download">Get it for Mac, free</a><a href="downloads/How-to-use-Studio.pdf">See it in eleven short scenarios (PDF)</a></p>
+      </div>
+      <div class="col-lg-6"><img class="shot" src="images/rule-approved.webp" width="1400" height="958" alt="An approved rule in Studio: Customer balance within credit limit, with four passed tests, the sentence, the code and its details"></div>
+    </div>
+  </div>
+  <div class="container journey">
+    <h2 class="visually-hidden">One rule, from sentence to sign-off</h2>
+    <ol>
+      <li><h3>1. The sentence</h3><p class="say"><span class="turn">Customer.balance</span> is the sum of <span class="turn">Order.amount_total</span> where the order is not shipped</p></li>
+      <li><h3>2. The rule, checked against your model</h3><pre tabindex="0">Rule.<span class="turn">sum</span>(
+  derive=models.Customer.balance,
+  as_sum_of=models.Order.amount_total,
+  where=lambda row:
+    row.date_shipped is None)</pre></li>
+      <li><h3>3. The sign-off</h3><ul><li>Tests passed</li><li>Peer reviewed</li><li>Approved</li></ul><p class="after">Change the rule and the approval is withdrawn.</p></li>
+    </ol>
+  </div>
+</div>
+
+<section id="how"><div class="container">
+  <figure class="film feature">
+    <h2>Watch a rule get its sign-off</h2>
+    <video class="shot" data-play-once controls muted playsinline preload="metadata" poster="videos/LogicBank-Studio-teaser.jpg" width="1920" height="1080" src="videos/LogicBank-Studio-teaser.mp4" aria-label="A rule in Studio, in twenty seconds: written in plain language, its code checked, reviewed and approved"><a href="videos/LogicBank-Studio-teaser.mp4">Watch the video (MP4)</a></video>
+    <figcaption class="soft">Twenty seconds. It starts without sound; the speaker button turns the music on.</figcaption>
+  </figure>
+  <div id="rules-demo" class="feature" hidden>
+    <h2>Four sentences run this order desk</h2>
+    <p>Alice may owe up to 1,000. Try to sell her more coffee, then ship an order and try again.</p>
+    <div class="row g-4 mt-1">
+      <div class="col-lg-6"><div class="get h-100">
+        <div class="order" data-order><div><strong>Order 1</strong><br><span class="soft">Coffee, 40 each</span></div>
+          <div class="stepper"><button type="button" data-step="-1" aria-label="Order 1: one fewer">&minus;</button><span class="count" aria-live="polite"></span><button type="button" data-step="1" aria-label="Order 1: one more">+</button></div>
+          <div class="total"></div><label><input type="checkbox"> Shipped</label></div>
+        <div class="order" data-order><div><strong>Order 2</strong><br><span class="soft">Tea, 25 each</span></div>
+          <div class="stepper"><button type="button" data-step="-1" aria-label="Order 2: one fewer">&minus;</button><span class="count" aria-live="polite"></span><button type="button" data-step="1" aria-label="Order 2: one more">+</button></div>
+          <div class="total"></div><label><input type="checkbox"> Shipped</label></div>
+        <div class="owes"><span>Alice owes</span><span><strong class="balance"></strong> of 1,000</span></div>
+        <div class="gauge" aria-hidden="true"><i></i></div>
+        <p class="say-so mb-0" role="status"></p>
+      </div></div>
+      <div class="col-lg-6"><ol class="ruleset">
+        <li data-rule="amount">An item's amount is its quantity times its price.</li>
+        <li data-rule="total">An order's total is the sum of its items' amounts.</li>
+        <li data-rule="balance">A customer's balance is the sum of the order totals that are not shipped.</li>
+        <li data-rule="limit">A customer's balance must not be more than the credit limit.</li>
+      </ol>
+      <p class="soft">Nobody wrote code for "one more", "one fewer" or "shipped". LogicBank works out which rules a change touches, and in what order. Studio is where you write those sentences, test them and get them approved.</p></div>
+    </div>
+    <p class="soft mb-0 mt-3">A small copy with made-up numbers, worked out in this page.</p>
+  </div>
+  <div class="row g-4 g-lg-5 align-items-center feature">
+    <div class="col-lg-5"><h2>Write it the way you would say it</h2>
+      <p>Studio reads your project's model and suggests as you type: tables, columns, parents and children that exist. Start with a word like “sum” or “must” and it lays out the sentence for you to fill in.</p></div>
+    <div class="col-lg-7"><img class="shot" loading="lazy" src="images/type-ahead.webp" width="936" height="434" alt="Writing a rule: after typing Order and a dot, a list offers the order's columns, its customer and its items"></div>
+  </div>
+  <div class="row g-4 g-lg-5 align-items-center feature">
+    <div class="col-lg-5 order-lg-2"><h2>Let your own assistant write the code</h2>
+      <p>Studio writes the request; you paste it into the coding assistant you already use, such as Claude Code or Copilot. Bring the code back and Studio reads it against your model before keeping it.</p>
+      <p>In this picture the sentence is about a price, and Studio has noticed that the code also tests the product's name. That is the kind of thing a reviewer should see.</p></div>
+    <div class="col-lg-7 order-lg-1"><img class="shot" loading="lazy" src="images/rule-code.webp" width="924" height="912" alt="The Rule code tile: the request for the assistant, the code that came back, and a finding: the code uses Product.name, the sentence does not mention it"></div>
+  </div>
+  <div class="row g-4 g-lg-5 align-items-center feature">
+    <div class="col-lg-5"><h2>Know who approved it, and when</h2>
+      <p>A rule goes to review with its code and a test for insert, update, delete and upsert. Someone other than its author approves it, sends it back with a note, or rejects it. Every decision is kept with its name, date and note.</p>
+      <p>If your organization needs more, a policy can ask for passing tests, a change ticket or a second approval from compliance. Reports print or save as PDF.</p></div>
+    <div class="col-lg-7"><img class="shot" loading="lazy" src="images/review-decision.webp" width="1154" height="780" alt="A reviewer's decision: approve, request changes or reject, with a note"></div>
+  </div>
+</div><script src="js/play-once.js" defer></script><script src="js/rules-demo.js" defer></script></section>
+
+<section class="boundary"><div class="container">
+  <h2 class="mb-4">What Studio leaves alone</h2>
+  <dl class="row g-4 mb-0">
+    <div class="col-md-6 col-lg-3"><dt>Your choice of AI</dt><dd>Studio never calls a language model itself. You decide which assistant sees the request.</dd></div>
+    <div class="col-md-6 col-lg-3"><dt>Your data</dt><dd>The request holds your sentence and names from your model: no data, no keys. Studio never opens your application's database.</dd></div>
+    <div class="col-md-6 col-lg-3"><dt>Running the code</dt><dd>Studio reads rule code to check it and never runs it. Tests run in your own Development or Test deployment.</dd></div>
+    <div class="col-md-6 col-lg-3"><dt>Your judgement</dt><dd>A clean check means the code is well formed, not that it is right. The tests and the reviewer show that.</dd></div>
+  </dl>
+</div></section>
+
+<section id="download"><div class="container"><div class="row gx-4 gx-lg-5 gy-5">
+  <div class="col-lg-6"><div class="get">
+    <h2>Download Studio for Mac</h2>
+    <p>Free for the ApiLogicServer community, with every feature and no licence key. This is an early release.</p>
+    <!-- download:start (tools/set_download.py replaces everything down to download:end) -->
+    <p><a class="btn-main" href="https://github.com/thomasgpeters/imagery-logicbank-site/releases/download/v0.10.0/Imagery-LogicBank-Studio-0.10.0.dmg">Download Studio 0.10.0 (DMG, 283 MB)</a></p>
+    <p class="soft">For Apple Silicon Macs. SHA-256: <code>a74819c048efc8a7e62a81db28c51c49b65ad8c69d55f2fe2e4ca1b8d6d71cf8</code></p>
+    <!-- download:end -->
+    <table class="mt-3"><tbody>
+      <tr><th scope="row">Mac</th><td>Apple Silicon, macOS 13 or newer</td></tr>
+      <tr><th scope="row">To install first</th><td>Nothing. Python and ApiLogicServer 17.6.4 come inside the app.</td></tr>
+      <tr><th scope="row">Assistant</th><td>The coding assistant you already use, for the rule code</td></tr>
+    </tbody></table>
+  </div></div>
+  <div class="col-lg-6">
+    <h3>Setting it up</h3>
+    <ol class="steps">
+      <li>Open the DMG and drag Imagery LogicBank Studio to Applications.</li>
+      <li>Open the app. Choose your password. (If you would rather use an ApiLogicServer you already have, there is a link for that.)</li>
+      <li>Press <strong>Set up Studio</strong>. It takes about a minute and needs no internet.</li>
+      <li>Sign in as <code>admin1</code>, open the sample project and write a rule.</li>
+    </ol>
+    <img class="shot mt-4" loading="lazy" src="images/setup.webp" width="1800" height="1110" alt="The setup window: everything is included; the administrator's password, and starting at login">
+  </div>
+</div></div></section>
+
+<section id="questions" class="ask"><div class="container"><div class="row gx-4 gx-lg-5 gy-5">
+  <div class="col-lg-4"><h2>Questions</h2><p class="soft">More detail is in the <a href="downloads/Studio-User-Guide.pdf">user guide (PDF, 4 MB)</a> and <a href="downloads/How-to-use-Studio.pdf">How to use Studio (PDF, 3 MB)</a>.</p></div>
+  <div class="col-lg-8">
+    <details><summary>Do I need an ApiLogicServer project?</summary><p>To put your own rules under review, yes: Studio is for the rules of ApiLogicServer applications. A sample project comes with it, so you can look around first.</p></details>
+    <details><summary>Can it take in the rules I already have?</summary><p>Yes. An administrator can bring in the rules from a project's code, and they then go through review like any other.</p></details>
+    <details><summary>Does anything leave my Mac?</summary><p>Studio and its database run on your Mac. Setting it up needs no internet. It goes online only for services you set up yourself in Settings, such as GitHub. With ApiLogicServer 17.5.24 or earlier and your own OpenAI key there is also a Generate button, which has ApiLogicServer ask OpenAI for the code.</p></details>
+    <details><summary>Is it open source?</summary><p>Yes. The application is under the GNU GPL, version 2, and its libraries, scripts and themes are under the MIT licence. The download holds the program without its source; <a href="../" data-contact>ask us</a> and we will send you the source for that release.</p></details>
+    <details><summary>Is there a Windows or Linux version?</summary><p>Not on this page yet. The Mac comes first.</p></details>
+  </div>
+</div></div></section>
+<section id="contact" class="band"><div class="container d-lg-flex align-items-center justify-content-between">
+  <div><h2>Tell us about your rules</h2><p class="lead soft mb-lg-0">A question about Studio, a rule that is hard to put into words, or something you miss: write to us.</p></div>
+  <p class="mb-0 flex-shrink-0"><button type="button" class="btn-main" data-contact>Get in touch</button></p>
+</div></section>
+</main>
+<footer><div class="container">
+  <p>&copy; 2026 <a href="../">Imagery Business Systems, LLC</a>. The pictures show Studio with sample data.</p>
+  <p class="mb-0">ApiLogicServer and LogicBank are open-source projects of their own authors. Claude Code, Copilot, OpenAI and Mac are names of their owners. The Imagery name and logos are not licensed for reuse.</p>
+</div></footer>
+</body>
+</html>

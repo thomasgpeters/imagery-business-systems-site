@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customs sample &middot; Imagery Business Systems for FutureBasic</title>
+<meta name="description" content="Automated customs clearance, set in Bermuda: duty, risk lanes, release and the port gate.">
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../../../css/contact.css"><link rel="icon" type="image/png" href="../../images/favicon.png">
+<script src="../../../js/contact.js" data-product="App Builder for FutureBasic" defer></script></head>
+<body>
+<header><a class="home" href="../../../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> Imagery Home</a><a href="../../index.html"><picture><source srcset="../../images/imagery_logo_white.png" media="(prefers-color-scheme: dark)"><img src="../../images/imagery_logo.png" alt="Imagery Business Systems"></picture></a>
+<a class="site" href="../../index.html">FutureBasic tools</a>
+<nav><a href="../../sql-generator/index.html">SQL Generator</a><a href="../../logicbank/index.html">LogicBank</a><a href="../../web-toolkit/index.html">Web Toolkit</a><a href="../../app-builder/index.html">App Builder</a><a href="../../samples/index.html">Samples</a><button type="button" class="button" data-contact>Get in touch</button></nav></header>
+<main>
+<h1 id="customs-sample-bermuda-customs-clearance-automated">Customs sample: Bermuda customs clearance, automated</h1>
+<p><a class="button" href="../../downloads/Customs-Sample-2026-12-14.zip">Download the sample (zip)</a></p>
+<p>This sample model for App Builder for FutureBasic is a national customs clearance system with <strong>automated clearance</strong>, set in <strong>Bermuda</strong>. We chose it to show LogicBank for FutureBasic on rules that carry legal weight:</p>
+<ul><li>valuation and duty;</li><li>the manifest;</li><li>risk scoring into lanes;</li><li>release, the bond;</li><li>the decision at the port gate.</li></ul>
+<p>If you'd like to know how modern systems do it (US CBP, the WCO, ASYCUDA, Bermuda's own notices), the research and its sources are in <code>docs/research/Customs Clearance Research.md</code>.</p>
+<p>Bermuda has no land border, so goods arrive in one of two ways:</p>
+<ul><li><strong>by sea</strong>: containers into the Port of Hamilton, Dockyard and St. George's;</li><li><strong>by air</strong>: L.F. Wade International.</li></ul>
+<p>Please keep in mind that the duty rates and risk weights are <strong>sample values in Bermuda's style</strong>. They aren't the official tariff or risk profile. The companies and people are made up.</p>
+<h2 id="user-stories">User stories</h2>
+<ul><li>As an importer or a broker, I lodge a declaration, ideally before the ship arrives.<ul><li>Each line's value is the price I paid (FOB), converted at the week's exchange rate.</li><li>Duty is ad valorem, per unit (alcohol), both (cigarettes), or stepped (cars), plus 1.25 % wharfage.</li></ul></li><li>As a charity approved for relief (CPC 4071), my goods pay no duty, only wharfage.</li><li>As a resident home from a trip, my personal allowance (300; a visitor's 50) comes off, and baggage pays no wharfage.</li><li>As customs, I risk-score every declaration, and the lane follows the score:</li></ul>
+<table><thead><tr><th>Lane</th><th>Meaning</th></tr></thead><tbody><tr><td>Green</td><td>Released automatically</td></tr><tr><td>Yellow</td><td>A document check</td></tr><tr><td>Red</td><td>A physical examination or an X-ray scan</td></tr><tr><td>Blue</td><td>A trusted trader's entry: released now, audited later</td></tr></tbody></table>
+<p>The score is the sum of points for:</p>
+<ul><li>the country;</li><li>the importer's compliance record;</li><li>unregistered, or first-time;</li><li>goods valued far under their reference price;</li><li>a broken seal;</li><li>a late security filing.</li></ul>
+<p>A random draw also sends a few entries to red, whatever their score.</p>
+<ul><li>As customs, I release nothing while:<ul><li>the goods have not arrived;</li><li>the manifest does not add up;</li><li>a hold is open;</li><li>an agency's permit is missing (the Ministry of Health, the Environment department, the Liquor Licence Authority);</li><li>an inspection failed;</li><li>the lane's check has not passed;</li><li>the duty is unpaid.</li></ul></li></ul>
+<p>Prohibited goods are never released. Each entry tells you what it's waiting for.</p>
+<ul><li>As automatic release, I make an entry releasable the moment its last reason goes away, whether that's the ship docking, a permit approved, an examination passed or a payment landing. A failed examination costs the importer compliance points for its next entries.</li><li>As a bonded importer, I pay monthly, on a statement, as long as what my open statements owe stays within my bond.</li><li>As the gate, I let a truck out only with:<ul><li>released goods;</li><li>its transponder read;</li><li>the declared seal;</li><li>a cleared truck and driver;</li><li>an approved route.</li></ul></li></ul>
+<h2 id="the-model">The model</h2>
+<pre><code>Country, Currency ─&lt; ExchangeRate          Agency ─&lt; Tariff ─&lt; DeclarationLine ─&lt; Permit
+PortOfEntry ─&lt; Arrival ─&lt; MasterBill ─&lt; HouseBill ─&lt; Declaration ─&lt; DeclarationLine
+                  └─&lt; Container ──────────────────────────┤ ├─&lt; Hold, Inspection, Payment
+Importer ─&lt; Statement ─&lt; Declaration, Payment               └─&lt; Movement &gt;── Truck, Driver, Route, Container
+Broker ─&lt; Declaration</code></pre>
+<h2 id="the-rules-93-every-one-tested">The rules (93, every one tested)</h2>
+<p><strong>Value and duty.</strong></p>
+<ul><li>A line copies its tariff's rates, agency, prohibited flag and reference price when it's declared, and a later tariff change leaves it alone.</li><li><code>Value</code> = the invoice value × the week's rate, rounded first.</li><li><code>Duty</code> = ad valorem (stepped above <code>StepAbove</code>) + quantity × the specific rate. It's 0 with relief, and relief is refused unless the importer is approved.</li><li><code>Wharfage</code> = 1.25 % of the value, except on a personal declaration.</li><li>The declaration adds its lines up and keeps <code>CifValue</code> (+ freight and insurance) for statistics.</li><li><code>AllowanceDuty</code> is the allowance's share of the duty, and <code>AmountDue</code>, <code>Paid</code> and <code>Balance</code> follow from it.</li><li>The exchange rate has to be the one for the week of lodging. A payment is for a declaration or for a statement, and is never more than what's due.</li></ul>
+<p><strong>The manifest.</strong></p>
+<ul><li>A master bill counts its house bills' packages, which have to add up to the manifested packages.</li><li>A house bill is late when its security filing came less than a day before lading.</li></ul>
+<p><strong>Risk and lanes.</strong></p>
+<ul><li><code>RiskScore</code> adds up these points:</li></ul>
+<table><thead><tr><th>Factor</th><th>Points</th></tr></thead><tbody><tr><td>The country's risk weight</td><td>as set per country</td></tr><tr><td>The importer's compliance points (when lodged)</td><td>half of what it is short of 100</td></tr><tr><td>Not registered</td><td>+20</td></tr><tr><td>First-time (registered less than a year)</td><td>+15</td></tr><tr><td>A trusted trader (AEO)</td><td>−30</td></tr><tr><td>Each undervalued line</td><td>+20</td></tr><tr><td>A broken seal</td><td>+40</td></tr><tr><td>A late filing</td><td>+20</td></tr></tbody></table>
+<ul><li><code>Lane</code>:<ul><li>red under a random draw of 0.03;</li><li>otherwise green under 30, yellow under 60, red above;</li><li>blue for an AEO entry chosen for audit.</li></ul></li><li>A failed inspection costs 25 compliance points.</li></ul>
+<p><strong>Release.</strong> <code>ReleaseReason</code> is the first of these that applies, and <code>Releasable</code> is 1 when none of them does:</p>
+<ol><li>no goods;</li><li>prohibited goods;</li><li>not arrived;</li><li>the manifest;</li><li>open holds;</li><li>missing permits;</li><li>a failed inspection;</li><li>red without a passed examination;</li><li>yellow without a passed check;</li><li>unpaid, and not on a statement.</li></ol>
+<p><code>Status</code> R (released) is allowed only when the entry is releasable.</p>
+<p><strong>The entry's status moves by actions</strong> (a state rule, LogicBank 1.35's <code>Rule.state</code>): an entry starts Lodged (L), and only <code>release</code> (to R), <code>seize</code> (to S, only with prohibited goods) and <code>withdraw</code> (to W) move it; a direct change of <code>Status</code> is refused ("Use the action release ..."), and a released, seized or withdrawn entry moves no further. A truck's <code>Movement</code> waits at the gate (W) and moves only by <code>gate out</code> (O), never back. The action is set in <code>StatusAction</code> / <code>GateAction</code>, which are not columns.</p>
+<p><strong>The bond.</strong></p>
+<ul><li><code>StatementBalance</code> (the open statements) may not go over the bond.</li><li><code>RequiredBond</code> = 10 % of the year's duty, at least 10,000, with a <code>BondSufficient</code> flag.</li><li>A statement closes only once it's paid.</li></ul>
+<p><strong>The gate.</strong></p>
+<ul><li><code>Movement.Reason</code> is the first check that fails: released, transponder, seal, truck, driver, route.</li><li><code>Lane</code> G lets the truck out, and the container has to be the one the entry declares.</li></ul>
+<p><strong>Deleting.</strong></p>
+<ul><li>An entry with payments, a gate movement or an inspection stays. Any other entry takes its lines, their permits and its holds with it.</li><li>Importers with declarations or statements stay.</li><li>Arrivals with containers or bills of lading stay.</li><li>Declared house bills and tariffs in use stay.</li></ul>
+<h2 id="the-demo-scenario-samplesql">The demo scenario (<code>sample.sql</code>)</h2>
+<table><thead><tr><th>Entry</th><th>Importer, goods</th><th>Where it stands</th></tr></thead><tbody><tr><td>1</td><td>Harbour Provisions (AEO): beef, milk powder, grapes, lodged before arrival</td><td>green, released on its statement, out of the gate</td></tr><tr><td>2</td><td>Island Spirits: whisky and wine from the UK, in pounds</td><td>green, released on its statement, out of the gate</td></tr><tr><td>3</td><td>Harbour Provisions: beef and bread, the ship still at sea</td><td>releasable the moment the ship docks</td></tr><tr><td>4</td><td>Somers Building Supply: cement and lumber from China, filed late</td><td>yellow, not arrived</td></tr><tr><td>5</td><td>Paget Electronics (new): laptops, and phones at 80 each</td><td>yellow: a document check, then pay</td></tr><tr><td>6</td><td>Bermuda Hospital Trust (AEO, relief): medicines</td><td>blue: released, audit later</td></tr><tr><td>7</td><td>Coral Reef Imports (unregistered, Colombia), broken seal, with pistols</td><td>red: prohibited goods, then the manifest, the hold, the examination</td></tr><tr><td>8</td><td>Island Spirits: rosé from France, drawn at random</td><td>red: the manifest, the licence pending, an examination</td></tr><tr><td>9</td><td>Jane Outerbridge, home from a trip</td><td>yellow: the resident's 300 allowance</td></tr></tbody></table>
+<h2 id="files">Files</h2>
+<ul><li><code>schema.sql</code>: the tables.</li><li><code>lookup.sql</code>: countries, currencies and weekly rates, agencies, the tariff, ports, carriers, brokers and routes. It stays when you purge the sample data.</li><li><code>sample.sql</code>: the demo scenario, which <code>purge_sample.sql</code> removes.</li><li><code>build_db.py</code>: builds <code>customs.sqlite</code>, putting every row through the rules. Entries are released, and trucks go out, at the end. <code>--lookup-only</code> leaves the scenario out.</li><li><code>customs_rules.py</code>: the rules (the reference).</li><li><code>test_rules.py</code>: 88 scenarios. <code>--prove</code> leaves each rule out in turn; a scenario must then fail.</li><li><code>Rules.incl</code>: the same rules in FB, for the generated app's <code>Rules.incl</code>.</li></ul>
+<pre><code>python3 samples/Customs/build_db.py
+python3 samples/Customs/test_rules.py --prove</code></pre>
+</main>
+<footer>&copy; 2026 Imagery Business Systems, LLC. The SQL Generator, LogicBank for FutureBasic and the Web Toolkit for FutureBasic are free and open source (MIT).
+The Imagery name and logos are not licensed for reuse. FutureBasic is the work of its own authors.</footer>
+</body></html>

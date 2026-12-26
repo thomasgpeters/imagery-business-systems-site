@@ -1,0 +1,138 @@
+/* Copyright (c) 2026 Imagery Business Systems, LLC. All rights reserved.
+   Theme framework for the Imagery product pages.
+   Every colour the page uses is a token here; overview.css uses only the tokens. Four themes, chosen with
+   data-ibs-theme on <html> (js/theme.js keeps the choice): base, light, dark, colorful. With no choice ("auto"),
+   the page follows the viewer: data-theme="dark" or "light" when the host sets one, else the system setting.
+   Each theme also sets data-bs-theme so Bootstrap's own components match. Brand: Imagery blue and red. */
+
+:root,
+:root[data-ibs-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f8fc;            /* page ground */
+  --surface: #ffffff;       /* cards, panels */
+  --surface-2: #eaf0fb;     /* quiet fields */
+  --ink: #0f1a2e;           /* body text */
+  --muted: #4d5b74;
+  --line: #d3dcec;
+  --brand: #0b4bb3;         /* Imagery blue */
+  --brand-ink: #ffffff;     /* text on brand */
+  --brand-deep: #062f73;
+  --accent: #e3202b;        /* Imagery red */
+  --hero-bg: #0b4bb3;
+  --hero-ink: #ffffff;
+  --hero-muted: #c9d8f5;
+  --band-bg: #062f73;       /* full-width deep band */
+  --band-ink: #ffffff;
+  --band-muted: #b9c9e8;
+  --mock-bg: #ffffff;       /* the board and phone pictures */
+  --mock-ink: #0f1a2e;
+  --mock-line: #dfe6f2;
+  --mock-head: #eef3fc;
+  --load-1: #0b4bb3; --load-2: #2f7de1; --load-3: #12866b; --load-4: #b8571a;
+  --st-available: #12734f;  --st-available-bg: #ddf4ea;
+  --st-dev: #1d4fb0;        --st-dev-bg: #e1eafc;
+  --st-early: #8a5a00;      --st-early-bg: #fbefd2;
+  --st-planned: #55627a;    --st-planned-bg: #e8ecf3;
+  --shadow: 0 18px 40px rgba(6, 31, 77, .18);
+  /* The wall-display band frames the product's own dark HUD in every theme, so these are set once here
+     (Base overrides them). */
+  --on-color: #ffffff;      /* text on a coloured fill */
+  --device: #10151f;        /* the phone's case */
+  --hud-bg: #0b1220; --hud-ink: #e7eef9; --hud-muted: #b7c3d8; --hud-ok: #5fd39a; --hud-ok-bg: #12382a;
+  --hud-panel: #131d31; --hud-line: #2a3954; --hud-accent: #8fb6ff;
+}
+
+/* Base: plain black on white with the brand blue only where it means something. */
+:root[data-ibs-theme="base"] {
+  color-scheme: light;
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f3f3f3;
+  --ink: #111111; --muted: #555555; --line: #dddddd;
+  --brand: #0b4bb3; --brand-ink: #ffffff; --brand-deep: #111111; --accent: #e3202b;
+  --hero-bg: #ffffff; --hero-ink: #111111; --hero-muted: #555555;
+  --band-bg: #f3f3f3; --band-ink: #111111; --band-muted: #555555;
+  --mock-bg: #ffffff; --mock-ink: #111111; --mock-line: #dddddd; --mock-head: #f3f3f3;
+  --load-1: #333333; --load-2: #0b4bb3; --load-3: #666666; --load-4: #999999;
+  --st-available: #111111; --st-available-bg: #ffffff;
+  --st-dev: #111111;       --st-dev-bg: #ffffff;
+  --st-early: #111111;     --st-early-bg: #ffffff;
+  --st-planned: #555555;   --st-planned-bg: #ffffff;
+  --shadow: 0 0 0 1px #dddddd;
+  --hud-bg: #111111; --hud-ink: #ffffff; --hud-muted: #cccccc; --hud-ok: #ffffff; --hud-ok-bg: #111111;
+  --hud-panel: #111111; --hud-line: #ffffff; --hud-accent: #ffffff;
+}
+
+/* Dark: the same idea at night. */
+:root[data-ibs-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1424; --surface: #111f36; --surface-2: #16284a;
+  --ink: #e7eef9; --muted: #9dacc5; --line: #243756;
+  --brand: #5b94ff; --brand-ink: #06122b; --brand-deep: #0d1d3a; --accent: #ff5a62;
+  --hero-bg: #0d1d3a; --hero-ink: #ffffff; --hero-muted: #9fb4da;
+  --band-bg: #07101f; --band-ink: #e7eef9; --band-muted: #9dacc5;
+  --mock-bg: #0f1c33; --mock-ink: #e7eef9; --mock-line: #22365a; --mock-head: #16284a;
+  --load-1: #4f8cff; --load-2: #2fb4e8; --load-3: #33c08f; --load-4: #e98a45;
+  --st-available: #5fd39a; --st-available-bg: #12382a;
+  --st-dev: #7db7ff;       --st-dev-bg: #14305a;
+  --st-early: #f2b84b;     --st-early-bg: #3a2e10;
+  --st-planned: #a5b2c9;   --st-planned-bg: #1d2b45;
+  --shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+
+/* Colorful: brand blue fields, red highlights, a warm ground. */
+:root[data-ibs-theme="colorful"] {
+  color-scheme: light;
+  --bg: #fff7ec; --surface: #ffffff; --surface-2: #ffe9cc;
+  --ink: #1a1230; --muted: #5a4a6b; --line: #f0d4ae;
+  --brand: #0b4bb3; --brand-ink: #ffffff; --brand-deep: #3b1a8f; --accent: #e3202b;
+  --hero-bg: #0b4bb3; --hero-ink: #ffffff; --hero-muted: #ffe2a8;
+  --band-bg: #e3202b; --band-ink: #ffffff; --band-muted: #ffe0dc;
+  --mock-bg: #ffffff; --mock-ink: #1a1230; --mock-line: #f1dcc2; --mock-head: #fff1dd;
+  --load-1: #0b4bb3; --load-2: #e3202b; --load-3: #0f9d74; --load-4: #f08a00;
+  --st-available: #0a7a52; --st-available-bg: #d6f5e7;
+  --st-dev: #0b4bb3;       --st-dev-bg: #dde8ff;
+  --st-early: #9a5b00;     --st-early-bg: #ffe9bf;
+  --st-planned: #5a4a6b;   --st-planned-bg: #efe6f7;
+  --shadow: 0 18px 40px rgba(59, 26, 143, .22);
+}
+
+/* Auto: no choice made. Follow the host's data-theme, else the system. */
+:root:not([data-ibs-theme])[data-theme="dark"],
+:root[data-ibs-theme="auto"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1424; --surface: #111f36; --surface-2: #16284a;
+  --ink: #e7eef9; --muted: #9dacc5; --line: #243756;
+  --brand: #5b94ff; --brand-ink: #06122b; --brand-deep: #0d1d3a; --accent: #ff5a62;
+  --hero-bg: #0d1d3a; --hero-ink: #ffffff; --hero-muted: #9fb4da;
+  --band-bg: #07101f; --band-ink: #e7eef9; --band-muted: #9dacc5;
+  --mock-bg: #0f1c33; --mock-ink: #e7eef9; --mock-line: #22365a; --mock-head: #16284a;
+  --load-1: #4f8cff; --load-2: #2fb4e8; --load-3: #33c08f; --load-4: #e98a45;
+  --st-available: #5fd39a; --st-available-bg: #12382a;
+  --st-dev: #7db7ff;       --st-dev-bg: #14305a;
+  --st-early: #f2b84b;     --st-early-bg: #3a2e10;
+  --st-planned: #a5b2c9;   --st-planned-bg: #1d2b45;
+  --shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-ibs-theme]):not([data-theme="light"]),
+  :root[data-ibs-theme="auto"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0a1424; --surface: #111f36; --surface-2: #16284a;
+    --ink: #e7eef9; --muted: #9dacc5; --line: #243756;
+    --brand: #5b94ff; --brand-ink: #06122b; --brand-deep: #0d1d3a; --accent: #ff5a62;
+    --hero-bg: #0d1d3a; --hero-ink: #ffffff; --hero-muted: #9fb4da;
+    --band-bg: #07101f; --band-ink: #e7eef9; --band-muted: #9dacc5;
+    --mock-bg: #0f1c33; --mock-ink: #e7eef9; --mock-line: #22365a; --mock-head: #16284a;
+    --load-1: #4f8cff; --load-2: #2fb4e8; --load-3: #33c08f; --load-4: #e98a45;
+    --st-available: #5fd39a; --st-available-bg: #12382a;
+    --st-dev: #7db7ff;       --st-dev-bg: #14305a;
+    --st-early: #f2b84b;     --st-early-bg: #3a2e10;
+    --st-planned: #a5b2c9;   --st-planned-bg: #1d2b45;
+    --shadow: 0 18px 40px rgba(0, 0, 0, .45);
+  }
+}
+
+/* The contact form (contact.css, the same file in every site) in this site's colours */
+:root {
+  --form-back:var(--surface); --form-field:var(--bg); --form-text:var(--ink); --form-soft:var(--muted); --form-line:var(--line); --form-edge:var(--muted);
+  --form-accent:var(--brand); --form-on-accent:var(--brand-ink); --form-shadow:var(--shadow); --form-backdrop:rgba(5,12,25,.6); --form-wrong:light-dark(#b42318,#ffa39b);
+}

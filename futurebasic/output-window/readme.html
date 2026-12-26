@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Output Window: README &middot; Imagery Business Systems for FutureBasic</title>
+<meta name="description" content="Which window FB&#x27;s tag functions look in, shown with three XIB windows - and a four-function include that names the window, so a read never lands in the wrong one.">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../../css/contact.css"><link rel="icon" type="image/png" href="../images/favicon.png">
+<script src="../../js/contact.js" data-product="App Builder for FutureBasic" defer></script></head>
+<body>
+<header><a class="home" href="../../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> Imagery Home</a><a href="../index.html"><picture><source srcset="../images/imagery_logo_white.png" media="(prefers-color-scheme: dark)"><img src="../images/imagery_logo.png" alt="Imagery Business Systems"></picture></a>
+<a class="site" href="../index.html">FutureBasic tools</a>
+<nav><a href="../sql-generator/index.html">SQL Generator</a><a href="../logicbank/index.html">LogicBank</a><a href="../web-toolkit/index.html">Web Toolkit</a><a href="../app-builder/index.html">App Builder</a><a href="../samples/index.html">Samples</a><button type="button" class="button" data-contact>Get in touch</button></nav></header>
+<main>
+<h1 id="output-window---which-window-fbs-tag-functions-look-in">Output Window - which window FB's tag functions look in</h1>
+<p><a class="button" href="../downloads/Output-Window-Example-2026-12-06.zip">Download the example (zip, 10 KB)</a><a class="button secondary" href="index.html">Back to the summary</a></p>
+<p>A FutureBasic demo with three windows, each laid out in its own XIB. It shows FB's <em>output window</em>: the one window where <code>fn ControlStringValue( tag )</code>, <code>ControlSetStringValue</code>, <code>button</code>, <code>textfield</code> and the other tag functions look for a tag. Then it shows the habit that makes code safe from it.</p>
+<p>MIT License. Copyright (c) 2026 Imagery Business Systems, LLC.</p>
+<h2 id="the-files">The files</h2>
+<table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>Output Window.fb</code></td><td>the page: the three windows, the buttons, the reads - build this one</td></tr><tr><td><code>Output Window.incl</code></td><td>the habit, as four small functions you can copy into your own projects</td></tr><tr><td><code>Main.xib</code></td><td>window 1: a <strong>Name</strong> field (tag 10), two lines that report, six buttons</td></tr><tr><td><code>Inspector.xib</code></td><td>window 2: a <strong>Note</strong> field that has tag 10 too</td></tr><tr><td><code>Settings.xib</code></td><td>window 3: a <strong>Server</strong> field (tag 30) - no tag 10 at all</td></tr></tbody></table>
+<p>Open <code>Output Window.fb</code> in FB and build it as a single file; the include and the XIBs sit beside it (FB finds them there, as in its own Tabless TabView example).</p>
+<h2 id="what-the-output-window-is">What the output window is</h2>
+<p>FB keeps one window as the <em>output window</em>. A tag function looks there and nowhere else:</p>
+<pre><code>name = fn ControlStringValue( 10 )      // tag 10 in the output window - not in "my" window</code></pre>
+<p>Three things to know:</p>
+<ol><li>**<code>window</code> and <code>nibwindow</code> make the window they open the output window.** Open a Settings window and every tag read after it looks in Settings.</li><li><strong>It stays so</strong> until something changes it (<code>window</code>, <code>nibwindow</code>, <code>WindowSetOutput</code>).</li><li><strong>Code that runs later runs with whatever is current then.</strong> A timer, a server's answer (an URLSession handler moved to the main thread), a callback - none of them knows which window was current when the work began.</li></ol>
+<p>A tag is a number. The same number in two windows is allowed, so a read in the wrong window can fail two ways:</p>
+<table><thead><tr><th>The output window has...</th><th><code>fn ControlStringValue( 10 )</code> gives</th></tr></thead><tbody><tr><td>its own tag 10 (the Inspector)</td><td><strong>the wrong text, with no error</strong> - the Inspector's note</td></tr><tr><td>no tag 10 (Settings)</td><td>FB's alert: <strong>"Invalid tag. Control 10 does not exist in window 3."</strong></td></tr></tbody></table>
+<p>The second is the alert generated apps showed on 2026-12-06 ("Control 102 does not exist in window 90", then "window 91": the Settings and Sign In windows). The first is worse: nothing tells you.</p>
+<h2 id="try-it">Try it</h2>
+<p>The line under the Name field shows the output window after every event, and which window the event came from. It is written by naming the main window (below), so it changes nothing it reports on.</p>
+<ol><li><strong>Read Name.</strong> -&gt; <em>Now, the naive read looked in window 1 and found: Alfreds Futterkiste.</em> All is well while there is one window.</li><li><strong>Open Inspector</strong>, then click <strong>Read Name</strong> in the main window. Watch the output line: which window is current now decides what the read finds. If it is window 2, the read gives <em>A note in the Inspector</em> - no error.</li><li><strong>Open Settings</strong>, then <strong>Read Name</strong>. If the output window is 3: FB's <em>Invalid tag</em> alert.</li><li><strong>Read Name Safely</strong>, whatever is open. -&gt; Always <em>Alfreds Futterkiste</em>: it names window 1.</li><li><strong>Answer in 2 Seconds</strong>, then click in the Inspector or Settings before the 2 seconds are up. The read runs from a timer, as a server's answer would: it finds whatever the output window is by then.</li><li><strong>Answer Safely in 2 Seconds</strong>, the same clicks. -&gt; The Name, every time.</li></ol>
+<p>Steps 2 and 3 depend on what FB does with the output window when you click in a window; the output line shows you. Steps 1, 4 and 6 do not: that is the point.</p>
+<h2 id="the-habit-name-the-window">The habit: name the window</h2>
+<p><code>Output Window.incl</code>:</p>
+<pre><code>// around several calls
+before = fn OutputWindowBegin( _mainWindow )   // window 1 is the output window from here ...
+name = fn ControlStringValue( _nameField )
+ControlSetStringValue( _statusLabel, @"Read." )
+fn OutputWindowEnd( before )                   // ... to here: the window before is back
+
+// one call
+name = fn OutputWindowStringValue( _mainWindow, _nameField )
+fn OutputWindowSetStringValue( _mainWindow, _statusLabel, @"Saved." )</code></pre>
+<ul><li><code>OutputWindowBegin</code> makes the window you name the output window and returns the one that was.</li><li><code>OutputWindowEnd</code> puts that one back, so the code around yours sees no change. It leaves things alone when that window has been closed since.</li><li><code>WindowSetOutput( tag )</code> (FB's Cocoa toolbox) only changes the output window. The <code>window output tag</code> statement also shows the window (or hides it, for a negative tag), so it is not used here.</li></ul>
+<p>Use it wherever code can run while another window is current:</p>
+<ul><li>in anything a timer, a network answer or a callback runs (<code>timerbegin</code>, an URLSession handler after <code>dispatchmain</code>);</li><li>in a window's own code, around its own controls, when it is not the app's main window (a Settings or Sign In window);</li><li>right after opening a window with <code>window</code> / <code>nibwindow</code>, when the code goes on to touch the window it came from.</li></ul>
+<h2 id="in-app-builders-generated-apps">In App Builder's generated apps</h2>
+<p>The same rule is built into the runtime, in both editions:</p>
+<ul><li><strong>Lite and Professional:</strong> every answer of the data layer (lists, saves, deletes, sign-in) reaches the pages through <code>AppDataAnswer</code> (<code>App Data Lite.incl</code>, <code>App Data Professional.incl</code>). It makes the app's window the output window while the page handles the answer, then puts the one before back (<code>AppOutputBegin</code> / <code>AppOutputEnd</code>, the same pair as this example's include). <code>App Shell.incl</code> names that window (<code>gAppDataOutputWindow</code>) when it builds it.</li><li><strong>The pages' own reads:</strong> the generated pages read the Form to know whether it has a change - on every event, and on every edit in any window (typing in Sign In too, through a text-change notification). <code>AppPageFormRecord</code> and <code>AppPagesDoDialog</code> name the app's window the same way.</li><li><strong>The Settings window</strong> (Lite: the database's folder; Professional: the server's address) and the <strong>Sign In window</strong> (Professional) hand output back to the app's window as soon as they are built, and set it to themselves only while they read their own fields (<code>AppSettingsOutputBegin</code> / <code>End</code>, <code>AppSignInOutputMain</code>).</li></ul>
+<p>Lite's data layer answers at once (SQLite on the same thread), so a stale output window is rarer there than in Professional, where answers come from the server later; the code is the same so both are safe.</p>
+<h2 id="the-xibs">The XIBs</h2>
+<p>Plain windows in Interface Builder's autoresizing layout, as in the Responsive Window example: the fields widen with the window, the buttons keep to the bottom right. The tags are set in the Attributes inspector (Tag); the window's number is not in the XIB - the program gives it (<code>nibwindow 2, @"Inspector"</code>).</p>
+</main>
+<footer>&copy; 2026 Imagery Business Systems, LLC. The SQL Generator, LogicBank for FutureBasic and the Web Toolkit for FutureBasic are free and open source (MIT).
+The Imagery name and logos are not licensed for reuse. FutureBasic is the work of its own authors.</footer>
+</body></html>

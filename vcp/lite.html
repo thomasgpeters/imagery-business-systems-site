@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started with VCP Lite</title>
+<meta name="description" content="Every click, with pictures: open VCP Lite, run the Northwind sample, and upgrade to Professional.">
+<meta property="og:title" content="Getting started with VCP Lite">
+<meta property="og:description" content="Draw your application, then deploy it. Database, API and frontend as one stack.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imagery-business-systems.com/vcp/lite.html">
+<meta property="og:image" content="https://imagery-business-systems.com/vcp/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="band top">
+  <header class="container masthead">
+    <a class="home" href="../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> <span class="wide">Imagery </span>Home</a>
+    <a class="brand" href="index.html"><img src="images/imagery_mark_white.png" alt="">Imagery Visual Control Plane</a>
+    <nav aria-label="Main">
+      <a href="index.html#how">How it works</a><a href="index.html#today">What works today</a><a href="index.html#sample">Try it</a><a href="index.html#family">Our tools</a><a href="index.html#licence">Licence</a>
+      <label hidden>Theme <select id="theme"><option value="base">Base</option><option value="light">Light</option><option value="dark">Dark</option><option value="colorful">Colorful</option></select></label>
+    </nav>
+  </header>
+</div>
+<main id="main"><div class="container guide">
+<h1>Getting started with VCP Lite</h1>
+<p>VCP Lite is the free edition of Visual Control Plane. It takes a web application, builds it and runs it on your computer. This guide shows every click. You need no experience with Docker, Git or programming for the first three chapters: at the end of them a complete application is running on your computer.</p>
+<p>In the pictures, <strong>a pink frame shows where to click</strong>. Where there are several, follow the numbers.</p>
+<ol type="1">
+<li><a href="#1-get-ready">Get ready</a>: about 10 minutes, once</li>
+<li><a href="#2-open-vcp-and-sign-in">Open VCP and sign in</a>: 1 minute</li>
+<li><a href="#3-run-the-northwind-sample">Run the Northwind sample</a>: 5 minutes</li>
+<li><a href="#4-stop-start-and-delete-an-application">Stop, start and delete an application</a></li>
+<li><a href="#5-find-your-way-around-vcp">Find your way around VCP</a></li>
+<li><a href="#6-run-your-own-application">Run your own application</a></li>
+<li><a href="#7-put-in-a-new-version">Put in a new version</a></li>
+<li><a href="#8-keep-your-data-safe">Keep your data safe</a></li>
+<li><a href="#9-when-something-goes-wrong">When something goes wrong</a></li>
+<li><a href="#10-upgrade-to-the-professional-edition">Upgrade to the Professional edition</a></li>
+</ol>
+<hr />
+<h2 id="1-get-ready">1. Get ready</h2>
+<p>You need three things on your computer.</p>
+<p><strong>VCP.</strong> On a Mac it is the app <strong>VCP</strong> in your Applications folder.</p>
+<p><strong>Docker Desktop.</strong> VCP uses it to build and run applications. It is a program of another company.</p>
+<ol type="1">
+<li>Go to <a href="https://www.docker.com/products/docker-desktop/">https://www.docker.com/products/docker-desktop/</a>, download it for your computer and install it.</li>
+<li>Open Docker Desktop. The first time, it asks you to accept its terms.</li>
+<li>Wait until it says <strong>Engine running</strong> at the bottom left. Leave it open.</li>
+</ol>
+<p><strong>The Northwind sample.</strong> It is a small, complete application: the order desk of a food trader.</p>
+<ol type="1">
+<li>Go to <a href="index.html#sample">the sample on this site</a>.</li>
+<li>Click <strong>Download Northwind</strong>.</li>
+<li>The file <code>northwind.vcpapp</code> is now in your Downloads folder. Do not open it there. VCP opens it in chapter 3.</li>
+</ol>
+<blockquote>
+<p>Docker Desktop has to be open whenever you deploy an application. Your computer needs the internet the first time.</p>
+</blockquote>
+<h2 id="2-open-vcp-and-sign-in">2. Open VCP and sign in</h2>
+<p><strong>Step 1.</strong> Open <strong>VCP</strong> from your Applications folder. The sign-in page appears.</p>
+<p><img class="shot" loading="lazy" src="images/guide/sign-in.webp" alt="The sign-in page, with the user name, the password and the button marked" /></p>
+<p><strong>Step 2.</strong> Click in <strong>Username</strong> and type <code>admin</code>.</p>
+<p><strong>Step 3.</strong> Click in <strong>Password</strong> and type <code>admin</code>.</p>
+<p><strong>Step 4.</strong> Click <strong>Sign In</strong>. You see the Dashboard.</p>
+<h2 id="3-run-the-northwind-sample">3. Run the Northwind sample</h2>
+<p><strong>Step 1.</strong> Click <strong>Deploy App</strong> in the menu on the left.</p>
+<p><img class="shot" loading="lazy" src="images/guide/dashboard.webp" alt="The Dashboard, with Deploy App marked" /></p>
+<p><strong>Step 2.</strong> Click <strong>In an app file on this computer</strong>.</p>
+<p><img class="shot" loading="lazy" src="images/guide/step-1-choose.webp" alt="The first step, with the choice of an app file marked" /></p>
+<p><strong>Step 3.</strong> Click <strong>Choose File</strong>. A window with your files opens. Go to <strong>Downloads</strong>, click <code>northwind.vcpapp</code>, then click <strong>Open</strong>.</p>
+<p><img class="shot" loading="lazy" src="images/guide/step-1-file.webp" alt="The first step, with the file button marked" /></p>
+<p><strong>Step 4.</strong> VCP reads the file and fills in the name. It says <strong>Ready: northwind.vcpapp</strong>. Click <strong>Next</strong>.</p>
+<p><img class="shot" loading="lazy" src="images/guide/step-1-ready.webp" alt="The first step filled in, with Next marked" /></p>
+<p><strong>Step 5.</strong> The type and the port are filled in too. Change nothing. Click <strong>Review</strong>.</p>
+<p><img class="shot" loading="lazy" src="images/guide/step-2.webp" alt="The second step, with Review marked" /></p>
+<p><strong>Step 6.</strong> Scroll down, and click <strong>Build &amp; Run</strong>. The text above the button is the recipe that VCP wrote for Docker. You don't have to read it.</p>
+<p><img class="shot" loading="lazy" src="images/guide/step-3.webp" alt="The third step, with Build &amp; Run marked" /></p>
+<p><strong>Step 7.</strong> Wait. VCP says <strong>Building your app</strong>. The first time takes a few minutes, because Docker fetches what it needs. Later it is much faster. Leave the page open.</p>
+<p><img class="shot" loading="lazy" src="images/guide/building.webp" alt="VCP while it is building" /></p>
+<p><strong>Step 8.</strong> When it says <strong>Running!</strong>, click the address, <a href="http://localhost:3000">http://localhost:3000</a>.</p>
+<p><img class="shot" loading="lazy" src="images/guide/running.webp" alt="VCP says Running, with the address marked" /></p>
+<p><strong>Northwind opens in your browser.</strong> This is a real application with its own database: 91 customers, 77 products and 830 orders.</p>
+<p><img class="shot" loading="lazy" src="images/guide/northwind.webp" alt="The dashboard of Northwind" /></p>
+<h3 id="try-it-take-an-order">Try it: take an order</h3>
+<p><strong>Step 1.</strong> In Northwind, click <strong>New order</strong> at the top right.</p>
+<p><strong>Step 2.</strong> Choose a customer, choose a product, and enter how many. Then click <strong>Save order</strong>.</p>
+<p><img class="shot" loading="lazy" src="images/guide/northwind-order.webp" alt="A new order, with the four places to click marked" /></p>
+<p><strong>Step 3.</strong> The order is saved, and the stock of the product went down. Click <strong>Ship this order</strong> to send it off.</p>
+<p><img class="shot" loading="lazy" src="images/guide/northwind-saved.webp" alt="The saved order, with Ship this order marked" /></p>
+<p>Try to order more than there is in stock: Northwind does not let you. The <strong>Theme</strong> at the top changes its colors.</p>
+<h2 id="4-stop-start-and-delete-an-application">4. Stop, start and delete an application</h2>
+<p>Click <strong>My Apps</strong> in the menu on the left. You see every application you deployed, and whether it is running.</p>
+<p><img class="shot" loading="lazy" src="images/guide/my-apps.webp" alt="My Apps, with the port, Stop and Delete marked" /></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Mark</th>
+<th>Click it to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1, the port number</td>
+<td>open the application</td>
+</tr>
+<tr class="even">
+<td>2, <strong>Stop</strong></td>
+<td>stop it. Its data stays</td>
+</tr>
+<tr class="odd">
+<td>3, <strong>Delete</strong></td>
+<td>remove the application <strong>and all of its data</strong>. VCP does not ask first</td>
+</tr>
+</tbody>
+</table></div>
+<p>An application that is stopped is gray. Click <strong>Start</strong> to start it again.</p>
+<p><img class="shot" loading="lazy" src="images/guide/my-apps-stopped.webp" alt="My Apps with a stopped application, with Start marked" /></p>
+<p>Your applications keep running when you quit VCP. They stop when you quit Docker Desktop, and come back when you open it.</p>
+<h2 id="5-find-your-way-around-vcp">5. Find your way around VCP</h2>
+<p><img class="shot" loading="lazy" src="images/guide/look.webp" alt="The Dashboard, with the four buttons marked" /></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Mark</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1, the small arrow</td>
+<td>makes the menu narrow, and wide again</td>
+</tr>
+<tr class="even">
+<td>2, the palette</td>
+<td>changes the colors: Default, Light, Dark, or Red &amp; Black</td>
+</tr>
+<tr class="odd">
+<td>3, the question mark</td>
+<td>shows a short help</td>
+</tr>
+<tr class="even">
+<td>4, the person</td>
+<td>your profile, <strong>Upgrade VCP</strong>, and <strong>Logout</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Menu</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Dashboard</strong></td>
+<td>An overview, and <strong>New Deployment</strong>, which is the same as Deploy App</td>
+</tr>
+<tr class="even">
+<td><strong>Deploy App</strong></td>
+<td>Building and running an application</td>
+</tr>
+<tr class="odd">
+<td><strong>My Apps</strong></td>
+<td>The applications you deployed</td>
+</tr>
+<tr class="even">
+<td><strong>Settings</strong></td>
+<td>Your details, the folder VCP works in, and your license</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-run-your-own-application">6. Run your own application</h2>
+<p>From here on it helps to know a little about programming. VCP Lite runs Node.js web applications: a project with a <code>package.json</code> <strong>and</strong> a <code>package-lock.json</code>.</p>
+<h3 id="from-a-file">From a file</h3>
+<p>Put the project's folder into a <code>.zip</code> file, without the folder <code>node_modules</code>. On a Mac, click the folder with the right mouse button and choose <strong>Compress</strong>. Then do the same as in chapter 3, with your <code>.zip</code> in place of Northwind. The file can be up to 100 MB.</p>
+<p>A <code>.zip</code> from GitHub (<strong>Code → Download ZIP</strong>) works too. Safari unpacks such a file by itself: compress the folder again.</p>
+<h3 id="from-github">From GitHub</h3>
+<p><strong>Step 1.</strong> Click <strong>Deploy App</strong>, and enter:</p>
+<p><img class="shot" loading="lazy" src="images/guide/git-source.webp" alt="The first step for a repository, with the four places marked" /></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Mark</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1, <strong>App Name</strong></td>
+<td>Any name you like</td>
+</tr>
+<tr class="even">
+<td>2, <strong>Repository</strong></td>
+<td>The owner and the name with a slash between them, such as <code>acme/student-planner</code>. Without <code>https://github.com/</code></td>
+</tr>
+<tr class="odd">
+<td>3, <strong>Branch</strong></td>
+<td>Leave <code>main</code>, unless your project uses another one</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 2.</strong> Click <strong>Next</strong>, and choose what the application is made with:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Usual port</th>
+<th>Runs as</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vite + TypeScript, Vite + React, Vue</td>
+<td>4173</td>
+<td>Pages</td>
+</tr>
+<tr class="even">
+<td>React (CRA)</td>
+<td>3000</td>
+<td>Pages</td>
+</tr>
+<tr class="odd">
+<td>Angular</td>
+<td>4200</td>
+<td>Pages</td>
+</tr>
+<tr class="even">
+<td>Express / Node.js</td>
+<td>3000</td>
+<td>A server, started from <code>dist/server.js</code></td>
+</tr>
+<tr class="odd">
+<td>Next.js, SvelteKit, Remix</td>
+<td>3000</td>
+<td>A server</td>
+</tr>
+<tr class="even">
+<td>Custom Dockerfile</td>
+<td>3000</td>
+<td>A server, started with <code>npm start</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Two applications cannot use the same port. Northwind has 3000: give your own another one, such as <code>3001</code>. A server has to listen on the port in the variable <code>PORT</code>.</p>
+<p><strong>Step 3.</strong> Click <strong>Review</strong>, then <strong>Build &amp; Run</strong>, as in chapter 3. VCP uses the program Git for this. If your Mac does not have it, it offers to install it.</p>
+<h3 id="let-vcp-fill-in-the-answers">Let VCP fill in the answers</h3>
+<p>Put a file <code>vcp-app.json</code> next to your <code>package.json</code>, and VCP fills in the name, the type and the port of an app file:</p>
+<pre class="json"><code>{ &quot;name&quot;: &quot;Student Planner&quot;, &quot;type&quot;: &quot;express&quot;, &quot;port&quot;: 3001 }</code></pre>
+<p>The types are <code>vite-ts</code>, <code>vite-react</code>, <code>react</code>, <code>angular</code>, <code>nextjs</code>, <code>express</code>, <code>sveltekit</code>, <code>vue</code>, <code>remix</code> and <code>custom</code>.</p>
+<h2 id="7-put-in-a-new-version">7. Put in a new version</h2>
+<blockquote>
+<p>A new version starts with an <strong>empty database</strong>. Copy the data you need first: see chapter 8.</p>
+</blockquote>
+<p><strong>An app file:</strong> do the same as the first time, with the new file and <strong>the same name</strong>. The new version replaces the old one.</p>
+<p><strong>A repository:</strong> VCP cannot deploy the same repository twice yet. Rename the folder of the first time, then deploy it again with the same name. For an application called "Student Planner", open the Terminal and enter:</p>
+<pre class="bash"><code>mv ~/.vcp-projects/student-planner ~/.vcp-projects/student-planner.old</code></pre>
+<h2 id="8-keep-your-data-safe">8. Keep your data safe</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>What you do</th>
+<th>The data of the application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Stop</strong> and <strong>Start</strong>, or restart the computer</td>
+<td>stays</td>
+</tr>
+<tr class="even">
+<td>Put in a new version</td>
+<td><strong>is lost</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Delete</strong></td>
+<td><strong>is lost</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>To make a copy, open the Terminal and enter this line, with the application's name in small letters and with dashes in place of blanks:</p>
+<pre class="bash"><code>docker cp northwind:/data ~/Desktop/northwind-data</code></pre>
+<p>The copy is on your Desktop. This works for applications that keep their database in the folder <code>/data</code>, as Northwind does.</p>
+<p>VCP keeps the source of your applications in the folder <code>.vcp-projects</code> in your home folder (<strong>Settings → Workspace</strong>), and its own list of them in <code>.vcp-lite</code>.</p>
+<h2 id="9-when-something-goes-wrong">9. When something goes wrong</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Cannot connect to the Docker daemon</strong></td>
+<td>Open Docker Desktop, wait for <strong>Engine running</strong>, and click <strong>Build &amp; Run</strong> again</td>
+</tr>
+<tr class="even">
+<td><strong>Run failed</strong> with "port is already allocated"</td>
+<td>Another program uses this port. Click <strong>Back</strong>, and enter another port, such as <code>3001</code></td>
+</tr>
+<tr class="odd">
+<td><strong>This is not an app file</strong></td>
+<td>Choose a file that ends in <code>.vcpapp</code> or <code>.zip</code></td>
+</tr>
+<tr class="even">
+<td><strong>There is no web application in this file</strong></td>
+<td>The <code>.zip</code> has no <code>package.json</code>. Compress the project's own folder</td>
+</tr>
+<tr class="odd">
+<td><strong>This file is too large</strong></td>
+<td>Leave the folder <code>node_modules</code> out of the <code>.zip</code></td>
+</tr>
+<tr class="even">
+<td><strong>Clone failed</strong></td>
+<td>Check the repository and the branch. If you deployed it before, see chapter 7</td>
+</tr>
+<tr class="odd">
+<td><strong>Build failed</strong> with <code>npm ci</code></td>
+<td><code>package-lock.json</code> is missing or old. Run <code>npm install</code> in your project, and use the new file</td>
+</tr>
+<tr class="even">
+<td><strong>Build failed</strong> with other text</td>
+<td>Your internet connection may be down. Otherwise the text comes from your own project's build</td>
+</tr>
+<tr class="odd">
+<td>The address does not open</td>
+<td>Wait ten seconds and load the page again</td>
+</tr>
+<tr class="even">
+<td>Something else</td>
+<td>In the Mac app, <strong>Help → Show Logs</strong> opens the folder with VCP's logs</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="10-upgrade-to-the-professional-edition">10. Upgrade to the Professional edition</h2>
+<p>Professional is the same VCP with everything unlocked. <strong>You do not download or install anything.</strong> You enter a license key, and the VCP you have becomes the Professional edition.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Lite</th>
+<th>Professional</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Applications</td>
+<td>One part: a web application</td>
+<td>A frontend, an API and a database, deployed as one</td>
+</tr>
+<tr class="even">
+<td>Stack Builder: draw the application</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Environments: development, test, production</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>DevOps, templates, business rules</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="get-a-key">Get a key</h3>
+<p>Write to <strong><a href="mailto:licensing@imagery.biz">licensing@imagery.biz</a></strong>. Give the name of your organization, and how many people will use VCP. You get a license key back. It begins with <code>VCP-PRO-</code>.</p>
+<h3 id="enter-the-key">Enter the key</h3>
+<p><strong>Step 1.</strong> Click the person at the top right, then <strong>Upgrade VCP</strong>.</p>
+<p><img class="shot" loading="lazy" src="images/guide/user-menu.webp" alt="The menu of the person, with Upgrade VCP marked" /></p>
+<p><strong>Step 2.</strong> Copy the whole key from the mail. Click in the field <strong>License key</strong> and paste it. Then click <strong>Upgrade</strong>.</p>
+<p><img class="shot" loading="lazy" src="images/guide/license.webp" alt="The license page, with the field and the button marked" /></p>
+<p><strong>Step 3.</strong> Wait a few seconds. The menu grows by itself, and the name above it changes from <strong>VCP Lite</strong> to <strong>Visual Control Plane</strong>. You are now using the Professional edition.</p>
+<p><img class="shot" loading="lazy" src="images/guide/professional.webp" alt="The Professional edition, with My Apps (Lite) marked" /></p>
+<p>VCP remembers the key. You enter it once.</p>
+<h3 id="your-lite-applications-are-still-there">Your Lite applications are still there</h3>
+<p>They keep running, and nothing was changed. Click <strong>My Apps (Lite)</strong> to open, stop, start or delete them.</p>
+<h3 id="see-or-renew-your-license">See or renew your license</h3>
+<p>Click <strong>Settings</strong>, then <strong>License</strong>. You see who the license is for, and until when it is valid. When you get a new key, paste it here and click <strong>Apply</strong>.</p>
+<p><img class="shot" loading="lazy" src="images/guide/license-professional.webp" alt="The license page of the Professional edition" /></p>
+<p>When a license runs out, VCP opens as the Lite edition again. Nothing is deleted: with a new key, everything you made with Professional is back.</p>
+<h3 id="if-the-key-is-not-accepted">If the key is not accepted</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>VCP says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>This is not a valid license key</strong></td>
+<td>Copy the key again, from <code>VCP-</code> to the last character</td>
+</tr>
+<tr class="even">
+<td><strong>This license expired on …</strong></td>
+<td>Ask for a new key</td>
+</tr>
+<tr class="odd">
+<td><strong>Ask an administrator of VCP …</strong></td>
+<td>Sign in as an administrator</td>
+</tr>
+<tr class="even">
+<td><strong>ApiLogicServer … does not answer</strong></td>
+<td>Only on a server: start ApiLogicServer, then click <strong>Open Professional</strong>. The Mac app has it inside</td>
+</tr>
+<tr class="odd">
+<td><strong>This license is set outside VCP …</strong></td>
+<td>Only on a server: whoever runs it changes the key there</td>
+</tr>
+<tr class="even">
+<td><strong>The key is valid, but VCP cannot write to …</strong></td>
+<td>Only on a server: whoever runs it lets VCP write to that folder</td>
+</tr>
+</tbody>
+</table></div>
+</div></main>
+<footer><div class="container">
+  <p>&copy; 2026 <a href="../">Imagery Business Systems, LLC</a>. The pictures show VCP with sample data.</p>
+  <p class="mb-0">ApiLogicServer and LogicBank are open-source projects of their own authors. Docker, Kubernetes, PostgreSQL, FutureBasic and Mac are names of their owners. The Imagery name and logos are not licensed for reuse.</p>
+</div></footer>
+</body>
+</html>
