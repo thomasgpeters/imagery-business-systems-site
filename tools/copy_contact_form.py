@@ -10,7 +10,8 @@ HERE = pathlib.Path(__file__).resolve().parent.parent
 SITES = {   # where each site keeps the two files
     "imagery-logicbank-site": ("js/contact.js", "css/contact.css"),
     "imagery-mydocuments-site": ("js/contact.js", "css/contact.css"),
-    "imagery-service-center-site": ("assets/contact/contact.js", "assets/contact/contact.css"),
+    "imagery-vcp-site": ("js/contact.js", "css/contact.css"),
+    "imagery-business-systems": ("marketing/site/shared/assets/contact/contact.js", "marketing/site/shared/assets/contact/contact.css"),   # builds the Fleet, BuildForce and Service Center sites
     "api_logic_client": ("docs/contact_form/contact.js", "docs/contact_form/contact.css"),   # builds imagery-fb-site
 }
 
