@@ -48,6 +48,12 @@
   color-scheme: light;
 }
 
+/* The contact form (contact/contact.css holds no colours of its own) */
+:root {
+  --form-back: var(--im-surface); --form-field: var(--im-bg); --form-text: var(--im-ink); --form-soft: var(--im-muted); --form-line: var(--im-line); --form-edge: var(--im-muted);
+  --form-accent: var(--im-accent); --form-on-accent: var(--im-accent-ink); --form-shadow: var(--im-shadow); --form-backdrop: rgba(5, 12, 25, 0.6); --form-wrong: light-dark(#B42318, #FFA39B);
+}
+
 body { background: var(--im-bg); color: var(--im-ink); font: 400 17px/1.65 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
 h1, h2, h3, h4, .display-5 { font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; letter-spacing: -0.01em; text-wrap: balance; }
 h2 { font-weight: 700; }
