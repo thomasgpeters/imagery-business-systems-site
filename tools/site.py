@@ -4,12 +4,13 @@
 
     python3 tools/site.py bring-in fleet           builds it from the private source cloned beside this one, as it is there now, and puts it here
     python3 tools/site.py bring-in                 every product that is built elsewhere: fleet, service-center, buildforce, overview, futurebasic
+    python3 tools/site.py bring-in futurebasic --source DIR    from the clone in DIR (Api_Logic_Client, tools/publish_site.sh does this)
     python3 tools/site.py finish                   after any change here: sitemap.xml, robots.txt, 404.html, the forwarding pages (README.md, "The old addresses") and the marks on css and js
     python3 tools/site.py address https://NEW/     the site has moved: change its address everywhere, then finish
 
 A folder brought in is replaced whole: change its source, not the copy here (README.md, "Where to change what").
 """
-import hashlib, html, json, os, pathlib, re, shutil, subprocess, sys, tempfile
+import hashlib, html, json, os, pathlib, re, shutil, subprocess, sys, tempfile, zipfile
 from urllib.parse import quote
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
@@ -62,8 +63,13 @@ def rewritten(text, folder, depth):
     return text
 
 
+SOURCE = None   # --source
+
+
 def source(name):
     """The clone, beside this one, that a product's pages are built from. The letters' case differs from one computer to another."""
+    if SOURCE:
+        return SOURCE
     for b in BESIDE:
         for f in sorted(b.iterdir()):
             if f.name.lower() == name and (f / ".git").exists():
@@ -93,6 +99,11 @@ def built(name, new):
     return f"{repo.name} {git('rev-parse', '--short', 'HEAD')} ({git('rev-parse', '--abbrev-ref', 'HEAD')}{', with changes not committed' if git('status', '--porcelain') else ''})"
 
 
+def packed(path):
+    with zipfile.ZipFile(path) as z:
+        return sorted((i.filename, i.CRC, i.file_size) for i in z.infolist())
+
+
 def bring_in(names):
     for name in names:
         with tempfile.TemporaryDirectory() as t:
@@ -110,6 +121,10 @@ def bring_in(names):
                 sys.exit(f"{name}: no index.html in {what}; nothing changed")
             shutil.rmtree(HERE / name, ignore_errors=True)
             shutil.copytree(new, HERE / name)
+            for z in new.rglob("*.zip"):   # packed again with the same files in it: keep the one that is here, so nothing changes for nothing
+                old = HERE / "downloads" / name / z.name
+                if old.is_file() and packed(old) == packed(z):
+                    shutil.copy2(old, next((HERE / name).rglob(z.name)))
             shutil.rmtree(HERE / "downloads" / name, ignore_errors=True)
         print(f"{name}: from {what}")
 
@@ -233,6 +248,12 @@ def move(new):
 
 a = sys.argv[1:]
 if a[:1] == ["bring-in"]:
+    if "--source" in a:
+        i = a.index("--source")
+        SOURCE = pathlib.Path(a[i + 1]).expanduser().resolve() if len(a) == 4 and i == 2 else None
+        if not SOURCE or not (SOURCE / ".git").exists():
+            sys.exit("--source takes one product and the folder of the repository it is built from")
+        del a[i:]
     names = a[1:] or BUILT_ELSEWHERE
     if set(names) - set(BUILT_ELSEWHERE):
         sys.exit("built elsewhere: " + ", ".join(BUILT_ELSEWHERE) + ". Everything else is changed here.")
