@@ -9,7 +9,7 @@
 
 A folder brought in is replaced whole: change its source, not the copy here (README.md, "Where to change what").
 """
-import hashlib, html, json, os, pathlib, re, shutil, subprocess, sys, tempfile
+import hashlib, html, json, os, pathlib, re, shutil, subprocess, sys, tempfile, zipfile
 from urllib.parse import quote
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
@@ -93,6 +93,11 @@ def built(name, new):
     return f"{repo.name} {git('rev-parse', '--short', 'HEAD')} ({git('rev-parse', '--abbrev-ref', 'HEAD')}{', with changes not committed' if git('status', '--porcelain') else ''})"
 
 
+def packed(path):
+    with zipfile.ZipFile(path) as z:
+        return sorted((i.filename, i.CRC, i.file_size) for i in z.infolist())
+
+
 def bring_in(names):
     for name in names:
         with tempfile.TemporaryDirectory() as t:
@@ -110,6 +115,10 @@ def bring_in(names):
                 sys.exit(f"{name}: no index.html in {what}; nothing changed")
             shutil.rmtree(HERE / name, ignore_errors=True)
             shutil.copytree(new, HERE / name)
+            for z in new.rglob("*.zip"):   # packed again with the same files in it: keep the one that is here, so nothing changes for nothing
+                old = HERE / "downloads" / name / z.name
+                if old.is_file() and packed(old) == packed(z):
+                    shutil.copy2(old, next((HERE / name).rglob(z.name)))
             shutil.rmtree(HERE / "downloads" / name, ignore_errors=True)
         print(f"{name}: from {what}")
 

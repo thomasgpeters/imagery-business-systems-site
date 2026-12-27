@@ -22,7 +22,7 @@ It points the links into this site and uses this site's contact form:
 python3 tools/site.py bring-in fleet
 ```
 
-Look at `git diff` before you commit: a rebuilt zip can differ although nothing in it changed, and then needs no commit.
+For the FutureBasic pages there is one command on the Mac that does it all and publishes: `tools/publish_site.sh` in `Api_Logic_Client`.
 
 ## Files to download
 
@@ -36,8 +36,8 @@ GitHub refuses a file of 100 MB or more in a repository. Such a DMG (Studio) is 
 
 Until 2026-12 each product had a site of its own at `thomasgpeters.github.io/imagery-<product>-site/`, and those addresses are in posts and PDFs.
 The folders here with those names (`imagery-fb-site/` and so on) only forward to the new pages; `404.html` forwards the files. `tools/site.py finish`
-writes them, so don't edit them. They work once this repository is named `thomasgpeters.github.io`, which makes GitHub send every address under
-`thomasgpeters.github.io` here, and once the product's old repository is gone: until then GitHub shows the old site at that address.
+writes them, so don't edit them. It works because this repository is named `thomasgpeters.github.io`, which makes GitHub send every address there to
+this site. Keep that name, and don't make a repository named like one of those folders.
 
 ## Add a press release
 
