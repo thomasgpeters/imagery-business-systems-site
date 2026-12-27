@@ -2,12 +2,12 @@
 # Copyright (c) 2026 Imagery Business Systems, LLC.
 """Put a signed Studio DMG on the page: copies it into downloads/ and writes its button, size and SHA-256 into index.html.
     python3 tools/set_download.py ~/path/Imagery-LogicBank-Studio-0.10.0.dmg --version 0.10.0 --mac "Apple Silicon"
-A DMG of 100 MB or more cannot be in the repository: the button then leads to the GitHub release v<version>, where the file is uploaded by hand first.
+A DMG of 100 MB or more cannot be in the repository: the button then leads to the GitHub release studio-v<version>, where the file is uploaded by hand first.
 """
 import argparse, hashlib, html, pathlib, re, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RELEASES = "https://github.com/thomasgpeters/imagery-logicbank-site/releases/download"
+RELEASES = "https://github.com/thomasgpeters/imagery-business-systems-site/releases/download"
 LIMIT = 100 * 1024 * 1024      # GitHub refuses a larger file
 
 
@@ -36,13 +36,13 @@ def main():
         shutil.copyfile(dmg, target)
     digest = hashlib.sha256(dmg.read_bytes()).hexdigest()
     version = html.escape(a.version)
-    where = f"{RELEASES}/v{version}/{dmg.name}" if in_release else f"downloads/{dmg.name}"
+    where = f"{RELEASES}/studio-v{version}/{dmg.name}" if in_release else f"downloads/{dmg.name}"
     new = (f'    <p><a class="btn-main" href="{where}">Download Studio {version} (DMG, {max(1, round(size / 1e6))} MB)</a></p>\n'
            f'    <p class="soft">For {a.mac} Macs. SHA-256: <code>{digest}</code></p>')
     page.write_text(block.sub(lambda m: m.group(1) + new + m.group(2), text), encoding="utf-8")
     print(f"index.html now offers {where}\nSHA-256 {digest}")
     if in_release:
-        print(f"Before this page goes live, make the release: tag v{a.version}, with {dmg.name} attached, at\n{RELEASES.rsplit('/', 1)[0]}/new?tag=v{a.version}")
+        print(f"Before this page goes live, make the release: tag studio-v{a.version}, with {dmg.name} attached, at\n{RELEASES.rsplit('/', 1)[0]}/new?tag=studio-v{a.version}")
 
 
 if __name__ == "__main__":

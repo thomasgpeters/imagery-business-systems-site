@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Imagery Business Systems, LLC.
-// The form of the Imagery sites: "Get in touch", and the question before a download. The same file in every site; the master copy
+// The form of the Imagery sites: "Get in touch", and the question before a download. The master copy
 // is in imagery-business-systems-site (tools/copy_contact_form.py). What it sends is emailed to us (License Server, docs/WEBSITE_FORMS.md).
 //   <script src="js/contact.js" data-product="LogicBank Studio" defer></script>
 //   <button data-contact>            opens the form; data-contact="Imagery ECM" chooses another product, data-message="..." fills the comment
@@ -7,7 +7,7 @@
 (function () {
   var tag = document.currentScript, server = tag.dataset.server || "https://license.imagery-business-systems.com/contact";
   var products = ["Fleet Dispatcher", "Imagery Service Center", "BuildForce", "App Builder for FutureBasic", "LogicBank Studio",
-                  "MyDocuments", "Imagery ECM", "Visual Control Plane", "API-in-a-Box", "FileMaker solutions", "Data transformation"];
+                  "MyDocuments", "Imagery ECM", "Imagery BPM", "Imagery MCP", "Visual Control Plane", "API-in-a-Box", "FileMaker solutions", "Data transformation"];
   var box, form, file = "", sent = false;
 
   function el(name, props, children) {

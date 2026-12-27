@@ -10,20 +10,29 @@ License Server, which emails it to us (its `docs/WEBSITE_FORMS.md`); nothing is 
 
 | Page | Change it in |
 |---|---|
-| `index.html`, `api-in-a-box/`, `filemaker/`, `data-transformation/`, `press/` | here |
-| `logicbank-studio/`, `mydocuments/`, `vcp/` | `imagery-logicbank-site`, `imagery-mydocuments-site`, `imagery-vcp-site`, then bring in |
-| `fleet/`, `service-center/`, `buildforce/`, `overview/` | the private source, `marketing/site`, then the product's own site, then bring in |
-| `futurebasic/` | `Api_Logic_Client`, `tools/make_site.py`, then `imagery-fb-site`, then bring in |
+| `index.html`, `ecm/`, `bpm/`, `api-in-a-box/`, `filemaker/`, `data-transformation/`, `press/` | here |
+| `logicbank-studio/`, `mydocuments/`, `vcp/` | here |
+| `fleet/`, `service-center/`, `buildforce/`, `overview/` | the private source, `marketing/site`, then bring in |
+| `futurebasic/` | `Api_Logic_Client`, `tools/make_site.py`, then bring in |
 
-While the products still have sites of their own, their folders here are copies. After a product's site has changed on `main`, with its repository
-cloned beside this one:
+Bring in builds the pages from the private repository cloned beside this one, as it is there at that moment, and replaces the folder here.
+It points the links into this site and uses this site's contact form:
 
 ```bash
 python3 tools/site.py bring-in fleet
 ```
 
-Without a name it brings in all of them. It replaces the folder, points the links into this site and uses this site's contact form.
-When the old sites have become forwarding pages, Studio, MyDocuments and VCP are changed here.
+Look at `git diff` before you commit: a rebuilt zip can differ although nothing in it changed, and then needs no commit.
+
+## The old addresses
+
+Until 2026-12 each product had a site of its own at `thomasgpeters.github.io/imagery-<product>-site/`, and those addresses are in posts and PDFs.
+This writes a small site of forwarding pages for a repository named `thomasgpeters.github.io`. GitHub shows its pages for a product as
+soon as that product's own repository is gone:
+
+```bash
+python3 tools/site.py old-addresses ../thomasgpeters.github.io
+```
 
 ## Add a press release
 
@@ -36,9 +45,9 @@ Open `press/index.html` and copy the block in the comment. It says what to fill 
 | `css/themes.css` | colours only: Base (follows the computer), Light, Dark, Colorful |
 | `css/site.css` | layout and type of the pages made here; no colours. `.photo` is the picture that stays behind while the page scrolls over it |
 | `js/theme.js` | the theme menu; remembers the choice in the browser |
-| `js/contact.js`, `css/contact.css` | the contact form of every page. A new product goes in the list at the top of `contact.js`. `tools/copy_contact_form.py` copies it to the old sites |
+| `js/contact.js`, `css/contact.css` | the contact form of every page. A new product goes in the list at the top of `contact.js`. `tools/copy_contact_form.py` copies it to the private sources |
 | `CNAME` | the domain, for GitHub Pages; keep it |
-| `tools/site.py` | brings products in; writes `sitemap.xml`, `robots.txt`, `404.html`'s address and the pages that forward old addresses; changes the site's address |
+| `tools/site.py` | brings pages in; writes the forwarding pages for the old addresses,  `sitemap.xml`, `robots.txt`, `404.html`'s address and the pages that forward old addresses; changes the site's address |
 | `images/`, `fonts/`, `vendor/bootstrap/` | pictures with sample data, Overpass (OFL), Bootstrap 5.3.3 (MIT) |
 
 After any change to a page, a style or a script here: `python3 tools/site.py finish`. It also marks the css and js links (`site.css?v=…`), so visitors see
