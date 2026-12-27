@@ -10,7 +10,9 @@
 <!-- old addresses (tools/site.py) --><script>
 (function () {
   var places = {"imagery-fleet-site": "fleet/", "imagery-service-center-site": "service-center/", "imagery-buildforce-site": "buildforce/", "imagery-fb-site": "futurebasic/", "imagery-logicbank-site": "logicbank-studio/", "imagery-mydocuments-site": "mydocuments/", "imagery-vcp-site": "vcp/", "imagery-overview-site": "overview/", "imagery-business-systems-site": ""}, path = location.pathname.slice(1).split("/"), to = places[path[0]];
-  if (to !== undefined) location.replace("https://imagery-business-systems.com/" + to + path.slice(1).join("/") + location.search + location.hash);
+  var page = (to === undefined ? path.join("/") : to + path.slice(1).join("/")), files = {"futurebasic/downloads/": "downloads/futurebasic/", "futurebasic/briefs/": "downloads/futurebasic/", "logicbank-studio/downloads/": "downloads/logicbank-studio/", "mydocuments/downloads/": "downloads/mydocuments/", "buildforce/assets/img/": "downloads/buildforce/"};
+  for (var was in files) if (page.indexOf(was) === 0 && /\.(dmg|zip|pdf|pkg)$/i.test(page)) { page = files[was] + page.split("/").pop(); to = ""; break; }
+  if (to !== undefined) location.replace("https://imagery-business-systems.com/" + page + location.search + location.hash);
 })();
 </script><!-- /old addresses -->
 </head>

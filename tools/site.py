@@ -9,7 +9,7 @@
 
 A folder brought in is replaced whole: change its source, not the copy here (README.md, "Where to change what").
 """
-import hashlib, html, json, pathlib, re, shutil, subprocess, sys, tempfile
+import hashlib, html, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 from urllib.parse import quote
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
@@ -24,6 +24,11 @@ PRODUCTS = {   # folder here: the name its own site had, still in the links of t
 }
 PRIVATE = ["fleet", "service-center", "buildforce", "overview"]   # imagery-business-systems, marketing/site/build.py
 BUILT_ELSEWHERE = PRIVATE + ["futurebasic"]                       # and api_logic_client, tools/make_site.py
+FILES = (".dmg", ".zip", ".pdf", ".pkg")   # what visitors download: all in downloads/<product>/, however the product's own source arranges it
+FILE_PLACES = {   # where they were until 2026-12-27; 404.html forwards these
+    "futurebasic/downloads/": "downloads/futurebasic/", "futurebasic/briefs/": "downloads/futurebasic/", "logicbank-studio/downloads/": "downloads/logicbank-studio/",
+    "mydocuments/downloads/": "downloads/mydocuments/", "buildforce/assets/img/": "downloads/buildforce/",
+}
 FORWARDS = {   # pages of the website before this one, and names people may type: where they lead
     "visual-control-plane": "vcp/", "apilogicserver": "api-in-a-box/", "hybrid-data-storage": "api-in-a-box/", "catalogue": "api-in-a-box/",
     "tower-enclosures": "api-in-a-box/", "desktop-enclosures": "api-in-a-box/", "transformation": "data-transformation/",
@@ -71,6 +76,12 @@ def built(name, new):
     if name == "futurebasic":
         repo = source("api_logic_client")
         shutil.copytree(HERE / name, new)   # the videos and the signed DMGs live only on the site: the build keeps the ones it finds
+        (new / "downloads").mkdir(exist_ok=True)
+        for f in (HERE / "downloads" / name).glob("*.dmg"):
+            shutil.copy2(f, new / "downloads" / f.name)
+        (new / "briefs").mkdir(exist_ok=True)   # the build keeps what is here too: a brief that no page links to
+        for f in (HERE / "downloads" / name).glob("FutureBasic-for-*.pdf"):
+            shutil.copy2(f, new / "briefs" / f.name)
         subprocess.run([sys.executable, repo / "tools" / "make_site.py", new], check=True, stdout=subprocess.DEVNULL)
     else:
         repo = source("imagery-business-systems")
@@ -99,7 +110,35 @@ def bring_in(names):
                 sys.exit(f"{name}: no index.html in {what}; nothing changed")
             shutil.rmtree(HERE / name, ignore_errors=True)
             shutil.copytree(new, HERE / name)
+            shutil.rmtree(HERE / "downloads" / name, ignore_errors=True)
         print(f"{name}: from {what}")
+
+
+def collect():
+    """Moves the files visitors download out of the product folders into downloads/<product>/, and points the pages there."""
+    for name in PRODUCTS:
+        moved = {}
+        for f in sorted((HERE / name).rglob("*")):
+            if f.suffix.lower() in FILES:
+                to = HERE / "downloads" / name / f.name
+                if to in moved.values():
+                    sys.exit(f"{name}: two files are named {f.name}")
+                to.parent.mkdir(parents=True, exist_ok=True)
+                f.replace(to)
+                moved[f] = to
+        for f in {x.parent for x in moved}:
+            if not any(f.iterdir()):
+                f.rmdir()
+        for page in (HERE / name).rglob("*.html") if moved else ():
+            def link(m):
+                to = moved.get(pathlib.Path(os.path.normpath(page.parent / m[2])))
+                return f'{m[1]}{pathlib.Path(os.path.relpath(to, page.parent)).as_posix()}"' if to else m[0]
+            s = page.read_text(encoding="utf-8")
+            new = re.sub(r'((?:href|src)=")([^":?#]+)"', link, s)
+            if new != s:
+                page.write_text(new, encoding="utf-8")
+        if moved:
+            print(f"{name}: {len(moved)} files to downloads/{name}/")
 
 
 def forwarding(to, canonical):
@@ -137,7 +176,9 @@ def old_addresses():
     script = f"""<!-- old addresses (tools/site.py) --><script>
 (function () {{
   var places = {places}, path = location.pathname.slice({len(re.sub(r"^https?://[^/]+/", "", home)) + 1}).split("/"), to = places[path[0]];
-  if (to !== undefined) location.replace("{home}" + to + path.slice(1).join("/") + location.search + location.hash);
+  var page = (to === undefined ? path.join("/") : to + path.slice(1).join("/")), files = {json.dumps(FILE_PLACES)};
+  for (var was in files) if (page.indexOf(was) === 0 && /\\.({"|".join(x[1:] for x in FILES)})$/i.test(page)) {{ page = files[was] + page.split("/").pop(); to = ""; break; }}
+  if (to !== undefined) location.replace("{home}" + page + location.search + location.hash);
 }})();
 </script><!-- /old addresses -->
 """
@@ -156,6 +197,7 @@ def stamp():
 
 
 def finish():
+    collect()
     stamp()
     home, path = address(), re.sub(r"^https?://[^/]+", "", address())
     for old, to in FORWARDS.items():

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Imagery Business Systems, LLC.
-"""Put a signed Studio DMG on the page: copies it into downloads/ and writes its button, size and SHA-256 into index.html.
+"""Put a signed Studio DMG on the page: copies it into the site's downloads/logicbank-studio/ and writes its button, size and SHA-256 into index.html.
     python3 tools/set_download.py ~/path/Imagery-LogicBank-Studio-0.10.0.dmg --version 0.10.0 --mac "Apple Silicon"
 A DMG of 100 MB or more cannot be in the repository: the button then leads to the GitHub release studio-v<version>, where the file is uploaded by hand first.
 """
 import argparse, hashlib, html, pathlib, re, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RELEASES = "https://github.com/thomasgpeters/thomasgpeters.github.io/releases/download"
+RELEASES = "https://github.com/thomasgpeters/imagery-business-systems-site/releases/download"
 LIMIT = 100 * 1024 * 1024      # GitHub refuses a larger file
 
 
@@ -29,14 +29,15 @@ def main():
     block = re.compile(r"(<!-- download:start.*?-->\n).*?(\n *<!-- download:end -->)", re.S)
     if len(block.findall(text)) != 1:
         sys.exit("index.html: the download:start and download:end marks were not found once")
-    target = ROOT / "downloads" / dmg.name
+    target = ROOT.parent / "downloads" / ROOT.name / dmg.name
     if in_release and target.resolve() == dmg:
         sys.exit("move the DMG out of this repository first: GitHub refuses a push with a file of 100 MB or more")
     if not in_release and target.resolve() != dmg:
+        target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(dmg, target)
     digest = hashlib.sha256(dmg.read_bytes()).hexdigest()
     version = html.escape(a.version)
-    where = f"{RELEASES}/studio-v{version}/{dmg.name}" if in_release else f"downloads/{dmg.name}"
+    where = f"{RELEASES}/studio-v{version}/{dmg.name}" if in_release else f"../downloads/{ROOT.name}/{dmg.name}"
     new = (f'    <p><a class="btn-main" href="{where}">Download Studio {version} (DMG, {max(1, round(size / 1e6))} MB)</a></p>\n'
            f'    <p class="soft">For {a.mac} Macs. SHA-256: <code>{digest}</code></p>')
     page.write_text(block.sub(lambda m: m.group(1) + new + m.group(2), text), encoding="utf-8")

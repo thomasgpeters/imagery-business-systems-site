@@ -24,6 +24,14 @@ python3 tools/site.py bring-in fleet
 
 Look at `git diff` before you commit: a rebuilt zip can differ although nothing in it changed, and then needs no commit.
 
+## Files to download
+
+Every DMG, zip and PDF is in `downloads/<product>/`. `tools/site.py finish` moves them there from a product's folder and points the pages to them.
+Don't put an `index.html` in `downloads/`: without one GitHub Pages answers "not found" for the folder, and only the exact address of a file works.
+That hides the list on the website, not in this public repository, so put nothing here that isn't for everyone.
+
+GitHub refuses a file of 100 MB or more in a repository. Such a DMG (Studio) is attached to a release of this repository instead, and the page's button leads there.
+
 ## The old addresses
 
 Until 2026-12 each product had a site of its own at `thomasgpeters.github.io/imagery-<product>-site/`, and those addresses are in posts and PDFs.
