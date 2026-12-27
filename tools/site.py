@@ -4,13 +4,12 @@
 
     python3 tools/site.py bring-in fleet           builds it from the private source cloned beside this one, as it is there now, and puts it here
     python3 tools/site.py bring-in                 every product that is built elsewhere: fleet, service-center, buildforce, overview, futurebasic
-    python3 tools/site.py old-addresses FOLDER     the pages that forward the products' old addresses here (README.md, "The old addresses")
-    python3 tools/site.py finish                   after any change here: sitemap.xml, robots.txt, 404.html, the forwarding pages and the marks on css and js
+    python3 tools/site.py finish                   after any change here: sitemap.xml, robots.txt, 404.html, the forwarding pages (README.md, "The old addresses") and the marks on css and js
     python3 tools/site.py address https://NEW/     the site has moved: change its address everywhere, then finish
 
 A folder brought in is replaced whole: change its source, not the copy here (README.md, "Where to change what").
 """
-import hashlib, html, json, pathlib, re, shutil, subprocess, sys, tempfile
+import hashlib, html, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 from urllib.parse import quote
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
@@ -25,6 +24,11 @@ PRODUCTS = {   # folder here: the name its own site had, still in the links of t
 }
 PRIVATE = ["fleet", "service-center", "buildforce", "overview"]   # imagery-business-systems, marketing/site/build.py
 BUILT_ELSEWHERE = PRIVATE + ["futurebasic"]                       # and api_logic_client, tools/make_site.py
+FILES = (".dmg", ".zip", ".pdf", ".pkg")   # what visitors download: all in downloads/<product>/, however the product's own source arranges it
+FILE_PLACES = {   # where they were until 2026-12-27; 404.html forwards these
+    "futurebasic/downloads/": "downloads/futurebasic/", "futurebasic/briefs/": "downloads/futurebasic/", "logicbank-studio/downloads/": "downloads/logicbank-studio/",
+    "mydocuments/downloads/": "downloads/mydocuments/", "buildforce/assets/img/": "downloads/buildforce/",
+}
 FORWARDS = {   # pages of the website before this one, and names people may type: where they lead
     "visual-control-plane": "vcp/", "apilogicserver": "api-in-a-box/", "hybrid-data-storage": "api-in-a-box/", "catalogue": "api-in-a-box/",
     "tower-enclosures": "api-in-a-box/", "desktop-enclosures": "api-in-a-box/", "transformation": "data-transformation/",
@@ -72,6 +76,12 @@ def built(name, new):
     if name == "futurebasic":
         repo = source("api_logic_client")
         shutil.copytree(HERE / name, new)   # the videos and the signed DMGs live only on the site: the build keeps the ones it finds
+        (new / "downloads").mkdir(exist_ok=True)
+        for f in (HERE / "downloads" / name).glob("*.dmg"):
+            shutil.copy2(f, new / "downloads" / f.name)
+        (new / "briefs").mkdir(exist_ok=True)   # the build keeps what is here too: a brief that no page links to
+        for f in (HERE / "downloads" / name).glob("FutureBasic-for-*.pdf"):
+            shutil.copy2(f, new / "briefs" / f.name)
         subprocess.run([sys.executable, repo / "tools" / "make_site.py", new], check=True, stdout=subprocess.DEVNULL)
     else:
         repo = source("imagery-business-systems")
@@ -100,50 +110,81 @@ def bring_in(names):
                 sys.exit(f"{name}: no index.html in {what}; nothing changed")
             shutil.rmtree(HERE / name, ignore_errors=True)
             shutil.copytree(new, HERE / name)
+            shutil.rmtree(HERE / "downloads" / name, ignore_errors=True)
         print(f"{name}: from {what}")
 
 
-def forwarding(to, title="This page has moved: Imagery Business Systems"):
+def collect():
+    """Moves the files visitors download out of the product folders into downloads/<product>/, and points the pages there."""
+    for name in PRODUCTS:
+        moved = {}
+        for f in sorted((HERE / name).rglob("*")):
+            if f.suffix.lower() in FILES:
+                to = HERE / "downloads" / name / f.name
+                if to in moved.values():
+                    sys.exit(f"{name}: two files are named {f.name}")
+                to.parent.mkdir(parents=True, exist_ok=True)
+                f.replace(to)
+                moved[f] = to
+        for f in {x.parent for x in moved}:
+            if not any(f.iterdir()):
+                f.rmdir()
+        for page in (HERE / name).rglob("*.html") if moved else ():
+            def link(m):
+                to = moved.get(pathlib.Path(os.path.normpath(page.parent / m[2])))
+                return f'{m[1]}{pathlib.Path(os.path.relpath(to, page.parent)).as_posix()}"' if to else m[0]
+            s = page.read_text(encoding="utf-8")
+            new = re.sub(r'((?:href|src)=")([^":?#]+)"', link, s)
+            if new != s:
+                page.write_text(new, encoding="utf-8")
+        if moved:
+            print(f"{name}: {len(moved)} files to downloads/{name}/")
+
+
+def forwarding(to, canonical):
+    keep = "" if "#" in to else f"<script>location.replace({json.dumps(to)} + location.search + location.hash)</script>\n"   # .../#sample stays #sample
     to = html.escape(to)
     return f"""<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<link rel="canonical" href="{to}">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>This page has moved: Imagery Business Systems</title>
+<link rel="canonical" href="{canonical}">
 <meta http-equiv="refresh" content="0; url={to}">
-</head>
+{keep}</head>
 <body><p>This page has moved. <a href="{to}">Go to the new page</a>.</p></body>
 </html>
 """
 
 
-def old_addresses(out):
-    """A site for thomasgpeters.github.io: every page the products had there leads to its page here. 404.html does it for files and anything else."""
-    if out.exists() and any(p.name not in (".git", "README.md") for p in out.iterdir()):
-        sys.exit(f"{out} is not empty")
+def old_addresses():
+    """A folder named like each product's old site, with a page for every page it had. 404.html forwards its files (downloads, pictures)."""
     home, n = address(), 0
     for folder, old in PRODUCTS.items():
+        shutil.rmtree(HERE / old, ignore_errors=True)
         for f in sorted((HERE / folder).rglob("*.html")):
-            rel = f.relative_to(HERE / folder).as_posix()
-            if rel == "404.html":
-                continue
-            page = out / old / rel
+            rel = f.relative_to(HERE / folder)
+            page = HERE / old / rel
             page.parent.mkdir(parents=True, exist_ok=True)
-            page.write_text(forwarding(home + folder + "/" + re.sub(r"(^|/)index\.html$", r"\1", rel)), encoding="utf-8")
+            to = folder + "/" + re.sub(r"(^|/)index\.html$", r"\1", rel.as_posix())
+            page.write_text(forwarding("../" * len(rel.parts) + to, home + to), encoding="utf-8")
             n += 1
-    (out / "index.html").write_text(forwarding(home), encoding="utf-8")
-    places = json.dumps({old: folder + "/" for folder, old in PRODUCTS.items()})
-    script = f"""<script>
+    (HERE / FRONT).mkdir(exist_ok=True)
+    (HERE / FRONT / "index.html").write_text(forwarding("../", home), encoding="utf-8")
+    page = HERE / "404.html"
+    places = json.dumps({old: folder + "/" for folder, old in PRODUCTS.items()} | {FRONT: ""})
+    script = f"""<!-- old addresses (tools/site.py) --><script>
 (function () {{
-  var places = {places}, part = location.pathname.split("/"), to = places[part[1]];
-  location.replace("{home}" + (to === undefined ? "" : to + part.slice(2).join("/")) + location.search + location.hash);
+  var places = {places}, path = location.pathname.slice({len(re.sub(r"^https?://[^/]+/", "", home)) + 1}).split("/"), to = places[path[0]];
+  var page = (to === undefined ? path.join("/") : to + path.slice(1).join("/")), files = {json.dumps(FILE_PLACES)};
+  for (var was in files) if (page.indexOf(was) === 0 && /\\.({"|".join(x[1:] for x in FILES)})$/i.test(page)) {{ page = files[was] + page.split("/").pop(); to = ""; break; }}
+  if (to !== undefined) location.replace("{home}" + page + location.search + location.hash);
 }})();
-</script>
-</head>"""
-    (out / "404.html").write_text(re.sub(r"<meta http-equiv=.*\n", "", forwarding(home)).replace("</head>", script), encoding="utf-8")
-    (out / ".nojekyll").touch()
-    print(f"{n + 1} forwarding pages and 404.html in {out}")
+</script><!-- /old addresses -->
+"""
+    text = re.sub(r"<!-- old addresses .*?<!-- /old addresses -->\n", "", page.read_text(encoding="utf-8"), flags=re.S)
+    page.write_text(text.replace("</head>", script + "</head>"), encoding="utf-8")
+    return n + 1
 
 
 def stamp():
@@ -156,22 +197,13 @@ def stamp():
 
 
 def finish():
+    collect()
     stamp()
     home, path = address(), re.sub(r"^https?://[^/]+", "", address())
     for old, to in FORWARDS.items():
-        target = html.escape("../" + to)
         (HERE / old).mkdir(exist_ok=True)
-        (HERE / old / "index.html").write_text(f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>This page has moved: Imagery Business Systems</title>
-<link rel="canonical" href="{home}{to}">
-<meta http-equiv="refresh" content="0; url={target}">
-</head>
-<body><p>This page has moved. <a href="{target}">Go to the new page</a>.</p></body>
-</html>
-""", encoding="utf-8")
+        (HERE / old / "index.html").write_text(forwarding("../" + to, home + to), encoding="utf-8")
+    moved = old_addresses()
     page = HERE / "404.html"
     page.write_text(re.sub(r'<base href="[^"]*">', f'<base href="{path}">', page.read_text(encoding="utf-8")), encoding="utf-8")
     pages = []
@@ -183,7 +215,7 @@ def finish():
     (HERE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{html.escape(p)}</loc></url>\n" for p in pages) + "</urlset>\n")
     (HERE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {home}sitemap.xml\n")
-    print(f"{len(pages)} pages in sitemap.xml, {len(FORWARDS)} forwarding pages, address {home}")
+    print(f"{len(pages)} pages in sitemap.xml, {len(FORWARDS) + moved} forwarding pages, address {home}")
 
 
 def move(new):
@@ -206,8 +238,6 @@ if a[:1] == ["bring-in"]:
         sys.exit("built elsewhere: " + ", ".join(BUILT_ELSEWHERE) + ". Everything else is changed here.")
     bring_in(names)
     finish()
-elif a[:1] == ["old-addresses"] and len(a) == 2:
-    old_addresses(pathlib.Path(a[1]).expanduser().resolve())
 elif a == ["finish"]:
     finish()
 elif a[:1] == ["address"] and len(a) == 2:

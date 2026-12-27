@@ -7,6 +7,14 @@
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css"><link rel="stylesheet" href="css/themes.css?v=27ba8101"><link rel="stylesheet" href="css/site.css?v=5340bfe1">
 <script src="js/theme.js?v=c7bd0244"></script>
+<!-- old addresses (tools/site.py) --><script>
+(function () {
+  var places = {"imagery-fleet-site": "fleet/", "imagery-service-center-site": "service-center/", "imagery-buildforce-site": "buildforce/", "imagery-fb-site": "futurebasic/", "imagery-logicbank-site": "logicbank-studio/", "imagery-mydocuments-site": "mydocuments/", "imagery-vcp-site": "vcp/", "imagery-overview-site": "overview/", "imagery-business-systems-site": ""}, path = location.pathname.slice(1).split("/"), to = places[path[0]];
+  var page = (to === undefined ? path.join("/") : to + path.slice(1).join("/")), files = {"futurebasic/downloads/": "downloads/futurebasic/", "futurebasic/briefs/": "downloads/futurebasic/", "logicbank-studio/downloads/": "downloads/logicbank-studio/", "mydocuments/downloads/": "downloads/mydocuments/", "buildforce/assets/img/": "downloads/buildforce/"};
+  for (var was in files) if (page.indexOf(was) === 0 && /\.(dmg|zip|pdf|pkg)$/i.test(page)) { page = files[was] + page.split("/").pop(); to = ""; break; }
+  if (to !== undefined) location.replace("https://imagery-business-systems.com/" + page + location.search + location.hash);
+})();
+</script><!-- /old addresses -->
 </head>
 <body><main class="night min-vh-100"><div class="container opening"><h1>No stop at this address.</h1><p class="lead soft">The page you asked for isn't here. <a href="./">Go back to the route map</a>.</p></div></main></body>
 </html>

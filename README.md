@@ -24,15 +24,20 @@ python3 tools/site.py bring-in fleet
 
 Look at `git diff` before you commit: a rebuilt zip can differ although nothing in it changed, and then needs no commit.
 
+## Files to download
+
+Every DMG, zip and PDF is in `downloads/<product>/`. `tools/site.py finish` moves them there from a product's folder and points the pages to them.
+Don't put an `index.html` in `downloads/`: without one GitHub Pages answers "not found" for the folder, and only the exact address of a file works.
+That hides the list on the website, not in this public repository, so put nothing here that isn't for everyone.
+
+GitHub refuses a file of 100 MB or more in a repository. Such a DMG (Studio) is attached to a release of this repository instead, and the page's button leads there.
+
 ## The old addresses
 
 Until 2026-12 each product had a site of its own at `thomasgpeters.github.io/imagery-<product>-site/`, and those addresses are in posts and PDFs.
-This writes a small site of forwarding pages for a repository named `thomasgpeters.github.io`. GitHub shows its pages for a product as
-soon as that product's own repository is gone:
-
-```bash
-python3 tools/site.py old-addresses ../thomasgpeters.github.io
-```
+The folders here with those names (`imagery-fb-site/` and so on) only forward to the new pages; `404.html` forwards the files. `tools/site.py finish`
+writes them, so don't edit them. They work once this repository is named `thomasgpeters.github.io`, which makes GitHub send every address under
+`thomasgpeters.github.io` here, and once the product's old repository is gone: until then GitHub shows the old site at that address.
 
 ## Add a press release
 
@@ -47,7 +52,7 @@ Open `press/index.html` and copy the block in the comment. It says what to fill 
 | `js/theme.js` | the theme menu; remembers the choice in the browser |
 | `js/contact.js`, `css/contact.css` | the contact form of every page. A new product goes in the list at the top of `contact.js`. `tools/copy_contact_form.py` copies it to the private sources |
 | `CNAME` | the domain, for GitHub Pages; keep it |
-| `tools/site.py` | brings pages in; writes the forwarding pages for the old addresses,  `sitemap.xml`, `robots.txt`, `404.html`'s address and the pages that forward old addresses; changes the site's address |
+| `tools/site.py` | brings pages in; writes  `sitemap.xml`, `robots.txt`, `404.html`'s address and the pages that forward old addresses; changes the site's address |
 | `images/`, `fonts/`, `vendor/bootstrap/` | pictures with sample data, Overpass (OFL), Bootstrap 5.3.3 (MIT) |
 
 After any change to a page, a style or a script here: `python3 tools/site.py finish`. It also marks the css and js links (`site.css?v=…`), so visitors see
