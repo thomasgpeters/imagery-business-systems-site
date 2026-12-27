@@ -4,6 +4,7 @@
 
     python3 tools/site.py bring-in fleet           builds it from the private source cloned beside this one, as it is there now, and puts it here
     python3 tools/site.py bring-in                 every product that is built elsewhere: fleet, service-center, buildforce, overview, futurebasic
+    python3 tools/site.py bring-in futurebasic --source DIR    from the clone in DIR (Api_Logic_Client, tools/publish_site.sh does this)
     python3 tools/site.py finish                   after any change here: sitemap.xml, robots.txt, 404.html, the forwarding pages (README.md, "The old addresses") and the marks on css and js
     python3 tools/site.py address https://NEW/     the site has moved: change its address everywhere, then finish
 
@@ -62,8 +63,13 @@ def rewritten(text, folder, depth):
     return text
 
 
+SOURCE = None   # --source
+
+
 def source(name):
     """The clone, beside this one, that a product's pages are built from. The letters' case differs from one computer to another."""
+    if SOURCE:
+        return SOURCE
     for b in BESIDE:
         for f in sorted(b.iterdir()):
             if f.name.lower() == name and (f / ".git").exists():
@@ -242,6 +248,12 @@ def move(new):
 
 a = sys.argv[1:]
 if a[:1] == ["bring-in"]:
+    if "--source" in a:
+        i = a.index("--source")
+        SOURCE = pathlib.Path(a[i + 1]).expanduser().resolve() if len(a) == 4 and i == 2 else None
+        if not SOURCE or not (SOURCE / ".git").exists():
+            sys.exit("--source takes one product and the folder of the repository it is built from")
+        del a[i:]
     names = a[1:] or BUILT_ELSEWHERE
     if set(names) - set(BUILT_ELSEWHERE):
         sys.exit("built elsewhere: " + ", ".join(BUILT_ELSEWHERE) + ". Everything else is changed here.")
