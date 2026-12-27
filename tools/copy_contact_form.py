@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Imagery Business Systems, LLC.
-"""Copy the contact form (js/contact.js, css/contact.css) from here to the other sites, cloned beside this one.
+"""Copy the contact form (js/contact.js, css/contact.css) from here to the private sources, cloned beside this one.
     python3 tools/copy_contact_form.py           copy
     python3 tools/copy_contact_form.py --check   only say which copies differ
 """
 import pathlib, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
-SITES = {   # where each site keeps the two files
-    "imagery-logicbank-site": ("js/contact.js", "css/contact.css"),
-    "imagery-mydocuments-site": ("js/contact.js", "css/contact.css"),
-    "imagery-vcp-site": ("js/contact.js", "css/contact.css"),
-    "imagery-business-systems": ("marketing/site/shared/assets/contact/contact.js", "marketing/site/shared/assets/contact/contact.css"),   # builds the Fleet, BuildForce and Service Center sites
-    "api_logic_client": ("docs/contact_form/contact.js", "docs/contact_form/contact.css"),   # builds imagery-fb-site
+SITES = {   # where each source keeps the two files
+    "imagery-business-systems": ("marketing/site/shared/assets/contact/contact.js", "marketing/site/shared/assets/contact/contact.css"),   # builds the Fleet, BuildForce and Service Center pages
+    "api_logic_client": ("docs/contact_form/contact.js", "docs/contact_form/contact.css"),   # builds the FutureBasic pages
 }
 
 different = False

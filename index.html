@@ -14,11 +14,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
-<link rel="stylesheet" href="css/themes.css?v=7a328c2b">
-<link rel="stylesheet" href="css/site.css?v=3d4c4ee5">
+<link rel="stylesheet" href="css/themes.css?v=27ba8101">
+<link rel="stylesheet" href="css/site.css?v=5340bfe1">
 <link rel="stylesheet" href="css/contact.css?v=1f37e775">
 <script src="js/theme.js?v=c7bd0244"></script>
-<script src="js/contact.js?v=d01bbca0" defer></script>
+<script src="js/contact.js?v=56982830" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -26,7 +26,7 @@
   <header class="container masthead">
     <a href="#top"><img src="images/imagery_logo_white.png" alt="Imagery Business Systems"></a>
     <nav aria-label="Main">
-      <a href="#applications">Applications</a><a href="#tools">Tools</a><a href="#services">Services</a><a href="#rules">How we build</a><a href="overview/">Overview</a>
+      <a href="#applications">Applications</a><a href="#tools">Tools</a><a href="#organization">Organizations</a><a href="#services">Services</a><a href="#rules">How we build</a><a href="overview/">Overview</a>
       <label hidden>Theme <select id="theme"><option value="base">Base</option><option value="light">Light</option><option value="dark">Dark</option><option value="colorful">Colorful</option></select></label>
     </nav>
   </header>
@@ -44,14 +44,15 @@
   <p>Our applications keep the rules of your business in one place, so every screen follows them. Some are ready to use today and others are still being tested, and each page tells you which. The map shows everything we make: pick a stop to see it up close.</p>
 </div></div>
   <div class="container map" id="map">
-    <ul class="legend"><li><i></i>Applications</li><li><i class="t"></i>Tools</li></ul>
+    <ul class="legend"><li><i></i>Applications</li><li><i class="t"></i>Tools</li><li><i class="o"></i>For organizations, not open yet</li></ul>
     <div class="plan">
-      <svg viewBox="0 0 1200 560" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 1200 790" aria-hidden="true" focusable="false">
         <path class="line edge" d="M-900 290H2100"/><path class="line tarmac" d="M-900 290H2100"/><path class="line stripe" d="M-900 290H2100"/>
         <g class="moving"><g><rect class="truck-b" x="-62" y="-13" width="44" height="21" rx="2"/><path class="truck-c" d="M-15 -8h12l8 9v7h-20z"/><circle class="truck-w" cx="-52" cy="9" r="4.5"/><circle class="truck-w" cx="-40" cy="9" r="4.5"/><circle class="truck-w" cx="-4" cy="9" r="4.5"/><animateMotion dur="26s" repeatCount="indefinite" path="M-300 288H1600"/></g></g>
+        <path class="line o unbuilt" d="M600 290V590L530 660H300"/><path class="line o unbuilt" d="M600 590L670 660H900"/>
         <path class="line a" id="lineA" d="M140 150H460L740 430H930"/><path class="line t" id="lineT" d="M140 430H460L740 150H1080"/>
         <g class="moving"><circle class="spark" r="4.5"><animateMotion dur="7s" repeatCount="indefinite" path="M140 150H460L740 430H930"/></circle><circle class="spark" r="4.5"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite" path="M140 430H460L740 150H1080"/></circle></g>
-        <g class="line" stroke-width="7"><circle class="dot a" cx="140" cy="150" r="15"/><circle class="dot a" cx="410" cy="150" r="15"/><circle class="dot a" cx="930" cy="430" r="15"/><circle class="dot t" cx="140" cy="430" r="15"/><circle class="dot t" cx="410" cy="430" r="15"/><circle class="dot t" cx="820" cy="150" r="15"/><circle class="dot t" cx="1080" cy="150" r="15"/></g>
+        <g class="line" stroke-width="7"><circle class="dot a" cx="140" cy="150" r="15"/><circle class="dot a" cx="410" cy="150" r="15"/><circle class="dot a" cx="930" cy="430" r="15"/><circle class="dot t" cx="140" cy="430" r="15"/><circle class="dot t" cx="410" cy="430" r="15"/><circle class="dot t" cx="820" cy="150" r="15"/><circle class="dot t" cx="1080" cy="150" r="15"/><circle class="dot o" cx="300" cy="660" r="15"/><circle class="dot o" cx="900" cy="660" r="15"/></g>
         <rect class="hub" x="516" y="266" width="168" height="48" rx="10"/><text class="hubtext" x="600" y="297">Business rules</text>
       </svg>
       <ul class="stops">
@@ -62,7 +63,9 @@
         <li class="tools" style="--x:140;--y:430"><a href="futurebasic/">App Builder</a><span>A complete Mac app from your database</span></li>
         <li class="tools" style="--x:410;--y:430"><a href="logicbank-studio/">LogicBank Studio</a><span>Rules you can read, test and sign off</span></li>
         <li class="tools up" style="--x:820;--y:150"><a href="mydocuments/">MyDocuments</a><span>Drop a file, say yes, and it is filed</span></li>
-        <li class="tools up last" style="--x:1080;--y:150"><a href="vcp/">Visual Control Plane</a><span>Draw your application, then deploy it</span></li>
+        <li class="tools up" style="--x:1080;--y:150"><a href="vcp/">Visual Control Plane</a><span>Draw your application, then deploy it</span></li>
+        <li class="org" style="--x:300;--y:660"><a href="ecm/">MyDocuments with ECM</a><span>From your own folder to the company’s records</span></li>
+        <li class="org last" style="--x:900;--y:660"><a href="bpm/">BPM with MCP</a><span>Whose turn it is, across your applications</span></li>
       </ul>
     </div>
   </div>
@@ -107,6 +110,18 @@
     <div class="col-lg-6"><article class="stop" id="vcp"><img loading="lazy" src="images/vcp.webp" width="1120" height="630" alt="An application drawn in Visual Control Plane: two frontends, an API and a database"><div><h3>Visual Control Plane</h3>
       <p>Put the database, the API and the frontend of an application on one canvas. It builds them, starts them in the right order and shows you what is running.</p>
       <p class="state"><b>Paid licence.</b> Docker Compose works today; Kubernetes is in progress.</p><p class="go"><a href="vcp/">See Visual Control Plane</a></p></div></article></div>
+  </div>
+</div></section>
+
+<section id="organization" class="org"><div class="container">
+  <div class="linehead"><h2>When the whole organization is involved</h2><p class="soft mb-0">Two lines we’re still building, and each goes its own way. One looks after your documents. The other looks after the work that passes between people and applications.</p></div>
+  <div class="row g-4">
+    <div class="col-lg-6"><article class="stop" id="ecm"><div><h3>Imagery MyDocuments with Imagery ECM</h3>
+      <p>MyDocuments files what lands in a folder on your Mac. When other people need the same file, Imagery ECM keeps it as a company record, with every version and a history of who opened it.</p>
+      <p class="state"><b>Not released yet:</b> the two work together on our own server.</p><p class="go"><a href="ecm/">See how documents move up</a></p></div></article></div>
+    <div class="col-lg-6"><article class="stop" id="bpm"><div><h3>Imagery BPM with Imagery MCP</h3>
+      <p>An order is checked, approved, picked and shipped by different people. BPM keeps track of whose turn it is and by when. MCP is how a step will reach another of your applications.</p>
+      <p class="state"><b>In development:</b> this is where we’re heading, and you can’t buy it yet.</p><p class="go"><a href="bpm/">See where we’re heading</a></p></div></article></div>
   </div>
 </div></section>
 

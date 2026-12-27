@@ -17,7 +17,7 @@ VCP = Path(sys.argv[1]).resolve()
 text = (VCP / "docs/GETTING_STARTED_LITE.md").read_text(encoding="utf-8")
 text = text.split("\n", 1)[1].replace("](images/lite/", "](images/guide/")
 text = re.sub(r"^> \[!\w+\]\n", "", text, flags=re.M)
-text = text.replace("https://thomasgpeters.github.io/imagery-vcp-site/#sample", "index.html#sample")
+text = text.replace("https://imagery-business-systems.com/vcp/#sample", "index.html#sample")
 text = text.replace("<index.html#sample>", "[the sample on this site](index.html#sample)")
 body = subprocess.run(["pandoc", "-f", "gfm", "-t", "html5", "--wrap=none", "--no-highlight"],
                       input=text, capture_output=True, text=True, check=True).stdout
@@ -31,7 +31,7 @@ foot = index[index.index("<footer>"):]
 head = re.sub(r"<title>.*?</title>", "<title>Getting started with VCP Lite</title>", head)
 head = re.sub(r'(<meta name="description" content=").*?"', r'\1Every click, with pictures: open VCP Lite, run the Northwind sample, and upgrade to Professional."', head)
 head = re.sub(r'(<meta property="og:title" content=").*?"', r'\1Getting started with VCP Lite"', head)
-head = head.replace('/imagery-vcp-site/">', '/imagery-vcp-site/lite.html">')
+head = head.replace('/vcp/">', '/vcp/lite.html">')
 head = head.replace('class="brand" href="#main"', 'class="brand" href="index.html"')
 head = re.sub(r'<a href="#(how|today|sample|family|licence)"', r'<a href="index.html#\1"', head)
 
