@@ -7,7 +7,7 @@ A DMG of 100 MB or more cannot be in the repository: the button then leads to th
 import argparse, hashlib, html, pathlib, re, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RELEASES = "https://github.com/thomasgpeters/imagery-business-systems-site/releases/download"
+RELEASES = "https://github.com/thomasgpeters/thomasgpeters.github.io/releases/download"
 LIMIT = 100 * 1024 * 1024      # GitHub refuses a larger file
 
 
