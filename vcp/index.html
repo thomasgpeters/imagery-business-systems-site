@@ -72,9 +72,10 @@
       <ol class="steps mb-0"><li>Fetches your source from Git.</li><li>Builds the frontend images.</li><li>Creates the API from your schema and builds its image.</li><li>Loads the schema, the seed data and your patches into the database.</li><li>Starts everything, and waits for each part to be healthy before starting the next.</li></ol></div></div>
   </div>
   <div class="row g-4 g-lg-5 align-items-center feature">
-    <div class="col-lg-5"><h2>From development to production</h2>
-      <p>Environments stand in a row: development, test, production. Each has its own settings and credentials, and the same stack moves along the row when you promote it.</p></div>
-    <div class="col-lg-7"><img class="shot" loading="lazy" src="images/environments.webp" width="1720" height="420" alt="Three environments in a row, development, test and production, each holding the same stack, with promote links between them"></div>
+    <div class="col-12"><h2>From development to production</h2>
+      <p>Environments stand in a row: development, test, production. Each has its own settings and credentials, and the same stack moves along the row when you promote it.</p>
+      <video class="shot" data-play-once controls muted playsinline preload="metadata" poster="videos/From-development-to-test.jpg" width="1920" height="1080" src="videos/From-development-to-test.mp4" aria-label="A shop is deployed to development, promoted to test, deployed there, and opened"><a href="videos/From-development-to-test.mp4">Watch the video (MP4)</a></video>
+      <p class="soft mt-3 mb-0">Forty seconds, no sound: the shop that comes with VCP goes from development to test. The waiting is sped up.</p></div>
   </div>
 </div></section>
 
@@ -91,7 +92,7 @@
     <div class="col-lg-6"><ol class="log" aria-live="polite" aria-label="What is happening"></ol></div>
   </div>
   <p class="soft mb-0 mt-3">A picture of the steps, in seconds. The real thing takes a few minutes the first time, because it builds the images.</p>
-</div></div><script src="js/deploy-demo.js" defer></script></section>
+</div></div><script src="js/deploy-demo.js" defer></script><script src="js/play-once.js" defer></script></section>
 
 <section id="today" class="boundary"><div class="container">
   <h2>What works today</h2>
