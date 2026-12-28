@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up VCP on your Mac</title>
+<meta name="description" content="From the download to your first running application: what you need, Docker Desktop, VCP, the first sign-in, updates and backups.">
+<meta property="og:title" content="Set up VCP on your Mac">
+<meta property="og:description" content="Draw your application, then deploy it. Database, API and frontend as one stack.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imagery-business-systems.com/vcp/setup.html">
+<meta property="og:image" content="https://imagery-business-systems.com/vcp/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="../css/contact.css">
+<script src="js/theme.js"></script>
+<script src="../js/contact.js" data-product="Visual Control Plane" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="band top">
+  <header class="container masthead">
+    <a class="home" href="../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> <span class="wide">Imagery </span>Home</a>
+    <a class="brand" href="index.html"><img src="images/imagery_mark_white.png" alt="">Imagery Visual Control Plane</a>
+    <nav aria-label="Main">
+      <a href="index.html#how">How it works</a><a href="index.html#today">What works today</a><a href="index.html#sample">Try it</a><a href="index.html#family">Our tools</a><a href="index.html#licence">Licence</a>
+      <label hidden>Theme <select id="theme"><option value="base">Base</option><option value="light">Light</option><option value="dark">Dark</option><option value="colorful">Colorful</option></select></label>
+    </nav>
+  </header>
+</div>
+<main id="main"><div class="container guide">
+<h1>Set up VCP on your Mac</h1>
+<p>This guide takes you from the download to your first running application. The setup takes about 20 minutes, most of it waiting for downloads. You do it once.</p>
+<p>VCP starts as the free Lite edition. If you have a license for the Professional edition, you enter its key in the same app: there is no second download.</p>
+<ol type="1">
+<li><a href="#1-what-you-need">What you need</a></li>
+<li><a href="#2-install-docker-desktop">Install Docker Desktop</a></li>
+<li><a href="#3-install-vcp">Install VCP</a></li>
+<li><a href="#4-sign-in-for-the-first-time">Sign in for the first time</a></li>
+<li><a href="#5-run-your-first-application">Run your first application</a></li>
+<li><a href="#6-unlock-the-professional-edition">Unlock the Professional edition</a></li>
+<li><a href="#7-back-up-update-and-remove">Back up, update and remove</a></li>
+<li><a href="#8-when-something-goes-wrong">When something goes wrong</a></li>
+</ol>
+<hr />
+<h2 id="1-what-you-need">1. What you need</h2>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td><strong>A Mac with an Apple chip</strong></td>
+<td>M1 or later. Click the Apple menu, then <strong>About This Mac</strong>: it says <strong>Chip Apple M…</strong>. VCP does not run on a Mac with an Intel processor</td>
+</tr>
+<tr class="even">
+<td><strong>macOS 15 or later</strong></td>
+<td>The same window shows it</td>
+</tr>
+<tr class="odd">
+<td><strong>Docker Desktop</strong></td>
+<td>VCP uses it to build and run applications. Chapter 2 installs it</td>
+</tr>
+<tr class="even">
+<td><strong>An internet connection</strong></td>
+<td>For the setup, and whenever VCP builds something new</td>
+</tr>
+</tbody>
+</table></div>
+<p>You don't have to install a database, Python or a web server.</p>
+<p>Some things need one more program. You can add it later:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>If you want to</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>deploy an application from GitHub or another Git server</td>
+<td>Git. Open the Terminal and enter <code>git --version</code>: if it is missing, your Mac offers to install it</td>
+</tr>
+<tr class="even">
+<td>try the Kubernetes preview (Professional)</td>
+<td><code>kubectl</code>, and <code>az</code> for Azure</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-install-docker-desktop">2. Install Docker Desktop</h2>
+<p>Docker Desktop is a program of another company. It is free for personal use and for small companies. Larger ones need a subscription from Docker: see <a href="https://www.docker.com/pricing/">Docker's prices</a>. If you have it already, go on with chapter 3.</p>
+<p><strong>Step 1.</strong> Go to <a href="https://www.docker.com/products/docker-desktop/">https://www.docker.com/products/docker-desktop/</a> and download it for a Mac with <strong>Apple silicon</strong>.</p>
+<p><strong>Step 2.</strong> Open the file, and drag <strong>Docker</strong> to <strong>Applications</strong>.</p>
+<p><strong>Step 3.</strong> Open <strong>Docker</strong> from your Applications folder, and accept its terms. You don't need an account with Docker.</p>
+<p><strong>Step 4.</strong> Wait until it says <strong>Engine running</strong> at the bottom left.</p>
+<blockquote>
+<p>Docker Desktop has to be open whenever you deploy an application, and while your applications run.</p>
+</blockquote>
+<h2 id="3-install-vcp">3. Install VCP</h2>
+<p><strong>Step 1.</strong> <a href="https://github.com/thomasgpeters/thomasgpeters.github.io/releases/download/vcp-v1.0.0/VCP-1.0.0.dmg">Download VCP</a>. The file has about 220 MB and goes to your Downloads folder.</p>
+<p><strong>Step 2.</strong> Open <code>VCP-1.0.0.dmg</code>. A window opens with VCP and your Applications folder.</p>
+<p><strong>Step 3.</strong> Drag <strong>VCP</strong> to <strong>Applications</strong>, and wait until it is copied.</p>
+<p><strong>Step 4.</strong> Open <strong>VCP</strong> from your Applications folder. The first time, your Mac says that the app comes from the internet. Click <strong>Open</strong>. Apple has checked the app: a warning that the developer is unknown means that you have another file than ours, so don't open that one.</p>
+<p>You can now eject the window's disk and delete the file you downloaded.</p>
+<h2 id="4-sign-in-for-the-first-time">4. Sign in for the first time</h2>
+<p><strong>Step 1.</strong> Type <code>admin</code> as the username and <code>admin</code> as the password. Click <strong>Sign In</strong>.</p>
+<p><img class="shot" loading="lazy" src="images/guide/sign-in.webp" alt="The sign-in page, with the user name, the password and the button marked" /></p>
+<p><strong>Step 2.</strong> VCP asks for your own password. Type it twice, with at least 8 characters, and click <strong>Save and Sign In</strong>.</p>
+<p><img class="shot" loading="lazy" src="images/guide/choose-password.webp" alt="Choosing your own password" /></p>
+<p>You see the Dashboard. From now on you sign in as <code>admin</code> with the password you chose. Only programs on your own Mac can reach VCP, so it can't be opened from another computer.</p>
+<h2 id="5-run-your-first-application">5. Run your first application</h2>
+<p>VCP comes with Northwind, a small order desk with customers, products and orders. It shows you that everything works.</p>
+<p><strong>Step 1.</strong> Check that Docker Desktop is open. In VCP, <strong>File → Open Docker Desktop</strong> brings it up.</p>
+<p><strong>Step 2.</strong> Click <strong>Deploy App</strong>, then <strong>In an app file on this computer</strong>, then <strong>Use the Northwind sample</strong>.</p>
+<p><strong>Step 3.</strong> Click <strong>Next</strong>, then <strong>Review</strong>, then <strong>Build &amp; Run</strong>. The first time takes a few minutes.</p>
+<p><strong>Step 4.</strong> VCP opens <strong>My Apps</strong>. Click <strong>Open App</strong>: Northwind opens in your browser.</p>
+<p>The setup is done. The guide <a href="lite.html">Getting started with VCP Lite</a> shows every click with a picture, and how to run an application of your own.</p>
+<h2 id="6-unlock-the-professional-edition">6. Unlock the Professional edition</h2>
+<p>With the Professional edition you draw an application with a database, an API and a frontend, and take it from development to test and production.</p>
+<p><strong>Step 1.</strong> Click the person at the top right, then <strong>Upgrade VCP</strong>.</p>
+<p><strong>Step 2.</strong> Paste your license key, and click <strong>Upgrade</strong>. After a few seconds the menu has more entries.</p>
+<p><strong>Step 3.</strong> Try it with the sample <code>shop</code>. Click <strong>Environments</strong>, then the small arrow at the bottom of the card <code>dev-local</code>, then the green triangle, <strong>Deploy</strong>. The first time takes several minutes, because VCP fetches ApiLogicServer.</p>
+<p>What you made with Lite is still there, under <strong>My Apps (Lite)</strong>. More about keys: <a href="lite.html#10-upgrade-to-the-professional-edition">Upgrade to the Professional edition</a>.</p>
+<h2 id="7-back-up-update-and-remove">7. Back up, update and remove</h2>
+<h3 id="where-vcp-keeps-your-data">Where VCP keeps your data</h3>
+<p>These folders are in your home folder. In the Finder, choose <strong>Go → Go to Folder</strong> and enter the name.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Folder</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>~/Library/Application Support/VCP</code></td>
+<td>Professional: your stacks, environments and services. Also your license key</td>
+</tr>
+<tr class="even">
+<td><code>~/.vcp-lite</code></td>
+<td>Lite: the list of your applications</td>
+</tr>
+<tr class="odd">
+<td><code>~/.vcp-projects</code></td>
+<td>The source and the files VCP makes for your applications</td>
+</tr>
+<tr class="even">
+<td><code>~/Library/Logs/VCP</code></td>
+<td>The logs</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="back-up">Back up</h3>
+<p>Quit VCP and copy the first three folders. They may hold passwords that you entered in VCP, so keep the copy in a safe place. The data <strong>inside</strong> your applications is kept by Docker, not in these folders: <a href="lite.html#8-keep-your-data-safe">Keep your data safe</a> shows how to copy it.</p>
+<h3 id="update">Update</h3>
+<p>Quit VCP, download the new file, and drag VCP to Applications again. Choose <strong>Replace</strong>. Your data, your password and your license stay.</p>
+<h3 id="remove">Remove</h3>
+<ol type="1">
+<li>In VCP, delete your applications: <strong>Delete</strong> in <strong>My Apps</strong>, or <strong>Tear-Down</strong> on each card in <strong>Environments</strong>. This also removes the data of your Lite applications.</li>
+<li>Quit VCP, and drag it from Applications to the Trash.</li>
+<li>To remove everything else too, delete the four folders above. There is no way back, and <code>~/.vcp-projects</code> can hold source of yours: look into it first.</li>
+</ol>
+<h3 id="a-forgotten-password">A forgotten password</h3>
+<p>Quit VCP, open the Terminal and enter:</p>
+<pre class="bash"><code>/Applications/VCP.app/Contents/Resources/vcp-data reset-password</code></pre>
+<p>Then sign in as <code>admin</code> with the password <code>admin</code>. VCP asks for a new one. Nothing else changes.</p>
+<h2 id="8-when-something-goes-wrong">8. When something goes wrong</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Your Mac says that VCP can't be opened on this Mac, or needs a newer macOS</td>
+<td>Compare your Mac with chapter 1</td>
+</tr>
+<tr class="even">
+<td><strong>VCP is already running. Quit it first.</strong></td>
+<td>VCP is open twice. Quit both, and open it again</td>
+</tr>
+<tr class="odd">
+<td><strong>Cannot connect to the Docker daemon</strong></td>
+<td>Open Docker Desktop, wait for <strong>Engine running</strong>, and try again</td>
+</tr>
+<tr class="even">
+<td><strong>Port is already allocated</strong></td>
+<td>Another program uses this port. Choose another one, such as <code>3001</code></td>
+</tr>
+<tr class="odd">
+<td>A deploy from GitHub says that Git is missing</td>
+<td>Enter <code>git --version</code> in the Terminal, and let your Mac install it</td>
+</tr>
+<tr class="even">
+<td>Something else</td>
+<td><strong>Help → Show Logs</strong> opens the folder with the logs. Send us what you see, and the file <code>VCP.log</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Before you send a log, look through it for anything that should stay with you.</p>
+</div></main>
+<footer><div class="container">
+  <p>&copy; 2026 <a href="../">Imagery Business Systems, LLC</a>. The pictures show VCP with sample data.</p>
+  <p class="mb-0">ApiLogicServer and LogicBank are open-source projects of their own authors. Docker, Kubernetes, PostgreSQL, FutureBasic and Mac are names of their owners. The Imagery name and logos are not licensed for reuse.</p>
+</div></footer>
+</body>
+</html>
