@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Makes setup.html, lite.html, their pictures and the sample's download from the VCP repository, where the guides are written.
+"""Makes setup.html (also as a PDF), lite.html, their pictures and the sample's download from the VCP repository, where the guides are written.
 
     python3 tools/guide.py ../Visual-Control-Plane
 
-Needs pandoc. Run it whenever docs/SETUP_GUIDE.md, docs/GETTING_STARTED_LITE.md or samples/northwind changes there.
+Needs pandoc, and Node with Playwright. Run it whenever docs/SETUP_GUIDE.md, docs/GETTING_STARTED_LITE.md or samples/northwind changes there.
 """
 import re
 import shutil
@@ -59,8 +59,9 @@ def make(guide, page, title, description):
     head = head.replace('/vcp/">', f'/vcp/{page}">')
     head = head.replace('class="brand" href="#main"', 'class="brand" href="index.html"')
     head = re.sub(r'<a href="#(how|today|sample|family|licence)"', r'<a href="index.html#\1"', head)
+    pdf = '<p class="as-pdf"><a href="downloads/VCP-Setup-Guide.pdf">This guide as a PDF</a></p>\n' if page == "setup.html" else ""
     (SITE / page).write_text(
-        head + f'<main id="main"><div class="container guide">\n<h1>{title}</h1>\n' + body + "</div></main>\n" + foot,
+        head + f'<main id="main"><div class="container guide">\n<h1>{title}</h1>\n' + pdf + body + "</div></main>\n" + foot,
         encoding="utf-8")
 
 
@@ -70,4 +71,5 @@ for guide, about in PAGES.items():
 pictures = SITE / "images/guide"
 shutil.rmtree(pictures, ignore_errors=True)
 shutil.copytree(VCP / "docs/images/lite", pictures)
+subprocess.run(["node", SITE / "tools/setup_pdf.js"], check=True)
 subprocess.run([VCP / "samples/pack.sh", "northwind", SITE / "downloads"], check=True)
