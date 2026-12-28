@@ -25,7 +25,7 @@ You get a license key back: one long line of letters and numbers.
 
 PAGES = {  # guide: page, title, description
     "SETUP_GUIDE.md": ("setup.html", "Set up VCP on your Mac",
-                       "From the download to your first running application: what you need, Docker Desktop, VCP, the first sign-in, updates and backups."),
+                       "From the download to your first running application: the prerequisites, VCP, the first sign-in, updates and backups."),
     "GETTING_STARTED_LITE.md": ("lite.html", "Getting started with VCP Lite",
                                 "Every click, with pictures: open VCP Lite, run the Northwind sample, and upgrade to Professional."),
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Set up VCP on your Mac</title>
-<meta name="description" content="From the download to your first running application: what you need, Docker Desktop, VCP, the first sign-in, updates and backups.">
+<meta name="description" content="From the download to your first running application: the prerequisites, VCP, the first sign-in, updates and backups.">
 <meta property="og:title" content="Set up VCP on your Mac">
 <meta property="og:description" content="Draw your application, then deploy it. Database, API and frontend as one stack.">
 <meta property="og:type" content="website">
@@ -36,8 +36,8 @@
 <p>This guide takes you from the download to your first running application. The setup takes about 20 minutes, most of it waiting for downloads. You do it once.</p>
 <p>VCP starts as the free Lite edition. If you have a license for the Professional edition, you enter its key in the same app: there is no second download.</p>
 <ol type="1">
-<li><a href="#1-what-you-need">What you need</a></li>
-<li><a href="#2-install-docker-desktop">Install Docker Desktop</a></li>
+<li><a href="#1-prerequisites">Prerequisites</a></li>
+<li><a href="#2-install-what-is-missing">Install what is missing</a></li>
 <li><a href="#3-install-vcp">Install VCP</a></li>
 <li><a href="#4-sign-in-for-the-first-time">Sign in for the first time</a></li>
 <li><a href="#5-run-your-first-application">Run your first application</a></li>
@@ -46,49 +46,74 @@
 <li><a href="#8-when-something-goes-wrong">When something goes wrong</a></li>
 </ol>
 <hr />
-<h2 id="1-what-you-need">1. What you need</h2>
-<div class="table-wrap"><table>
-<tbody>
-<tr class="odd">
-<td><strong>A Mac with an Apple chip</strong></td>
-<td>M1 or later. Click the Apple menu, then <strong>About This Mac</strong>: it says <strong>Chip Apple M…</strong>. VCP does not run on a Mac with an Intel processor</td>
-</tr>
-<tr class="even">
-<td><strong>macOS 15 or later</strong></td>
-<td>The same window shows it</td>
-</tr>
-<tr class="odd">
-<td><strong>Docker Desktop</strong></td>
-<td>VCP uses it to build and run applications. Chapter 2 installs it</td>
-</tr>
-<tr class="even">
-<td><strong>An internet connection</strong></td>
-<td>For the setup, and whenever VCP builds something new</td>
-</tr>
-</tbody>
-</table></div>
-<p>You don't have to install a database, Python or a web server.</p>
-<p>Some things need one more program. You can add it later:</p>
+<h2 id="1-prerequisites">1. Prerequisites</h2>
+<p>Your Mac:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
-<th>If you want to</th>
-<th>Install</th>
+<th></th>
+<th>You need</th>
+<th>How to check</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>deploy an application from GitHub or another Git server</td>
-<td>Git. Open the Terminal and enter <code>git --version</code>: if it is missing, your Mac offers to install it</td>
+<td><strong>Processor</strong></td>
+<td>An Apple chip, M1 or later. VCP does not run on a Mac with an Intel processor</td>
+<td>Apple menu → <strong>About This Mac</strong></td>
 </tr>
 <tr class="even">
-<td>try the Kubernetes preview (Professional)</td>
-<td><code>kubectl</code>, and <code>az</code> for Azure</td>
+<td><strong>macOS</strong></td>
+<td>Version 15 or later</td>
+<td>The same window</td>
+</tr>
+<tr class="odd">
+<td><strong>Internet</strong></td>
+<td>For the setup, and whenever VCP builds something new</td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="2-install-docker-desktop">2. Install Docker Desktop</h2>
-<p>Docker Desktop is a program of another company. It is free for personal use and for small companies. Larger ones need a subscription from Docker: see <a href="https://www.docker.com/pricing/">Docker's prices</a>. If you have it already, go on with chapter 3.</p>
+<p>The programs VCP works with. You may have them already: enter each check in the Terminal.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>VCP uses it to</th>
+<th>How to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Docker Desktop</strong></td>
+<td>build and run your applications</td>
+<td><code>docker info</code></td>
+</tr>
+<tr class="even">
+<td><strong>Git</strong></td>
+<td>fetch your source from GitHub or another Git server</td>
+<td><code>git --version</code></td>
+</tr>
+<tr class="odd">
+<td><strong>kubectl</strong></td>
+<td>deploy to a Kubernetes cluster (Professional, preview)</td>
+<td><code>kubectl version --client</code></td>
+</tr>
+<tr class="even">
+<td><strong>Azure CLI</strong>, <code>az</code></td>
+<td>use Azure's clusters and image registry (Professional, preview)</td>
+<td><code>az version</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>If a check answers with a version, that program is ready. <code>docker info</code> ends with an error when Docker Desktop is not open.</p>
+<p>You don't have to install a database, Python or a web server: what VCP needs of them is in the app or runs in Docker.</p>
+<blockquote>
+<p>Only looking at VCP for now? Docker Desktop is enough for the samples. You can add the others later.</p>
+</blockquote>
+<h2 id="2-install-what-is-missing">2. Install what is missing</h2>
+<h3 id="docker-desktop">Docker Desktop</h3>
+<p>It is a program of another company, free for personal use and for small companies. Larger ones need a subscription from Docker: see <a href="https://www.docker.com/pricing/">Docker's prices</a>.</p>
 <p><strong>Step 1.</strong> Go to <a href="https://www.docker.com/products/docker-desktop/">https://www.docker.com/products/docker-desktop/</a> and download it for a Mac with <strong>Apple silicon</strong>.</p>
 <p><strong>Step 2.</strong> Open the file, and drag <strong>Docker</strong> to <strong>Applications</strong>.</p>
 <p><strong>Step 3.</strong> Open <strong>Docker</strong> from your Applications folder, and accept its terms. You don't need an account with Docker.</p>
@@ -96,6 +121,17 @@
 <blockquote>
 <p>Docker Desktop has to be open whenever you deploy an application, and while your applications run.</p>
 </blockquote>
+<h3 id="git">Git</h3>
+<p>Enter this in the Terminal, and click <strong>Install</strong> in the window that opens:</p>
+<pre class="bash"><code>xcode-select --install</code></pre>
+<p>For private repositories on GitHub, the Professional edition takes a token under <strong>Settings</strong>.</p>
+<h3 id="kubectl-and-the-azure-cli">kubectl and the Azure CLI</h3>
+<p>Docker Desktop brings <code>kubectl</code> along. You need the Azure CLI only if you use Azure. With <a href="https://brew.sh/">Homebrew</a>, enter:</p>
+<pre class="bash"><code>brew install azure-cli</code></pre>
+<p>Then sign in to Azure once:</p>
+<pre class="bash"><code>az login</code></pre>
+<p>VCP uses the clusters that <code>kubectl</code> knows. This shows them:</p>
+<pre class="bash"><code>kubectl config get-contexts</code></pre>
 <h2 id="3-install-vcp">3. Install VCP</h2>
 <p><strong>Step 1.</strong> <a href="https://github.com/thomasgpeters/thomasgpeters.github.io/releases/download/vcp-v1.0.0/VCP-1.0.0.dmg">Download VCP</a>. The file has about 220 MB and goes to your Downloads folder.</p>
 <p><strong>Step 2.</strong> Open <code>VCP-1.0.0.dmg</code>. A window opens with VCP and your Applications folder.</p>
