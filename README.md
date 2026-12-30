@@ -26,7 +26,7 @@ For the FutureBasic pages there is one command on the Mac that does it all and p
 
 ## Files to download
 
-Every DMG, zip and PDF is in `downloads/<product>/`. `tools/site.py finish` moves them there from a product's folder and points the pages to them.
+Every DMG, zip, PDF and sample database (.sqlite) is in `downloads/<product>/`. `tools/site.py finish` moves them there from a product's folder and points the pages to them.
 Don't put an `index.html` in `downloads/`: without one GitHub Pages answers "not found" for the folder, and only the exact address of a file works.
 That hides the list on the website, not in this public repository, so put nothing here that isn't for everyone.
 
