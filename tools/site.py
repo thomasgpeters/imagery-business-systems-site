@@ -25,7 +25,7 @@ PRODUCTS = {   # folder here: the name its own site had, still in the links of t
 }
 PRIVATE = ["fleet", "service-center", "buildforce", "overview"]   # imagery-business-systems, marketing/site/build.py
 BUILT_ELSEWHERE = PRIVATE + ["futurebasic"]                       # and api_logic_client, tools/make_site.py
-FILES = (".dmg", ".zip", ".pdf", ".pkg")   # what visitors download: all in downloads/<product>/, however the product's own source arranges it
+FILES = (".dmg", ".zip", ".pdf", ".pkg", ".sqlite")   # what visitors download: all in downloads/<product>/, however the product's own source arranges it
 FILE_PLACES = {   # where they were until 2026-12-27; 404.html forwards these
     "futurebasic/downloads/": "downloads/futurebasic/", "futurebasic/briefs/": "downloads/futurebasic/", "logicbank-studio/downloads/": "downloads/logicbank-studio/",
     "mydocuments/downloads/": "downloads/mydocuments/", "buildforce/assets/img/": "downloads/buildforce/",
