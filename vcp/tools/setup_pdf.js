@@ -1,7 +1,8 @@
-// Makes downloads/VCP-Setup-Guide.pdf from setup.html. guide.py runs it.
-//     node tools/setup_pdf.js        needs Playwright with Chromium
+// Makes the PDF of a setup guide. guide.py runs it.
+//     node tools/setup_pdf.js setup.html FILE.pdf        needs Playwright with Chromium
+const [from_page, to_file] = process.argv.slice(2);
 const { chromium } = require('playwright'), path = require('path'), { pathToFileURL } = require('url');
-const site = path.resolve(__dirname, '..'), address = 'https://imagery-business-systems.com/vcp/setup.html';
+const site = path.resolve(__dirname, '..'), address = 'https://imagery-business-systems.com/vcp/' + from_page;
 const print = `
   .skip, .band.top, footer, .as-pdf, .guide hr { display: none !important; }
   body { background: #fff !important; font-size: 10pt; line-height: 1.45; }
@@ -11,6 +12,7 @@ const print = `
   .guide h2 { font-size: 15pt; margin: 18pt 0 6pt; } .guide h3 { font-size: 12pt; margin: 12pt 0 4pt; }
   .guide p { margin-bottom: 6pt; } .guide ol[type] { margin-bottom: 0; } .guide h1 ~ ol:first-of-type { columns: 2; }
   .guide .table-wrap { margin: 4pt 0 10pt; overflow: visible; } .guide th, .guide td { padding: 4pt 8pt 4pt 0; } td:last-child code { white-space: nowrap; }
+  .guide pre, .guide pre code { white-space: pre-wrap !important; overflow-wrap: anywhere; }
   .guide pre { padding: 5pt 9pt; margin-bottom: 7pt; } .guide blockquote { padding: 6pt 10pt; margin: 8pt 0; } .guide blockquote p { max-width: none; }
   .logo { display: block; height: 34pt; margin-bottom: 14pt; }
   h1, h2, h3 { break-after: avoid; }
@@ -20,7 +22,7 @@ const print = `
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  await page.goto(pathToFileURL(path.join(site, 'setup.html')).href);
+  await page.goto(pathToFileURL(path.join(site, from_page)).href);
   await page.addStyleTag({ content: print });
   await page.evaluate(async address => {
     document.documentElement.setAttribute('data-theme', 'light');
@@ -38,7 +40,7 @@ const print = `
   }, address);
   const line = text => `<div style="width:100%;font:8px sans-serif;color:#667;padding:0 18mm;display:flex;justify-content:space-between">${text}</div>`;
   await page.pdf({
-    path: path.join(site, 'downloads/VCP-Setup-Guide.pdf'), format: 'Letter', printBackground: true, outline: true, tagged: true,
+    path: path.resolve(to_file), format: 'Letter', printBackground: true, outline: true, tagged: true,
     margin: { top: '16mm', bottom: '18mm', left: '18mm', right: '18mm' }, displayHeaderFooter: true, headerTemplate: '<span></span>',
     footerTemplate: line('<span>&copy; 2026 Imagery Business Systems, LLC</span><span><span class="pageNumber"></span> of <span class="totalPages"></span></span>'),
   });

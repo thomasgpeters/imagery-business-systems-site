@@ -60,12 +60,12 @@
 <tbody>
 <tr class="odd">
 <td><strong>Processor</strong></td>
-<td>An Apple chip, M1 or later. VCP does not run on a Mac with an Intel processor</td>
-<td>Apple menu → <strong>About This Mac</strong></td>
+<td>An Apple chip, M1 or later, or an Intel processor. Each has its own file</td>
+<td>Apple menu → <strong>About This Mac</strong>: it says <strong>Chip</strong> for Apple, <strong>Processor</strong> for Intel</td>
 </tr>
 <tr class="even">
 <td><strong>macOS</strong></td>
-<td>Version 15 or later</td>
+<td>Version 15 or later on an Apple chip, 13.3 or later on Intel</td>
 <td>The same window</td>
 </tr>
 <tr class="odd">
@@ -115,7 +115,7 @@
 <h2 id="2-install-what-is-missing">2. Install what is missing</h2>
 <h3 id="docker-desktop">Docker Desktop</h3>
 <p>It is a program of another company, free for personal use and for small companies. Larger ones need a subscription from Docker: see <a href="https://www.docker.com/pricing/">Docker's prices</a>.</p>
-<p><strong>Step 1.</strong> Go to <a href="https://www.docker.com/products/docker-desktop/">https://www.docker.com/products/docker-desktop/</a> and download it for a Mac with <strong>Apple silicon</strong>.</p>
+<p><strong>Step 1.</strong> Go to <a href="https://www.docker.com/products/docker-desktop/">https://www.docker.com/products/docker-desktop/</a> and download it for your Mac: <strong>Apple silicon</strong> or <strong>Intel chip</strong>.</p>
 <p><strong>Step 2.</strong> Open the file, and drag <strong>Docker</strong> to <strong>Applications</strong>.</p>
 <p><strong>Step 3.</strong> Open <strong>Docker</strong> from your Applications folder, and accept its terms. You don't need an account with Docker.</p>
 <p><strong>Step 4.</strong> Wait until it says <strong>Engine running</strong> at the bottom left.</p>
@@ -134,8 +134,8 @@
 <p>VCP uses the clusters that <code>kubectl</code> knows. This shows them:</p>
 <pre class="bash"><code>kubectl config get-contexts</code></pre>
 <h2 id="3-install-vcp">3. Install VCP</h2>
-<p><strong>Step 1.</strong> <a href="https://github.com/thomasgpeters/thomasgpeters.github.io/releases/download/vcp-v1.0.0/VCP-1.0.0.dmg">Download VCP</a>. The file has about 220 MB and goes to your Downloads folder.</p>
-<p><strong>Step 2.</strong> Open <code>VCP-1.0.0.dmg</code>. A window opens with VCP and your Applications folder.</p>
+<p><strong>Step 1.</strong> Go to <a href="download.html#mac">Download VCP</a> and click the file for your Mac's processor. It goes to your Downloads folder.</p>
+<p><strong>Step 2.</strong> Open the file, <code>VCP-1.0.0-Mac-arm64.dmg</code> or <code>VCP-1.0.0-Mac-x64.dmg</code>. A window opens with VCP and your Applications folder.</p>
 <p><strong>Step 3.</strong> Drag <strong>VCP</strong> to <strong>Applications</strong>, and wait until it is copied.</p>
 <p><strong>Step 4.</strong> Open <strong>VCP</strong> from your Applications folder. The first time, your Mac says that the app comes from the internet. Click <strong>Open</strong>. Apple has checked the app: a warning that the developer is unknown means that you have another file than ours, so don't open that one.</p>
 <p>You can now eject the window's disk and delete the file you downloaded.</p>
@@ -148,8 +148,8 @@
 <h2 id="5-run-your-first-application">5. Run your first application</h2>
 <p>VCP comes with Northwind, a small order desk with customers, products and orders. It shows you that everything works.</p>
 <p><strong>Step 1.</strong> Check that Docker Desktop is open. In VCP, <strong>File → Open Docker Desktop</strong> brings it up.</p>
-<p><strong>Step 2.</strong> Click <strong>Deploy App</strong>, then <strong>In an app file on this computer</strong>, then <strong>Use the Northwind sample</strong>.</p>
-<p><strong>Step 3.</strong> Click <strong>Next</strong>, then <strong>Review</strong>, then <strong>Build &amp; Run</strong>. The first time takes a few minutes.</p>
+<p><strong>Step 2.</strong> Click <strong>Deploy App</strong>, then <strong>Northwind sample</strong>.</p>
+<p><strong>Step 3.</strong> Click <strong>Deploy</strong>. The first time takes a few minutes.</p>
 <p><strong>Step 4.</strong> VCP opens <strong>My Apps</strong>. Click <strong>Open App</strong>: Northwind opens in your browser.</p>
 <p>The setup is done. The guide <a href="lite.html">Getting started with VCP Lite</a> shows every click with a picture, and how to run an application of your own.</p>
 <h2 id="6-unlock-the-professional-edition">6. Unlock the Professional edition</h2>
@@ -190,7 +190,7 @@
 <h3 id="back-up">Back up</h3>
 <p>Quit VCP and copy the first three folders. They may hold passwords that you entered in VCP, so keep the copy in a safe place. The data <strong>inside</strong> your applications is kept by Docker, not in these folders: <a href="lite.html#8-keep-your-data-safe">Keep your data safe</a> shows how to copy it.</p>
 <h3 id="update">Update</h3>
-<p>Quit VCP, download the new file, and drag VCP to Applications again. Choose <strong>Replace</strong>. Your data, your password and your license stay.</p>
+<p>Quit VCP, <a href="download.html#mac">download the new file</a>, and drag VCP to Applications again. Choose <strong>Replace</strong>. Your data, your password and your license stay.</p>
 <h3 id="remove">Remove</h3>
 <ol type="1">
 <li>In VCP, delete your applications: <strong>Delete</strong> in <strong>My Apps</strong>, or <strong>Tear-Down</strong> on each card in <strong>Environments</strong>. This also removes the data of your Lite applications.</li>

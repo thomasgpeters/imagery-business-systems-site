@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up VCP on Ubuntu</title>
+<meta name="description" content="From the package to your first running application, on a computer with a screen or on a server.">
+<meta property="og:title" content="Set up VCP on Ubuntu">
+<meta property="og:description" content="Draw your application, then deploy it. Database, API and frontend as one stack.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imagery-business-systems.com/vcp/setup-ubuntu.html">
+<meta property="og:image" content="https://imagery-business-systems.com/vcp/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="../css/contact.css">
+<script src="js/theme.js"></script>
+<script src="../js/contact.js" data-product="Visual Control Plane" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="band top">
+  <header class="container masthead">
+    <a class="home" href="../" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> <span class="wide">Imagery </span>Home</a>
+    <a class="brand" href="index.html"><img src="images/imagery_mark_white.png" alt="">Imagery Visual Control Plane</a>
+    <nav aria-label="Main">
+      <a href="index.html#how">How it works</a><a href="index.html#today">What works today</a><a href="index.html#sample">Try it</a><a href="index.html#family">Our tools</a><a href="index.html#licence">Licence</a>
+      <label hidden>Theme <select id="theme"><option value="base">Base</option><option value="light">Light</option><option value="dark">Dark</option><option value="colorful">Colorful</option></select></label>
+    </nav>
+  </header>
+</div>
+<main id="main"><div class="container guide">
+<h1>Set up VCP on Ubuntu</h1>
+<p class="as-pdf"><a href="../downloads/vcp/VCP-Setup-Guide-Ubuntu.pdf">This guide as a PDF</a></p>
+<p>This guide takes you from the package to your first running application. The setup takes about 10 minutes, most of it waiting for downloads. You do it once.</p>
+<p>VCP starts as the free Lite edition. It works on a computer with a screen, and on a server that you reach with <code>ssh</code>.</p>
+<ol type="1">
+<li><a href="#1-prerequisites">Prerequisites</a></li>
+<li><a href="#2-install-vcp">Install VCP</a></li>
+<li><a href="#3-sign-in-for-the-first-time">Sign in for the first time</a></li>
+<li><a href="#4-run-your-first-application">Run your first application</a></li>
+<li><a href="#5-open-and-stop-vcp">Open and stop VCP</a></li>
+<li><a href="#6-vcp-on-a-server">VCP on a server</a></li>
+<li><a href="#7-back-up-update-and-remove">Back up, update and remove</a></li>
+<li><a href="#8-when-something-goes-wrong">When something goes wrong</a></li>
+</ol>
+<hr />
+<h2 id="1-prerequisites">1. Prerequisites</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>You need</th>
+<th>How to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Ubuntu</strong></td>
+<td>Version 22.04 or later, Desktop or Server</td>
+<td><code>lsb_release -d</code></td>
+</tr>
+<tr class="even">
+<td><strong>Processor</strong></td>
+<td>64-bit: Intel, AMD or ARM. ARM has its own file</td>
+<td><code>dpkg --print-architecture</code> answers <code>amd64</code> or <code>arm64</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Free disk space</strong></td>
+<td>About 10 GB, for Docker, VCP and your first applications</td>
+<td><code>df -h /</code></td>
+</tr>
+<tr class="even">
+<td><strong>Your user</strong></td>
+<td>May use <code>sudo</code></td>
+<td><code>sudo true</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Internet</strong></td>
+<td>For the setup, and whenever VCP builds something new</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>You don't have to install Docker, Git, a database or Python first: the package brings them along, or has Ubuntu install them. If you have Docker already, from Ubuntu or from Docker itself, VCP uses that one.</p>
+<h2 id="2-install-vcp">2. Install VCP</h2>
+<p><strong>Step 1.</strong> Go to <a href="download.html#linux-ubuntu">Download VCP</a> and take the file for your computer's processor. Then open a terminal in the folder with that file, and enter:</p>
+<pre class="bash"><code>sudo apt update</code></pre>
+<pre class="bash"><code>sudo apt install ./VCP-*-Linux-*.deb</code></pre>
+<p>The second command shows what it will install, Docker among it. Press <strong>Enter</strong> to agree.</p>
+<p><strong>Step 2.</strong> Allow your user to use Docker:</p>
+<pre class="bash"><code>sudo usermod -aG docker $USER</code></pre>
+<blockquote>
+<p>Whoever may use Docker can change everything on that computer, just like an administrator. Allow it only for people you trust with that.</p>
+</blockquote>
+<p><strong>Step 3.</strong> Restart the computer. Ubuntu notices the change of step 2 only then.</p>
+<p><strong>Step 4.</strong> Open <strong>Visual Control Plane</strong> from your applications, or enter this in a terminal:</p>
+<pre class="bash"><code>visual-control-plane</code></pre>
+<p>VCP opens in your browser.</p>
+<h2 id="3-sign-in-for-the-first-time">3. Sign in for the first time</h2>
+<p><strong>Step 1.</strong> Type <code>admin</code> as the username and <code>admin</code> as the password. Click <strong>Sign In</strong>.</p>
+<p><img class="shot" loading="lazy" src="images/guide/sign-in.webp" alt="The sign-in page, with the user name, the password and the button marked" /></p>
+<p><strong>Step 2.</strong> VCP asks for your own password. Type it twice, with at least 8 characters, and click <strong>Save and Sign In</strong>.</p>
+<p><img class="shot" loading="lazy" src="images/guide/choose-password.webp" alt="Choosing your own password" /></p>
+<p>You see the Dashboard. From now on you sign in as <code>admin</code> with the password you chose.</p>
+<h2 id="4-run-your-first-application">4. Run your first application</h2>
+<p>VCP comes with Northwind, a small order desk with customers, products and orders. It shows you that everything works.</p>
+<p><strong>Step 1.</strong> Click <strong>Deploy App</strong>, then <strong>Northwind sample</strong>.</p>
+<p><strong>Step 2.</strong> Click <strong>Deploy</strong>. The first time takes a few minutes.</p>
+<p><img class="shot" loading="lazy" src="images/guide/deploy-sample.webp" alt="Deploy App, with the sample and the button Deploy marked" /></p>
+<p><strong>Step 3.</strong> VCP opens <strong>My Apps</strong>. Click <strong>Open App</strong>: Northwind opens in your browser.</p>
+<p><img class="shot" loading="lazy" src="images/guide/running.webp" alt="My Apps says that Northwind is running, with Open App marked" /></p>
+<p>The setup is done. The guide <a href="lite.html">Getting started with VCP Lite</a> shows every click with a picture, and how to run an application of your own.</p>
+<h2 id="5-open-and-stop-vcp">5. Open and stop VCP</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>In a terminal</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>visual-control-plane</code></td>
+<td>starts VCP when it does not run, and opens it</td>
+</tr>
+<tr class="even">
+<td><code>visual-control-plane stop</code></td>
+<td>stops VCP. Your applications keep running</td>
+</tr>
+<tr class="odd">
+<td><code>visual-control-plane version</code></td>
+<td>shows which version you have</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first two are in your applications too: right-click <strong>Visual Control Plane</strong> for <strong>Stop VCP</strong>.</p>
+<p>VCP stops when you log out. Each user of the computer has a VCP of their own.</p>
+<h2 id="6-vcp-on-a-server">6. VCP on a server</h2>
+<p>VCP answers on its own computer only, so that nobody else on the network can open it. From your own computer you reach it through <code>ssh</code>.</p>
+<p><strong>Step 1.</strong> On the server, let VCP go on when you log out:</p>
+<pre class="bash"><code>sudo loginctl enable-linger $USER</code></pre>
+<p><strong>Step 2.</strong> On the server, have VCP start with the computer, then start it:</p>
+<pre class="bash"><code>systemctl --user enable visual-control-plane</code></pre>
+<pre class="bash"><code>visual-control-plane</code></pre>
+<p><strong>Step 3.</strong> On your own computer, enter this with your user and the name of your server. It waits, without a message, for as long as you use VCP:</p>
+<pre class="bash"><code>ssh -L 47810:127.0.0.1:47810 you@your-server</code></pre>
+<p><strong>Step 4.</strong> On your own computer, open <a href="http://localhost:47810">http://localhost:47810</a>.</p>
+<p><strong>Open App</strong> leads to <code>localhost</code> too. For an application on port 3000, add <code>-L 3000:127.0.0.1:3000</code> to the command of step 3.</p>
+<h2 id="7-back-up-update-and-remove">7. Back up, update and remove</h2>
+<h3 id="where-vcp-keeps-your-data">Where VCP keeps your data</h3>
+<p>These folders are in your home folder. Their names begin with a dot, so the file manager hides them until you press <strong>Ctrl + H</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Folder</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>~/.vcp-lite</code></td>
+<td>Lite: the list of your applications, your password and your settings</td>
+</tr>
+<tr class="even">
+<td><code>~/.vcp-projects</code></td>
+<td>The source and the files VCP makes for your applications</td>
+</tr>
+<tr class="odd">
+<td><code>~/.local/share/vcp-desktop</code></td>
+<td>Professional: your stacks, environments and services. Also your license key</td>
+</tr>
+<tr class="even">
+<td><code>~/.local/state/vcp-desktop</code></td>
+<td>The logs</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="back-up">Back up</h3>
+<p>Stop VCP and copy the first three folders. They may hold passwords that you entered in VCP, so keep the copy in a safe place. The data <strong>inside</strong> your applications is kept by Docker, not in these folders: <a href="lite.html#8-keep-your-data-safe">Keep your data safe</a> shows how to copy it.</p>
+<h3 id="update">Update</h3>
+<p><a href="download.html#linux-ubuntu">Download</a> the newer package and install it as in chapter 2, step 1, then open VCP again. Your applications, your password and your license stay.</p>
+<h3 id="remove">Remove</h3>
+<ol type="1">
+<li>In VCP, delete your applications under <strong>My Apps</strong>. This also removes their data.</li>
+<li>Do you want to keep Docker? Tell Ubuntu so, or <code>sudo apt autoremove</code> takes it away later, together with every application in it:</li>
+</ol>
+<pre class="bash"><code>sudo apt-mark manual docker.io docker-compose-v2 docker-buildx</code></pre>
+<ol start="3" type="1">
+<li>Remove VCP:</li>
+</ol>
+<pre class="bash"><code>sudo apt remove visual-control-plane</code></pre>
+<p>Docker and the four folders above stay. Look into <code>~/.vcp-projects</code> before you delete it: it can hold source of yours.</p>
+<h3 id="a-forgotten-password">A forgotten password</h3>
+<pre class="bash"><code>visual-control-plane reset-password</code></pre>
+<p>Then open VCP, and sign in as <code>admin</code> with the password <code>admin</code>. VCP asks for a new one. Nothing else changes.</p>
+<h2 id="8-when-something-goes-wrong">8. When something goes wrong</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Your user may not use Docker yet</strong></td>
+<td>Do steps 2 and 3 of chapter 2</td>
+</tr>
+<tr class="even">
+<td><strong>Docker does not run</strong></td>
+<td>Enter <code>sudo systemctl enable --now docker</code></td>
+</tr>
+<tr class="odd">
+<td><code>apt</code> names <code>visual-control-plane:arm64</code> or <code>visual-control-plane:amd64</code>, with a colon, and says that much is not installable</td>
+<td>The file is for the other kind of processor. Take the other one from <a href="download.html#linux-ubuntu">Download VCP</a></td>
+</tr>
+<tr class="even">
+<td><code>apt</code> says that a package has unmet dependencies</td>
+<td>Enter <code>sudo apt update</code>, and check your version of Ubuntu with chapter 1</td>
+</tr>
+<tr class="odd">
+<td><code>apt</code> says that the download is performed unsandboxed</td>
+<td>This is only a remark, because the file is in your home folder. VCP is installed</td>
+</tr>
+<tr class="even">
+<td><strong>Port is already allocated</strong></td>
+<td>Another program uses this port. Choose another one, such as <code>3001</code></td>
+</tr>
+<tr class="odd">
+<td>Something else</td>
+<td>Send us what you see, and the file <code>~/.local/state/vcp-desktop/VCP.log</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Before you send a log, look through it for anything that should stay with you.</p>
+</div></main>
+<footer><div class="container">
+  <p>&copy; 2026 <a href="../">Imagery Business Systems, LLC</a>. The pictures show VCP with sample data.</p>
+  <p class="mb-0">ApiLogicServer and LogicBank are open-source projects of their own authors. Docker, Kubernetes, PostgreSQL, FutureBasic and Mac are names of their owners. The Imagery name and logos are not licensed for reuse.</p>
+</div></footer>
+</body>
+</html>
