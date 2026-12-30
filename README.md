@@ -27,6 +27,12 @@ For the FutureBasic pages there is one command on the Mac that does it all and p
 ## Files to download
 
 Every DMG, zip, PDF and sample database (.sqlite) is in `downloads/<product>/`. `tools/site.py finish` moves them there from a product's folder and points the pages to them.
+
+The download buttons are counted (2026-12-30): `tools/site.py finish` points every link to a file in `downloads/<product>/` at the
+download counter named in `tools/counter.txt` (`https://license.imagery-business-systems.com/download/`), which logs it and sends the
+visitor on to the same file here. The counter runs on server-01 (imagery-license-server: `scripts/install_downloads.sh`, and
+`scripts/download_report.py` for the numbers). If server-01 is down the buttons fail: empty `tools/counter.txt` and run
+`python3 tools/site.py finish`, and they point straight at the files again.
 Don't put an `index.html` in `downloads/`: without one GitHub Pages answers "not found" for the folder, and only the exact address of a file works.
 That hides the list on the website, not in this public repository, so put nothing here that isn't for everyone.
 
