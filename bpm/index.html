@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Imagery BPM with Imagery MCP: Imagery Business Systems</title>
-<meta name="description" content="Whose turn is it? Imagery BPM keeps track of work that passes between people, and Imagery MCP is how a step will reach another application. In development.">
+<meta name="description" content="Who did what, and when? Imagery BPM assigns each step of a process and keeps the record. Imagery MCP connects the applications the work passes through. In development.">
 <link rel="canonical" href="https://imagery-business-systems.com/bpm/">
 <meta property="og:title" content="Imagery BPM with Imagery MCP">
-<meta property="og:description" content="Whose turn is it? Imagery BPM keeps track of work that passes between people, and Imagery MCP is how a step will reach another application. In development.">
+<meta property="og:description" content="Who did what, and when? Imagery BPM assigns each step of a process and keeps the record. Imagery MCP connects the applications the work passes through. In development.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://imagery-business-systems.com/bpm/">
 <meta property="og:image" content="https://imagery-business-systems.com/images/share.png">
@@ -34,38 +34,53 @@
 </div>
 <main id="main">
 <section class="night"><div class="container"><div class="row gy-5 gx-lg-5 align-items-center">
-  <div class="col-lg-6"><h1>Whose turn is it?</h1>
-    <p class="lead soft mt-4">Your applications know the customer, the order and the invoice. They often don’t know who has to act next. We’re building Imagery BPM to keep track of that, and Imagery MCP to connect the applications the work passes through.</p>
+  <div class="col-lg-6"><h1>Who did what, and when?</h1>
+    <p class="lead soft mt-4">Your applications know the customer, the order and the invoice. They often don’t know who a step is assigned to, or who approved it last week. We’re building Imagery BPM to assign the work and keep the record, and Imagery MCP to connect the applications it passes through.</p>
     <p class="mb-0 mt-4"><button type="button" class="btn-sign" data-contact>Tell us about your process</button></p></div>
-  <div class="col-lg-6"><div class="box org"><p>One order, four people</p><ul>
+  <div class="col-lg-6"><div class="box org"><p>One order, four assignments</p><ul>
     <li><b>Credit check</b><span>a finance clerk sees the customer and the total</span></li>
     <li><b>Picking</b><span>the warehouse sees the items and quantities</span></li>
     <li><b>Shipping</b><span>the dispatcher sees the address and what was picked</span></li>
     <li><b>Invoicing</b><span>the accounts clerk sees the invoice and its lines</span></li></ul></div></div>
 </div></div></section>
+<section class="org" id="process"><div class="container">
+  <div class="linehead"><h2>A process, drawn once</h2><p class="soft mb-0">This is the process designer in Imagery BPM. The process fills an opening on a building project, with made-up people.</p></div>
+  <figure class="mb-0"><img class="shot" src="images/process-model.webp" width="1860" height="1083" alt="The process designer in Imagery BPM with the process Staff an opening: start, Agent finds candidates, the question Has it a proposal, then the assignments Approve the shortlist and See why it gave up, each leading to an end">
+  <figcaption>Yellow is a step the system does, green is an assignment for a person, and the diamond decides which way to go.</figcaption></figure>
+  <ul class="plain mt-5">
+    <li><b>“Agent finds candidates” goes through MCP.</b>The agent asks a staffing service for the opening and its candidates. It can use only the two tools this step gives it.</li>
+    <li><b>“Approve the shortlist” is an assignment.</b>It arrives in the hiring manager’s work list with a day to decide. The agent has no way to approve its own proposal.</li>
+    <li><b>“See why it gave up” is an assignment too.</b>If the agent comes back with nothing, a person gets its steps and takes it from there.</li>
+  </ul>
+</div></section>
+<section class="night" id="decision"><div class="container"><div class="row gy-5 gx-lg-5 align-items-center">
+  <div class="col-lg-5"><h2>What the hiring manager sees</h2><p class="soft">The shortlist, with a reason for each person on it, and the steps the agent took to get there. Then two buttons.</p><p class="soft mb-0">BPM records the decision, who made it and when, beside every tool the agent called.</p></div>
+  <div class="col-lg-7"><img class="shot" loading="lazy" src="images/shortlist-decision.webp" width="1524" height="1212" alt="The assignment Approve the shortlist: three workers with their scores and reasons, how the agent got there in three steps, a line saying that a written script chose the steps, and the buttons Approve and Decline"></div>
+</div></div></section>
 <section class="org"><div class="container"><div class="row gy-5 gx-lg-5">
-  <div class="col-lg-5"><h2>BPM keeps the turn</h2><p class="soft">Each step becomes a task in somebody’s work list. They open it, see what that step needs, and finish it. The next person gets theirs.</p></div>
+  <div class="col-lg-5"><h2>BPM assigns the work</h2><p class="soft">Each step becomes an assignment in somebody’s work list. They open it, see what that step needs, and complete it. BPM records who did it and when, and assigns the next step.</p></div>
   <div class="col-lg-7"><ul class="plain">
-    <li><b>A deadline that speaks up.</b>There’s a warning before a task is due and a notice when it’s late. If nobody acts, it goes to the group you named.</li>
-    <li><b>A way out when you’re stuck.</b>You can give a task back, pass it to a colleague or hand it up to your manager, where the step allows it.</li>
+    <li><b>A deadline that speaks up.</b>There’s a warning before an assignment is due and a notice when it’s late. If nobody acts, it goes to the group you named.</li>
+    <li><b>A way out when you’re stuck.</b>You can give an assignment back, pass it to a colleague or hand it up to your manager, where the step allows it.</li>
     <li><b>An answer to “who approved this?”</b>Every change is recorded with the person and the time. Nobody can edit that record.</li>
     <li><b>Your application stays in charge of its data.</b>If a business rule refuses a change, BPM doesn’t go around it.</li>
   </ul></div>
 </div></div></section>
 <section id="mcp" class="night"><div class="container"><div class="row gy-5 gx-lg-5">
-  <div class="col-lg-5"><h2>MCP makes the call</h2><p class="soft">Sooner or later a step needs something another application knows. MCP, the Model Context Protocol, is an open standard for asking. This is how we’re designing it.</p></div>
+  <div class="col-lg-5"><h2>MCP makes the call</h2><p class="soft">Sooner or later a step needs something another application knows. MCP, the Model Context Protocol, is an open standard for asking.</p></div>
   <div class="col-lg-7"><ul class="plain">
     <li><b>Each application says what it can do.</b>A step, or an AI assistant, sees that list and asks for one thing on it.</li>
-    <li><b>An assistant proposes and a person decides.</b>Its suggestion will arrive as a task in somebody’s work list, like any other.</li>
+    <li><b>An assistant proposes and a person decides.</b>Its suggestion arrives as an assignment in somebody’s work list, like any other.</li>
     <li><b>The same rules for everyone.</b>A request through MCP meets the rules of the application it reaches, just as a person at the screen does.</li>
   </ul></div>
 </div></div></section>
 <section class="org"><div class="container"><div class="row gy-5 gx-lg-5">
   <div class="col-lg-5"><h2>How far along it is</h2><p class="soft">This is the direction we’re taking. We’d like you to know which parts exist.</p></div>
   <div class="col-lg-7"><ul class="plain">
-    <li><b>BPM: the engine is built and tested</b>Tasks, deadlines, escalation and the record of who did what have run against a real application server. The screens people will use are written, and we haven’t tried them in a browser yet.</li>
-    <li><b>MCP: an early version works</b>Our console calls tools and keeps a history of the calls, with three sample scenarios on made-up data. None of our own applications relies on it in daily work yet.</li>
-    <li><b>The two together: planned</b>BPM can’t make a call through MCP yet, and an assistant’s proposal can’t become a task yet.</li>
+    <li><b>BPM: early, and it runs in the browser</b>You can draw a process, publish it, start it and work through its assignments. We run it on made-up data, and no company uses it for daily work yet.</li>
+    <li><b>MCP: an early version works</b>Our console starts a process in BPM, calls other tools and keeps a history of the calls. None of our own applications relies on it in daily work yet.</li>
+    <li><b>The two together: early</b>The process on this page runs from start to finish. Its agent follows a written script, and the staffing service holds sample data.</li>
+    <li><b>An AI model as the agent: planned</b>The model would choose the steps instead of the script. A person would still approve the result.</li>
   </ul></div>
 </div></div></section>
 <section id="contact" class="night askband"><div class="container d-lg-flex align-items-center justify-content-between">
