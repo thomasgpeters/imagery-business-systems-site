@@ -108,3 +108,11 @@ svg .spark { fill:var(--sign); } svg .truck-b { fill:var(--sign); } svg .truck-c
 footer { border-top:1px solid var(--line); padding:2.2rem 0 3rem; color:var(--soft); font-size:1rem; } footer p { max-width:90ch; }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
 @media (prefers-reduced-motion:reduce) { svg .moving { display:none; } }
+
+/* The BPM page: how BPM, MCP and the applications connect */
+.archfig { margin:3.5rem 0 0; padding:clamp(1rem,3vw,2rem); background:var(--panel); color:var(--text); border-radius:16px; box-shadow:var(--shadow); }
+.arch { width:100%; height:auto; font-family:inherit; } .arch text { text-anchor:middle; fill:var(--text); } .arch text[text-anchor="start"] { text-anchor:start; }
+.arch .h { font-size:22px; font-weight:700; } .arch .at { font-size:18px; font-weight:700; } .arch .s { font-size:15.5px; fill:var(--soft); } .arch .ml { font-size:16px; font-weight:700; fill:var(--apps); }
+.arch .z { fill:var(--page); stroke:var(--org); stroke-width:2.5; } .arch .b { fill:var(--panel); stroke:var(--line); stroke-width:1.5; } .arch .agent { stroke:var(--apps); stroke-width:2.5; } .arch .dash { fill:none; stroke:var(--soft); stroke-dasharray:6 6; }
+.arch .l { fill:none; stroke-width:2.5; } .arch .mcp { stroke:var(--apps); stroke-width:4; } .arch .web { stroke:var(--soft); } .arch .plan { stroke-dasharray:6 6; } .arch .am { fill:var(--apps); } .arch .aw { fill:var(--soft); }
+.archfig figcaption { line-height:2; } .archfig .k { display:inline-block; width:2.2rem; margin:0 .6rem .28em 0; border-top:2.5px solid var(--soft); } .archfig .k:not(:first-child) { margin-left:1.2rem; } .archfig .k-mcp { border-top:4px solid var(--apps); } .archfig .k-plan { border-top-style:dashed; }
