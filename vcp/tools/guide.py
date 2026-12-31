@@ -39,6 +39,8 @@ PAGES = {  # guide: page, title, description
 }
 
 index = (SITE / "index.html").read_text(encoding="utf-8")
+BACK = ('<a class="home" href="index.html" aria-label="Back to Visual Control Plane">'
+        '<span aria-hidden="true">&larr;</span> VCP</a>')
 
 
 def make(guide, page, title, description):
@@ -67,6 +69,10 @@ def make(guide, page, title, description):
     head = re.sub(r'(<meta property="og:title" content=").*?"', rf'\g<1>{title}"', head)
     head = head.replace('/vcp/">', f'/vcp/{page}">')
     head = head.replace('class="brand" href="#main"', 'class="brand" href="index.html"')
+    # One step back is VCP's own page; from there it is the site's
+    head, found = re.subn(r'<a class="home".*?</a>', BACK, head)
+    if found != 1:
+        sys.exit("index.html: the link in the masthead that goes back is not there")
     head = re.sub(r'<a href="#(how|today|sample|family|licence)"', r'<a href="index.html#\1"', head)
     pdf = f'<p class="as-pdf"><a href="../downloads/vcp/{PDFS[page]}">This guide as a PDF</a></p>\n' if page in PDFS else ""
     (SITE / page).write_text(
