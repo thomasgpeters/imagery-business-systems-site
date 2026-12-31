@@ -175,13 +175,52 @@
 </tbody>
 </table></div>
 <h2 id="6-run-your-own-application">6. Run your own application</h2>
-<p>From here on it helps to know a little about programming. VCP Lite runs Node.js web applications: a project with a <code>package.json</code> (and a <code>package-lock.json</code>, so that every build installs the same versions), and C++ web applications made with Wt: see <a href="#a-c-application">A C++ application</a> below.</p>
+<p>From here on it helps to know a little about programming. VCP Lite knows the type of a project from the files at its top:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Your project</th>
+<th>The file VCP looks for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Node.js (Vite, React, Angular, Next.js, Express ...)</td>
+<td><code>package.json</code>, and a <code>package-lock.json</code>, so that every build installs the same versions</td>
+</tr>
+<tr class="even">
+<td>Python</td>
+<td><code>requirements.txt</code> or <code>pyproject.toml</code></td>
+</tr>
+<tr class="odd">
+<td>Java</td>
+<td><code>pom.xml</code>, or <code>build.gradle</code> with <code>gradlew</code></td>
+</tr>
+<tr class="even">
+<td>PHP</td>
+<td><code>composer.json</code> or <code>index.php</code></td>
+</tr>
+<tr class="odd">
+<td>Swift (Vapor)</td>
+<td><code>Package.swift</code></td>
+</tr>
+<tr class="even">
+<td>C++ / Wt</td>
+<td><code>CMakeLists.txt</code></td>
+</tr>
+<tr class="odd">
+<td>Anything else</td>
+<td>a <code>Dockerfile</code> of your own</td>
+</tr>
+</tbody>
+</table></div>
+<p>A folder with none of them is not a project that VCP can build, and VCP says so before it starts.</p>
 <h3 id="from-a-file">From a file</h3>
-<p>Put the project's folder into a <code>.zip</code> file, without the folder <code>node_modules</code>. On a Mac, click the folder with the right mouse button and choose <strong>Compress</strong>. Then do the same as in chapter 3, with your <code>.zip</code> in place of Northwind. The file can be up to 100 MB.</p>
+<p>An <strong>app file</strong> is your project's folder in a <code>.zip</code> file, without the folder <code>node_modules</code>. The ending can be <code>.zip</code> or <code>.vcpapp</code>: it is the same file. It works for every type in the table above. On a Mac, click the folder with the right mouse button and choose <strong>Compress</strong>. Then do the same as in chapter 3, with your <code>.zip</code> in place of Northwind. The file can be up to 100 MB.</p>
 <p>A <code>.zip</code> from GitHub (<strong>Code → Download ZIP</strong>) works too. Safari unpacks such a file by itself: compress the folder again.</p>
 <h3 id="from-github">From GitHub</h3>
 <p><strong>Step 1.</strong> Click <strong>Deploy App</strong>, and enter the repository:</p>
-<p><img class="shot" loading="lazy" src="images/guide/git-source.webp" alt="Deploy App for a repository, with the four places marked" /></p>
+<p><img class="shot" loading="lazy" src="images/guide/git-source.webp" alt="Deploy App for a repository, with the five places marked" /></p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -195,19 +234,24 @@
 <td>The owner and the name with a slash between them, such as <code>acme/student-planner</code>. Without <code>https://github.com/</code></td>
 </tr>
 <tr class="even">
-<td>2, <strong>Name</strong></td>
-<td>VCP takes it from the repository. Any name you like is fine</td>
+<td>2, <strong>Applications in this repository</strong></td>
+<td>Only for a repository that holds more than one application: click the one you want</td>
 </tr>
 <tr class="odd">
-<td>3, <strong>Change</strong></td>
-<td>VCP looked into the repository and says what it found: the type and the port. Click here if one of them is wrong</td>
+<td>3, <strong>Name</strong></td>
+<td>VCP takes it from the repository or the folder. Any name you like is fine</td>
 </tr>
 <tr class="even">
-<td>4, <strong>Deploy</strong></td>
+<td>4, <strong>Change</strong></td>
+<td>VCP looked into the project and says what it found: the type and the port. Click here if one of them is wrong</td>
+</tr>
+<tr class="odd">
+<td>5, <strong>Deploy</strong></td>
 <td>Starts it</td>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Folder (optional)</strong> is the folder of the application in the repository, such as <code>samples/shop</code>. A click on one of the buttons fills it in. Leave it empty when the project is at the top.</p>
 <p><strong>Branch</strong> stays <code>main</code>, unless your project uses another one. For an app file (<code>.vcpapp</code> or <code>.zip</code>), click <strong>App file</strong> and choose it.</p>
 <p><strong>Step 2.</strong> Click <strong>Deploy</strong>, as in chapter 3. VCP uses the program Git for this. If your Mac does not have it, it offers to install it.</p>
 <p>These are the types:</p>
@@ -260,11 +304,11 @@
 <p>A private repository cannot be looked into: VCP then asks you for the type. For a language that VCP Lite has no type for, put a <code>Dockerfile</code> in your project and choose <strong>Custom Dockerfile</strong>.</p>
 <p>Two applications cannot use the same port. Northwind has 3000: give your own another one, such as <code>3001</code>. A server has to listen on the port in the variable <code>PORT</code>.</p>
 <h3 id="let-vcp-fill-in-the-answers">Let VCP fill in the answers</h3>
-<p>Put a file <code>vcp-app.json</code> next to your <code>package.json</code>, and VCP fills in the name, the type and the port of an app file:</p>
+<p>Put a file <code>vcp-app.json</code> at the top of your project, and VCP fills in the name, the type and the port of an app file:</p>
 <pre class="json"><code>{ &quot;name&quot;: &quot;Student Planner&quot;, &quot;type&quot;: &quot;express&quot;, &quot;port&quot;: 3001 }</code></pre>
-<p>The types are <code>vite-ts</code>, <code>vite-react</code>, <code>react</code>, <code>angular</code>, <code>nextjs</code>, <code>express</code>, <code>sveltekit</code>, <code>vue</code>, <code>remix</code>, <code>wt</code> and <code>custom</code>.</p>
+<p>The types are <code>vite-ts</code>, <code>vite-react</code>, <code>react</code>, <code>angular</code>, <code>nextjs</code>, <code>express</code>, <code>sveltekit</code>, <code>vue</code>, <code>remix</code>, <code>python</code>, <code>java</code>, <code>php</code>, <code>swift</code>, <code>wt</code> and <code>custom</code>.</p>
 <h3 id="a-c-application">A C++ application</h3>
-<p>VCP Lite builds a C++ web application that uses <a href="https://www.webtoolkit.eu/wt">Wt</a> and keeps its data in SQLite. The sample is <code>thomasgpeters/fleet-board-lite</code> (made-up trucks, drivers and loads). Deploy it from GitHub as above; VCP finds the type <strong>C++ / Wt</strong>.</p>
+<p>VCP Lite builds a C++ web application that uses <a href="https://www.webtoolkit.eu/wt">Wt</a> and keeps its data in SQLite. The sample is the folder <code>fleet-board-lite</code> of <code>thomasgpeters/northwind-lite-samples</code> (made-up trucks, drivers and loads). Deploy it from GitHub as above; VCP finds the type <strong>C++ / Wt</strong>.</p>
 <p><strong>What your project has to hold</strong> (the repository, at the top):</p>
 <div class="table-wrap"><table>
 <thead>
@@ -301,10 +345,9 @@
 </tbody>
 </table></div>
 <p><strong>The first build.</strong> VCP pulls a ready-made Wt image from Docker Hub (<code>thomasgpeters/wt-lite-base</code>, one tag for amd64 and arm64, so a Mac with an Apple chip gets the native one): a few hundred MB, once, and then your program is compiled: a few minutes. If the image cannot be pulled (no network, or it is not published yet), VCP compiles Wt itself: 15 to 30 minutes, kept by Docker for the next deploy. The page counts the time. Leave it open.</p>
-<p>An app file (<code>.zip</code>) of a C++ project is not supported yet: deploy it from GitHub.</p>
 <p>A project that does not fit can still be deployed with <strong>Custom Dockerfile</strong>: put a <code>Dockerfile</code> in the repository, make the program listen on the port you choose, and keep what it stores in <code>/data</code>. VCP builds that file as it is.</p>
 <h3 id="a-python-application">A Python application</h3>
-<p>VCP Lite builds a Python web application (Flask, FastAPI, Django and the like) that keeps its data in SQLite. The sample is <code>thomasgpeters/fleet-board-py</code> (made-up trucks; Flask). Deploy it from GitHub as above; VCP finds the type <strong>Python</strong>.</p>
+<p>VCP Lite builds a Python web application (Flask, FastAPI, Django and the like) that keeps its data in SQLite. The sample is the folder <code>fleet-board-py</code> of <code>thomasgpeters/northwind-lite-samples</code> (made-up trucks; Flask). Deploy it from GitHub as above; VCP finds the type <strong>Python</strong>.</p>
 <p><strong>What your project has to hold</strong> (the repository, at the top):</p>
 <div class="table-wrap"><table>
 <thead>
@@ -339,6 +382,7 @@
 <p>The image is <code>python:3.12-slim</code>, the app runs as a user without rights (not root), and the libraries are installed before your code is copied, so a new version of the code does not install them again. A project that needs another Python version, a compiler or a system library: choose <strong>Custom Dockerfile</strong> and put your own <code>Dockerfile</code> in the repository.</p>
 <h3 id="sample-applications-to-try">Sample applications to try</h3>
 <p>Eight small applications are made for trying and for starting from. All of them hold made-up data only. Each one shows another type; deploy the one that matches what you build, and look at how it is put together.</p>
+<p>All but the first are folders of one repository. In <strong>Deploy App</strong> enter the repository <code>thomasgpeters/northwind-lite-samples</code>, and VCP shows them as buttons: click one.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -360,49 +404,49 @@
 <tr class="even">
 <td><strong>Fleet Map Demo</strong> (made-up trucks on a map)</td>
 <td>Vite + React</td>
-<td>GitHub: <code>thomasgpeters/fleet-map-demo</code></td>
+<td>folder <code>fleet-map-demo</code></td>
 <td>4173</td>
 <td>a front end with no back end and no data; deploying a new version</td>
 </tr>
 <tr class="odd">
 <td><strong>Fleet Board</strong> (trucks, drivers and loads)</td>
 <td>C++ / Wt with SQLite</td>
-<td>GitHub: <code>thomasgpeters/fleet-board-lite</code></td>
+<td>folder <code>fleet-board-lite</code></td>
 <td>8090</td>
 <td>a C++ program built with CMake; rules in the database; a Data tab that counts starts, so you can see what survives a new version</td>
 </tr>
 <tr class="even">
 <td><strong>Fleet Board (Python)</strong> (trucks)</td>
 <td>Python with SQLite</td>
-<td>GitHub: <code>thomasgpeters/fleet-board-py</code></td>
+<td>folder <code>fleet-board-py</code></td>
 <td>8000</td>
 <td>a Flask program started by a <code>Procfile</code>; a last line that counts starts</td>
 </tr>
 <tr class="odd">
 <td><strong>Northwind Traders (Python)</strong> (the same order desk as Northwind, in Flask)</td>
 <td>Python with SQLite</td>
-<td>GitHub: <code>thomasgpeters/northwind-python</code></td>
+<td>folder <code>northwind-python</code></td>
 <td>8000</td>
 <td>a multi-page app on a Python type; the same stock rules as every Northwind (a purchase order is made by itself when stock runs low, in the database)</td>
 </tr>
 <tr class="even">
 <td><strong>Northwind Traders (Swift)</strong> (the same order desk, in Vapor)</td>
 <td>Swift (Vapor) with SQLite</td>
-<td>GitHub: <code>thomasgpeters/northwind-swift</code></td>
+<td>folder <code>northwind-swift</code></td>
 <td>8082</td>
 <td>SwiftPM, one program with the Swift libraries inside; the long first build; the same stock rules as every Northwind</td>
 </tr>
 <tr class="odd">
 <td><strong>Northwind Traders (PHP)</strong> (the same order desk, in plain PHP)</td>
 <td>PHP with SQLite</td>
-<td>GitHub: <code>thomasgpeters/northwind-php</code></td>
+<td>folder <code>northwind-php</code></td>
 <td>8083</td>
 <td>Composer, PHP's web server, the same stock rules as every Northwind</td>
 </tr>
 <tr class="even">
 <td><strong>Fleet Board (Java)</strong> (trucks)</td>
 <td>Java with SQLite</td>
-<td>GitHub: <code>thomasgpeters/fleet-board-java</code></td>
+<td>folder <code>fleet-board-java</code></td>
 <td>8081</td>
 <td>a Spring Boot program built with Maven into one jar; a last line that counts starts</td>
 </tr>
@@ -411,14 +455,14 @@
 <h3 id="start-your-own-app-from-a-sample">Start your own app from a sample</h3>
 <p>A sample is a small, complete application, so it is also a good place to start. Each has its own licence file in its folder: the Python, Java, PHP and Swift samples are MIT, and the C++ / Wt sample (Fleet Board) is GPL-2.0 because it uses Wt, so read it before you build on it.</p>
 <ol type="1">
-<li><strong>Get it.</strong> From GitHub, click <strong>Code</strong>, then <strong>Download ZIP</strong>, or run <code>git clone https://github.com/thomasgpeters/&lt;sample&gt;</code> (use the name in the table). The Northwind sample that comes with VCP is under <code>samples/northwind</code> in the VCP source.</li>
+<li><strong>Get it.</strong> From GitHub, click <strong>Code</strong>, then <strong>Download ZIP</strong>, or run <code>git clone https://github.com/thomasgpeters/northwind-lite-samples</code>: each sample is a folder. The Northwind sample that comes with VCP is under <code>samples/northwind</code> in the VCP source.</li>
 <li><strong>Make it yours.</strong> Take the sample whose type you build (Node.js, Python, Java, Swift, PHP or C++), rename it, and change the pages, the tables and the API. Keep the parts that VCP depends on: the app listens on the port in <code>PORT</code>, keeps its files in the folder in <code>DATA_DIR</code>, and answers a request for <code>/</code> (the section of your type above lists what its project needs).</li>
 <li><strong>Try it in VCP Lite.</strong> Put your copy in your own GitHub repository (or zip the folder to a <code>.vcpapp</code> file) and deploy it as above. If it works with the sample's name and port, it works with yours.</li>
 <li><strong>Use the Northwind samples to compare.</strong> The four Northwind samples (Express, Python, Swift, PHP) do the same job with the same database rules, so you can see what changes from one language to another and what does not.</li>
 </ol>
 <p>For those on GitHub: <strong>Deploy App</strong>, give the app a name, choose <strong>In a GitHub repository</strong>, enter the repository and the branch <code>main</code>. VCP looks into the repository and finds the type: check that it is the one in the table. Then click <strong>Deploy</strong>. To see that your data is kept, add a truck, stop the app in <strong>My Apps</strong> and start it again, then deploy it again from the same repository: the truck is still there, and the count of starts goes up. Two applications cannot use the same port: give each of them another one if you run several.</p>
 <h3 id="a-java-application">A Java application</h3>
-<p>VCP Lite builds a Java web application (Spring Boot, Quarkus, Micronaut and the like) that keeps its data in SQLite. The sample is <code>thomasgpeters/fleet-board-java</code> (made-up trucks; Spring Boot). Deploy it from GitHub as above; VCP finds the type <strong>Java</strong>.</p>
+<p>VCP Lite builds a Java web application (Spring Boot, Quarkus, Micronaut and the like) that keeps its data in SQLite. The sample is the folder <code>fleet-board-java</code> of <code>thomasgpeters/northwind-lite-samples</code> (made-up trucks; Spring Boot). Deploy it from GitHub as above; VCP finds the type <strong>Java</strong>.</p>
 <p><strong>What your project has to hold</strong> (the repository, at the top):</p>
 <div class="table-wrap"><table>
 <thead>
@@ -456,7 +500,7 @@
 </table></div>
 <p>The build runs in <code>maven:3.9-eclipse-temurin-21</code> (Java 21) and the app in <code>eclipse-temurin:21-jre</code>, as a user without rights. The libraries you download are kept between builds, so a new version does not fetch them all again; the first build takes a few minutes. A project that needs another Java version, or something else installed: choose <strong>Custom Dockerfile</strong> and put your own <code>Dockerfile</code> in the repository.</p>
 <h3 id="a-php-application">A PHP application</h3>
-<p>VCP Lite runs a PHP web application: with Composer packages, or plain PHP. The sample is <code>thomasgpeters/northwind-php</code> (the Northwind order desk). Deploy it from GitHub as above; VCP finds the type <strong>PHP</strong>.</p>
+<p>VCP Lite runs a PHP web application: with Composer packages, or plain PHP. The sample is the folder <code>northwind-php</code> of <code>thomasgpeters/northwind-lite-samples</code> (the Northwind order desk). Deploy it from GitHub as above; VCP finds the type <strong>PHP</strong>.</p>
 <p><strong>What your project has to hold</strong> (the repository, at the top):</p>
 <div class="table-wrap"><table>
 <thead>
@@ -490,7 +534,7 @@
 </table></div>
 <p>The app runs as a user without rights. PHP's built-in web server is made for small applications and for trying things out; for a busy production site, use a Custom Dockerfile with PHP-FPM and a web server.</p>
 <h3 id="a-swift-application-vapor">A Swift application (Vapor)</h3>
-<p>VCP Lite builds a Swift web application made with <a href="https://vapor.codes">Vapor</a> that keeps its data in SQLite. The sample is <code>thomasgpeters/northwind-swift</code> (the Northwind order desk). Deploy it from GitHub as above; VCP finds the type <strong>Swift (Vapor)</strong>.</p>
+<p>VCP Lite builds a Swift web application made with <a href="https://vapor.codes">Vapor</a> that keeps its data in SQLite. The sample is the folder <code>northwind-swift</code> of <code>thomasgpeters/northwind-lite-samples</code> (the Northwind order desk). Deploy it from GitHub as above; VCP finds the type <strong>Swift (Vapor)</strong>.</p>
 <p><strong>What your project has to hold</strong> (the repository, at the top):</p>
 <div class="table-wrap"><table>
 <thead>
@@ -594,34 +638,46 @@
 <td>Choose a file that ends in <code>.vcpapp</code> or <code>.zip</code></td>
 </tr>
 <tr class="even">
-<td><strong>There is no web application in this file</strong></td>
-<td>The <code>.zip</code> has no <code>package.json</code>. Compress the project's own folder</td>
+<td><strong>There is no application in this file that VCP can build</strong></td>
+<td>The <code>.zip</code> holds none of the files in chapter 6. Compress the project's own folder</td>
 </tr>
 <tr class="odd">
+<td><strong>This file holds several applications</strong></td>
+<td>Compress the folder of one of them</td>
+</tr>
+<tr class="even">
+<td><strong>There is no folder ... in this repository</strong></td>
+<td>Check the folder's name and the branch. Capital letters matter</td>
+</tr>
+<tr class="odd">
+<td><strong>This is not a project of the type ...</strong></td>
+<td>The type under <strong>Change</strong> does not fit the files in the project. Choose the type that VCP found, or another folder</td>
+</tr>
+<tr class="even">
 <td><strong>This file is too large</strong></td>
 <td>Leave the folder <code>node_modules</code> out of the <code>.zip</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Clone failed</strong></td>
 <td>Check the repository and the branch. If you deployed it before, see chapter 7</td>
 </tr>
-<tr class="odd">
-<td><strong>There is no <code>package.json</code> in this app</strong></td>
-<td>The top folder of the repository (or app file) has no <code>package.json</code>. Lite builds Node.js apps only; a C++ app (such as the Fleet Board) cannot be deployed with Lite yet</td>
-</tr>
 <tr class="even">
+<td><strong>This app lacks ...</strong></td>
+<td>The project does not hold the file that its type needs. The text below names what VCP found: check the type and the folder</td>
+</tr>
+<tr class="odd">
 <td><strong>Build failed</strong> with <code>npm ci</code></td>
 <td><code>package-lock.json</code> does not match <code>package.json</code>. Run <code>npm install</code> in your project, commit the new file and deploy again. (An app with no <code>package-lock.json</code> at all builds with <code>npm install</code>; commit the file anyway, so each build installs the same versions)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Build failed</strong> with other text</td>
 <td>Your internet connection may be down. Otherwise the text comes from your own project's build</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>The address does not open</td>
 <td>Wait ten seconds and load the page again</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Something else</td>
 <td>In the Mac app, <strong>Help → Show Logs</strong> opens the folder with VCP's logs</td>
 </tr>
