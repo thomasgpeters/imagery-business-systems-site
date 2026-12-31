@@ -16,6 +16,7 @@ from urllib.parse import quote
 HERE = pathlib.Path(__file__).resolve().parent.parent
 BESIDE = [HERE.parent, HERE.parent.parent]
 ADDRESS_FILE = HERE / "tools" / "address.txt"
+COUNTER_FILE = HERE / "tools" / "counter.txt"   # the download counter on server-01 (imagery-license-server, scripts/install_downloads.sh); empty: off
 OLD = "https://thomasgpeters.github.io/"
 FRONT = "imagery-business-systems-site"
 PRODUCTS = {   # folder here: the name its own site had, still in the links of the private sources
@@ -156,6 +157,39 @@ def collect():
             print(f"{name}: {len(moved)} files to downloads/{name}/")
 
 
+def counted():
+    """Every link to a file in downloads/<product>/ goes through the download counter (tools/counter.txt), which logs it and
+    sends the visitor on to the same file here: GitHub Pages keeps no logs (owner, 2026-12-30: "let's do the server-01 download
+    counter"). counter.txt empty: the links point straight at the files again. Only files that are here are counted."""
+    counter = COUNTER_FILE.read_text().strip() if COUNTER_FILE.is_file() else ""
+    exts = "|".join(x[1:] for x in FILES)
+    n = 0
+    for page in HERE.rglob("*.html"):
+        if ".git" in page.parts:
+            continue
+        s = page.read_text(encoding="utf-8")
+
+        def through(m):
+            target = pathlib.Path(os.path.normpath(page.parent / m[2]))
+            rel = target.relative_to(HERE).as_posix() if target.is_relative_to(HERE) else ""
+            ok = re.fullmatch(r"downloads/[a-z0-9-]+/[^/]+", rel) and target.is_file()
+            return f'{m[1]}{counter}{rel[len("downloads/"):]}"' if counter and ok else m[0]
+
+        def straight(m):
+            if m[2] == counter and counter:
+                return m[0]
+            target = HERE / "downloads" / m[3]
+            return f'{m[1]}{pathlib.Path(os.path.relpath(target, page.parent)).as_posix()}"' if target.is_file() else m[0]
+        new = re.sub(r'(href=")((?:\.\./)*downloads/[^"?#]+\.(?:' + exts + r'))"', through, s)
+        # a counter's address that is not this one (counter.txt changed or emptied): straight to the file
+        new = re.sub(r'(href=")(https://[^"]+/download/)([a-z0-9-]+/[^"/?#]+\.(?:' + exts + r'))"', straight, new)
+        if new != s:
+            page.write_text(new, encoding="utf-8")
+            n += 1
+    if n:
+        print(f"{n} pages: downloads {'through ' + counter if counter else 'straight to the files'}")
+
+
 def forwarding(to, canonical):
     keep = "" if "#" in to else f"<script>location.replace({json.dumps(to)} + location.search + location.hash)</script>\n"   # .../#sample stays #sample
     to = html.escape(to)
@@ -213,6 +247,7 @@ def stamp():
 
 def finish():
     collect()
+    counted()
     stamp()
     home, path = address(), re.sub(r"^https?://[^/]+", "", address())
     for old, to in FORWARDS.items():
